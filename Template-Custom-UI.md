@@ -4,7 +4,7 @@ To override the default UI, the template author can provide a JSON file containi
 
 The best way to demonstrate this is with a walkthrough of the sections of a custom UI JSON file.
 
-For reference, [here is a complete custom UI file](deploy.json) used to configure a pipeline service by collecting the region, org, space and app name.
+For reference, [here is a complete custom UI file](https://github.com/open-toolchain/simple-toolchain/.bluemix/deploy.json) used to configure a pipeline service by collecting the region, org, space and app name.
 
 ## Annotated example
 
