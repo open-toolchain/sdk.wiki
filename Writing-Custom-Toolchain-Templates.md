@@ -1,5 +1,0 @@
-An Open Toolchain Template is a parameterizable set of integrated tools that can be used and customized as a basis for a project's DevOps process. They're great for getting groups of people all on one page setup with a development process that will let them author, build, test, and deploy their code. OTC Templates are customizable so teams can craft a set of templates specific to their organization helping new projects get up and running quickly with a known set of well integrated tools.
-
-Bluemix DevOps comes with a few built-in templates to help you create your first toolchains and understand concepts. This documentation covers how to about authoring, testing, and ultimately registering your new template with Bluemix DevOps services.
-
-You can take a look at some existing templates today in the [Open-Toolchain](https://github.com/open-toolchain) GitHub repo.
