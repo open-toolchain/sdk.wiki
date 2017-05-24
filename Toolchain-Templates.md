@@ -31,13 +31,13 @@ Within the repo, all files must go under a top-level folder called .bluemix.
 
 ### Example
 
-Here is the Open Toolchain Template directory structure for a [Simple Toolchain](https://github.com/open-toolchain/blah). Note that the files are all under the .bluemix folder.
+Here is the Open Toolchain Template directory structure for a [Simple Toolchain](https://github.com/open-toolchain/simple-toolchain). Note that the files are all under the .bluemix folder.
 
 You can see the template.yml file is there as well as some individual files.
 
 ## How do I create an Open Toolchain Template?
 
-It's probably easiest to start off with the [Simple Toolchain Template](https://github.com/open-toolchain/boilerplate) and customize it to suit your needs. 
+It's probably easiest to start off with the [Simple Toolchain Template](https://github.com/open-toolchain/simple-toolchain) and customize it to suit your needs. 
 
 The Boilerplate Template contains 3 tools: GitHub, Pipeline and the Web IDE. You can fork the repo into your Github account and start making some changes.
 
