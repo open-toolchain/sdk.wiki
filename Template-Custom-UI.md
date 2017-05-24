@@ -530,12 +530,3 @@ Renders a group of related elements in a form.
    ]
 }
 ```
-
-
-##Extra Types (for completeness, maybe not to be documented)
-
-###icon
-
-Renders an icon.
-
-###validator
