@@ -51,11 +51,6 @@ You can change the description and image that gets displayed by changing the <> 
 
 You can add/remove which tools will appear on the page. Consult <> to get an up to date list of all the tools that can be included in the template as well as the parameters needed to configure.
 
-#### Change Getting Started Message
-
-as
-
-
 ## How can I see my new template?
 
 To see the new template in action you can paste the url for your repo:
