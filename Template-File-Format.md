@@ -46,9 +46,9 @@ messages:
 template => required
 
 toolchain:
-	
+  
 services:
-	
+  
 form:
 ```
 
@@ -313,13 +313,13 @@ One or more configuration parameters for the service. These vary between service
 
 ```yml
 services:
-	sample-repo:
-  		service_id: githubpublic
-  		parameters:
-    		repo_name: "sample-{{name}}"
-		repo_url: https://github.com/open-toolchain/node-hello-world
-    		type: clone
-    		has_issues: true
+  sample-repo:
+      service_id: githubpublic
+      parameters:
+        repo_name: "sample-{{name}}"
+    repo_url: https://github.com/open-toolchain/node-hello-world
+        type: clone
+        has_issues: true
 ```
 
 #### Internal properties
@@ -361,14 +361,14 @@ Initial values for properties that are used by the custom UI you are defining.
 
 ```yml
 form:
-	pipeline:
-  		schema: 
-    		$ref: deploy.json
-  		parameters:
-    		prod-region: "{{region}}"
-    		prod-organization: "{{organization}}"
-    		prod-space: "{{space}}"
-    		prod-app-name: "{{sample-repo.parameters.repo_name}}"
+  pipeline:
+      schema: 
+        $ref: deploy.json
+      parameters:
+        prod-region: "{{region}}"
+        prod-organization: "{{organization}}"
+        prod-space: "{{space}}"
+        prod-app-name: "{{sample-repo.parameters.repo_name}}"
 ```
 
 For more information about how to extend the UI, please see the [Custom UI Example](customuiexample.md).
