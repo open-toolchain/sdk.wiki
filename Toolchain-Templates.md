@@ -49,7 +49,7 @@ You can change the description and image that gets displayed by changing the <> 
 
 #### Add Remove Tools
 
-You can add/remove which tools will appear on the page. Consult <> to get an up to date list of all the tools that can be included in the template as well as the parameters needed to configure.
+You can add/remove which tools will appear on the page. Consult the [services](services.md) page to get an up to date list of all the tools that can be included in the template as well as the parameters needed to configure.
 
 ## How can I see my new template?
 
