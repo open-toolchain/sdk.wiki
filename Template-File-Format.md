@@ -8,31 +8,31 @@ messages:
   $i18n:
 
 template:
-	name: 
-	description:
-	header:
-	icon:
-	required:
-	info:
+  name: 
+  description:
+  header:
+  icon:
+  required:
+  info:
 
 toolchain:
-	name:
-	description:
-	organization_guid:
-	generator:
-	template:
-	key:
+  name:
+  description:
+  organization_guid:
+  generator:
+  template:
+  key:
 
 services:
-	name:
-	service:
+  name:
+  service:
 	
 form:
-	service_id:
-		schema:
-			$ref
-		parameters:
-	
+  service_id:
+    schema:
+      $ref:
+    parameters:
+
 ```
 # Toolchain Format Section by Section
 
