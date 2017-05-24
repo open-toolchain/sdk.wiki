@@ -205,7 +205,7 @@ Below is a typical example of a json form:
     ]
 }
 ```
-Here is the screenshot of UI generated using [deploy.json](deploy.json)
+Here is the screenshot of UI generated using [deploy.json](https://github.com/open-toolchain/simple-toolchain/blob/master/.bluemix/deploy.json)
 
 ![Rendered Object](https://github.com/open-toolchain/sdk/blob/master/images/pipeline_custom.png)
 
