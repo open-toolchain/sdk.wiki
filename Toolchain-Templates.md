@@ -1,0 +1,69 @@
+##What is an Open Toolchain Template?
+An Open Toolchain Template is a parameterizable set of integrated tools that can be used and customized as a basis for a project's devops process. 
+
+They're great for getting groups of people all on one page setup with a development process that will let them author, build, test, and deploy their code. 
+
+OTC Templates are customizable so teams can craft a set of templates specific to their organization helping new projects get up and running quickly with a known set of well integrated tools.
+
+##What makes up an Open Toolchain Template?
+
+The components of an Open Toolchain Template are:
+
+### template.yml
+
+Each Open Toolchain Template must contain, at minimum, one main template.yml file. This file describes the tools that are to be integrated. The template.yml file can also provide default values that are to be displayed when the template is rendered.
+
+### Individual files for tool integrations, ui customization and translations
+
+Although it is possible to write your entire template in just the template.yml file, it is sometimes more convienent to separate the various tools into individual files and include them into the main template.yml file. Any portion of the template can be broken up into a separate file and included by using the `file:` directive.
+
+2 common use cases where you might want to consider breaking up the template.yml into smaller files are 
+
+i) when you are writing a custom UI that overrides the default UI for a tool 
+
+ii) when you want to provide translations for your template
+
+### Github Repository and .bluemix folder
+
+In ordered to be rendered, templates must live in a publicly available GitHub repository.
+
+Within the repo, all files must go under a top-level folder called .bluemix.
+
+###Example
+
+Here is the Open Toolchain Template directory structure for a [Simple Toolchain](https://github.com/open-toolchain/blah). Note that the files are all under the .bluemix folder.
+
+You can see the template.yml file is there as well as some individual files.
+
+##How do I create an Open Toolchain Template?
+
+It's probably easiest to start off with the [Simple Toolchain Template](https://github.com/open-toolchain/boilerplate) and customize it to suit your needs. 
+
+The Boilerplate Template contains 3 tools: GitHub, Pipeline and the Web IDE. You can fork the repo into your Github account and start making some changes.
+
+ You can customize it in the following ways:
+
+#### Provide New Template Metadata
+
+You can change the description and image that gets displayed by changing the <> and <> elements.
+
+#### Add Remove Tools
+
+You can add/remove which tools will appear on the page. Consult <> to get an up to date list of all the tools that can be included in the template as well as the parameters needed to configure.
+
+#### Change Getting Started Message
+
+as
+
+
+## How can I see my new template?
+
+To see the new template in action you can paste the url for your repo:
+
+[https://console.ng.bluemix.net/devops/create/repo=<YOUR GITHUB REPO>]
+
+##Where do I go from here?
+
+Once you've gotten your feet wet and have successfully customized the [Simple Toolchain](https://github.com/st) you can consult the [Toolchain Reference](toolchain) guide for a comprehensive example of what else you can do.
+
+You should also brose the [Open Toolchain](https://github.com/ot) repo and take a look at some of the other sample templates to see some more complex examples of templates.
