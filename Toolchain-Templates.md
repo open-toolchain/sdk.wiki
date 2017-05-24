@@ -55,10 +55,10 @@ You can add/remove which tools will appear on the page. Consult <> to get an up 
 
 To see the new template in action you can paste the url for your repo:
 
-[https://console.ng.bluemix.net/devops/create/repo=<YOUR GITHUB REPO>]
+[https://console.ng.bluemix.net/devops/setup/deploy?repositorty=YOUR_GITHUB_REPO_URL]
 
 ## Where do I go from here?
 
-Once you've gotten your feet wet and have successfully customized the [Simple Toolchain](https://github.com/st) you can consult the [Toolchain Reference](toolchain) guide for a comprehensive example of what else you can do.
+Once you've gotten your feet wet and have successfully customized the [Simple Toolchain](https://github.com/open-toolchain/simple-toolchain) you can consult the [Toolchain Reference](toolchain) guide for a comprehensive example of what else you can do.
 
-You should also brose the [Open Toolchain](https://github.com/ot) repo and take a look at some of the other sample templates to see some more complex examples of templates.
+You should also browse the [Open Toolchain](https://github.com/open-toolchain) repo and take a look at some of the other sample templates to see some more complex examples of templates.
