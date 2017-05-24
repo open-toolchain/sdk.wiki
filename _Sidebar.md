@@ -1,8 +1,5 @@
 [Home](Home)
 ***
-[Developer Guide](Developer-Guide)
-* [Writing Custom Toolchain Templates](Writing-Custom-Toolchain-Templates)
-***
 [Reference](Reference)
 * [Toolchain Templates](Toolchain-Templates)
   * [Template File Format](Template-File-Format)
