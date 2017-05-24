@@ -1,6 +1,6 @@
 [Home](Home)
 ***
-[Developer Guides](Developer-Guides)
+[Developer Guide](Developer-Guide)
 * [Writing Custom Toolchain Templates](Writing-Custom-Toolchain-Templates)
 ***
 [Reference](Reference)
