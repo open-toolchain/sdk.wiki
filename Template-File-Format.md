@@ -126,7 +126,7 @@ SVG Strings are used to externalize the text in SVG images. This is done by assi
 
 #### Messages Section Properties
 
-###messages:
+### messages:
 (optional, *$i18n*)
 
 An $i18n ref to the yml file location that contains the english strings as well as their translations.
@@ -134,7 +134,7 @@ An $i18n ref to the yml file location that contains the english strings as well 
 ---
 ### Template Section
 
-####Overview
+#### Overview
 
 The template section contains metadata about the template and is the other required element in order to render a template (the other, if you recall, was the [version](#version) parameter).
 
@@ -153,7 +153,7 @@ Here are the other properties that can be added to make the template more useful
 
 #### Template Section Properties
 
-###name:
+### name:
 (optional, *string*)
 
 The name of the template. Will be displayed to the user near the top of the setup page.
@@ -162,12 +162,12 @@ The name of the template. Will be displayed to the user near the top of the setu
 name: "Simple Cloud Foundry Toolchain"
 ```
 
-###description:
+### description:
 (optional, *string* in [Markdown format][1])
 
 The description of the template. It is displayed to the user in the sidebar on the setup page. Conventionally, the description should tell the user what the template is for, explain what services the template adds to created toolchains, and offer links to more detailed documentation.
 
-###header:
+### header:
 (optional, *string* in [Markdown format][1])
 
 The `header` will be displayed to the user in the setup page's main content area. While `header` can contain any Markdown
@@ -197,12 +197,12 @@ header: '![](toolchain.svg?localize)'
 
 Localization is performed using the mechanism described in the [Messages Section](#messages-section). Localization is supported only on SVG format images.
 
-###icon:
+### icon:
 (optional, *string*)
 
 A reference to an icon that gets displayed at the top of the page next to the template name.
 
-###required:
+### required:
 (optional, *array of string*)
 
 A list of keys from the [services map](#services-section) that must be completed before the toolchain creation. Each service in the list will
@@ -218,7 +218,7 @@ required:
  - my-repo
 ```
 
-###info:
+### info:
 (optional, *object*)
 
 Gives the repo url and the repo branch where the template is hosted. This information is displayed in the sidebar on
@@ -240,37 +240,37 @@ The toolchain section is an optional section that contains info about the toolch
 
 #### Toolchain Section Properties
 
-###key:
+### key:
 (optional, *string*)
 
 Unique identifier for toolchain.
 
-###name:
+### name:
 (optional, *string*)
 
 A name for the yet-to-be created toolchain.
 
-###organization_guid:
+### organization_guid:
 (optional, *string*)
 
 Guid of the organization that this toolchain will be created in.
 
-###description:
+### description:
 (optional, *string*)
 
 A description for this toolchain.
 
 
-###Internal properties
+### Internal properties
 
 The following properties are not really of interest to template authors but are included for completeness:
 
-###generator:
+### generator:
 (optional, *string*)
 
 Metadata field about who is creating this toolchain.
 
-###template:
+### template:
 (optional, *object*)
 
 Metadata about the template that created this toolchain. It can contain the `string` or `ref` to `getting_started` text which will be displayed to the user after the toolchain is created. Following example shows its usage:
@@ -296,17 +296,17 @@ Here is the [complete list of services](services.md) you can currently include i
 
 The common part shared by all services includes the following fields:
 
-###name
+### name
 (optional, *string*)
 
 A user generated string used to identify this service in the context of the current file. This name can be used to mark a service as required.
 
-###service_id
+### service_id
 (optional, *string*)
 
 A unique string that identifies the service - this comes directly from the service catalog. Consult the [service catalog](services.md) to find the appropriate id.
 
-###parameters
+### parameters
 (optional, *string*)
 
 One or more configuration parameters for the service. These vary between services: users need to consult the catalog in order to figure out what parameters a particular service requires. Consult the [service catalog](services.md) to find the appropriate parameters for a service.
@@ -326,7 +326,7 @@ services:
 
 The following property is not of interest to template authors but is included for completeness:
 
-###schema
+### schema
 (optional, *[JSON Schema][2] object*)
 
 If provided, overrides the schema specified by the broker's catalog entry. Using a schema that differs from the catalog entry can lead to configuration errors from the broker.
@@ -344,17 +344,17 @@ Individual Templates can override any UI provided by service by specifying the n
 
 #### Form Section Properties
 
-###service_id
+### service_id
 (*string*)
 
 The service_id of the service whose UI you are overwriting. Note in the example below that you just use the service_id as a name parameter ("pipeline").
 
-###schema
+### schema
 (*$ref* to a [Custom UI][3] file)
 
 Refers to a JSON file that provides the **Custom UI** for this service. See [Template Custom UI](Template-Custom-UI) for a complete explanation of the format.
 
-###parameters
+### parameters
 (*string*)
 
 Initial values for properties that are used by the custom UI you are defining.
