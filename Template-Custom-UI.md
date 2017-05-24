@@ -1,0 +1,541 @@
+By default, the user interface (UI) for configuring a toolchain service is automatically generated based on the properties specified in the service's JSON schema. The default UI is very simple: properties of type `string` are rendered as text input fields, `boolean`s as checkboxes, etc.
+
+To override the default UI, the template author can provide a JSON file containing a **custom UI**. The custom UI format is essentially JSON Schema augmented with additional JSON Form properties. These additional properties control how the schema is rendered visually as input fields.
+
+The best way to demonstrate this is with a walkthrough of the sections of a custom UI JSON file.
+
+For reference, [here is a complete custom UI file](deploy.json) used to configure a pipeline service by collecting the region, org, space and app name.
+
+## Annotated example
+
+Here is an annotated example of a custom UI.
+
+### Boilerplate
+This boilerplate identifies the custom UI as [JSON Schema](https://json-schema.org). 
+```javascript
+{
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    ....
+```
+
+### Messages
+Refers to a locales file providing keys and translated strings for different languages. The `i18n` ref gets resolved to the keys and their strings in the client's preferred locale, allowing field names and labels to be translated.
+
+See [Template-File-Format#messages-section](Template-File-Format#messages-section) for a complete explanation of how the messages section works.
+```javascript
+    "messages": {
+        "$i18n": "locales.yml"
+    },
+```
+
+### Optional Metadata
+Title, description and long description. The long description string is rendered in the UI. Title and description are not currently displayed.
+
+```javascript
+    "title": "Sample Deploy Stage"
+    "description": "sample toolchain"
+    "longDescription": "The Delivery Pipeline automates continuous deployment."
+```
+
+### Properties
+
+Specify the properties that you want returned from this UI. The property's name (`prod-region`, `prod-organization`, etc) allows it to be referenced from the [form](#form) section.
+
+```javascript
+    "type": "object",
+    "properties": {
+        "prod-region": {
+            "description": "The bluemix region",
+            "type": "string"
+        },
+        "prod-organization": {
+            "description": "The bluemix org",
+            "type": "string"
+        },
+        "prod-space": {
+            "description": "The bluemix space",
+            "type": "string"
+        },
+        "prod-app-name": {
+            "description": "App name description",
+            "type": "string",
+            "pattern": "\\S"
+        }
+    },
+```
+### Required fields
+Adds an asterisk after all field names (for properties of type string):
+
+```javascript
+    "required": ["prod-region", "prod-organization", "prod-space", "prod-app-name"],
+```
+
+### Form
+The form definition consists of an *array* of supported UI Types (see list [here](#ui-elements)). The order of elements is preserved when rendering the UI, so order matters. For a more advanced form layout, you can make use of the [table](#table) element.
+
+Each element in the form array can either:
+
+* reference an element in the schema by name:
+
+```javascript
+{
+  "properties": {
+     ....
+     "prod-space": {
+        "description": "The bluemix space",
+        "type": "string"
+     }
+     ....
+  }
+  "form": [
+     ....
+     "items": [
+        "prod-space"
+     ]
+  ]
+}
+```
+* `key` property in the element references the name of a schema property
+
+```javascript
+{
+  "properties": {
+     ....
+     "prod-app-name": {
+        "description": "App Name",
+        "type": "string",
+        "pattern": "\\S"
+     }
+     ....
+  }
+  "form": [
+     ....
+     "items": [
+        {
+            "type": "text",
+            "readonly": false,
+            "title": "App Name",
+            "key": "prod-app-name"
+        }
+     ]
+  ]
+}
+```
+
+* not reference any element in the schema (ie. be a standalone type)
+
+```javascript
+{
+  ...
+  "form": [{
+     "type": "validator",
+     "url": "/devops/setup/bm-helper/github_helper.html"
+  }]
+}
+```
+Below is a typical example of a json form:
+
+```javascript    
+    "form": [
+        {
+            "type": "validator",
+            "url": "/devops/setup/bm-helper/helper.html"
+        },
+        {
+            "type": "text",
+            "readonly": false,
+            "title": {
+                "$ref": "#/messages/deploy.appName"
+            },
+            "key": "prod-app-name"
+        },
+        {
+            "type": "table",
+            "columnCount": 4,
+            "widths": [
+                "15%",
+                "28%",
+                "28%",
+                "28%"
+            ],
+            "items": [
+                {
+                    "type": "label",
+                    "title": ""
+                },
+                {
+                    "type": "label",
+                    "title": {
+                        "$ref": "#/messages/region"
+                    }
+                },
+                {
+                    "type": "label",
+                    "title": {
+                        "$ref": "#/messages/organization"
+                    }
+                },
+                {
+                    "type": "label",
+                    "title": {
+                        "$ref": "#/messages/space"
+                    }
+                },
+                {
+                    "type": "label",
+                    "title": {
+                        "$ref": "#/messages/prodStage"
+                    }
+                },
+                {
+                    "type": "select",
+                    "key": "prod-region"
+                },
+                {
+                    "type": "select",
+                    "key": "prod-organization"
+                },
+                {
+                    "type": "select",
+                    "key": "prod-space",
+                    "readonly": false
+                }
+            ]
+        }
+    ]
+}
+```
+Here is the screenshot of UI generated using [deploy.json](deploy.json)
+
+![Rendered Object](https://github.ibm.com/org-ids/otc-sdk/blob/master/images/pipeline_custom.png)
+
+## UI Elements
+
+The UI elements used in OTC templates follows the JSON forms syntax. 
+
+You define a properties object that is made up of one or more property objects - each one must be one of the types below.
+
+Each property object contains:
+
+* title - used for labels
+* description - used for help info
+
+* type - one of the following:
+
+   * [boolean](#boolean)
+   * [string](#string)
+   * [password](#password)
+   * [label](#label)
+   * [link](#link)
+   * [object](#object)
+   * [section](#section)
+   * [selectfieldset](#selectfieldset)
+   * [table](#table)
+   * [icon](#icon)
+   * [validator](#validator)
+
+In addition, an object can contain a special property `enum` to define a set of named constants. The details section for UI elements explains how this property is being rendered on UI.
+
+```javascript
+     "type": {
+        "description": "Choose the type of repository for your Artifactory integration.",
+        "title": "Repository type",
+        "type": "string",
+        "enum": [
+           "npm",
+           "maven"
+        ]
+     }
+```
+	
+Here are the details for the UI elements that can be used as types in the form declaration. *Note*: some of the elements have additional properties that can be set.
+
+###boolean
+
+Renders as a checkbox. Uses the *title* attribute for a label. If a *description* is provided, an info help icon will be provided. The form will respect the *default* value if set.
+
+```javascript
+"has_issues": {
+   "title": "Enable GitHub Issues",
+   "description": "Select this check box to enable GitHub Issues for lightweight issue tracking.",
+   "type": "boolean",
+   "default": true
+}
+```
+
+###string
+
+Renders as a textbox, *title* appears as label.
+
+```javascript
+"repo_name": {
+   "title": "New repository name",
+   "type": "string"
+}
+```
+
+###password
+
+Renders as a password textbox, *title* appears as label.
+
+###label
+
+Renders a label, uses *title* for text. Note you are allowed to use Markdown in the *title* property.
+
+```javascript
+"label": {
+   "title": "List title",
+   "description": "Type a title for your list.",
+   "type": "string"
+}
+```
+
+###link
+
+Renders a button, uses  *label* for the text, on-click of button, it would open up a *URL* in new tab.
+
+```javascript
+{ 
+  “type”: “link”,
+  “label”: “Test Button”,
+  “url”: “https://www.google.com/”
+}
+```
+
+###object
+
+Renders a group of related elements in a form. Below example shows how `labels` object is rendered on UI:
+
+```javascript
+"labels": {
+   "type": "object",
+   "title": "GitHub Issues use labels to track attributes. You can select which Track & Plan Work attributes",
+   "properties": {
+      "type": {"title": "type", "type": "boolean"},
+      "severity": {"title": "severity", "type": "boolean"},
+      "state": {"title": "state", "type": "boolean"},
+      "priority": {"title": "priority", "type": "boolean"},
+      "resolution": {"title": "resolution", "type": "boolean"},
+      "filedAgainst": {"title": "filedAgainst", "type": "boolean"},
+      "tags": {"title": "tags", "type": "boolean"}
+   }
+}
+```
+
+![Rendered Object](https://github.ibm.com/org-ids/otc-sdk/blob/master/images/render_object.jpg)
+
+###selectfieldset
+Renders a dropdown with options to select different UI components. UI components are group of related elements. 
+Below example shows how `selectfieldset` with options `New`, `Fork`, `Existing` and `Clone` is rendered on the UI along with their respective UI components.
+
+The `form` defines the `selectfieldset` as per the `type` property. It contains 4 UI components corresponding to the `enum` with 4 constants (new, fork, clone and link) of the `type` property. 
+
+```javascript
+{
+   "properties": {
+      "repo_name": {
+         "title": "New repository name",
+         "type": "string"
+      },
+      "repo_url": {
+         "title": "Source repository URL",
+         "description": "Type the URL of the repository that you are forking, cloning, or linking to.",
+         "type": "string"
+      },
+      "type": {
+         "title": "Repository type",
+         "type": "string",
+         "enum": [
+            "new",
+            "fork",
+            "clone",
+            "link"
+         ]
+      },
+      "private_repo": {
+         "title": "Make this repository private",
+         "description": "Select this check box to make this repository private.",
+         "type": "boolean",
+         "default": false
+      },
+      "has_issues": {
+         "title": "Enable GitHub Issues",
+         "description": "Select this check box to enable GitHub Issues for lightweight issue tracking.",
+         "type": "boolean",
+         "default": true
+      },
+      "enable_traceability": {
+         "title": "Track deployment of code changes",
+         "description": "Select this check box to track the deployment of code changes by creating tags.",
+         "type": "boolean",
+         "default": false
+      }
+   },
+   "form": [
+      ....
+     {
+        "type": "selectfieldset",
+        "key": "type",
+        "titleMap": {
+           "new": "New",
+           "fork": "Fork",
+           "link": "Existing",
+           "clone": "Clone"
+        },
+        "items": [
+           {
+              "type": "section",
+	      "description": "Create an empty repository.",
+	      "items": [
+	         "repo_name",
+	         "private_repo",
+	         "has_issues",
+	         "enable_traceability"
+	      ]
+           }, 
+           {
+              "type": "section",
+              "description": "Fork the repository that is specified in the Source repository URL field.",
+              "items": [
+                 {
+                    "type": "select",
+	            "key": "repo_url",
+	            "readonly": false
+	         },
+	         "enable_traceability"
+              ]
+           }, 
+           {
+              "type": "section",
+              "description": "Clone the repository that is specified in the Source repository URL field.",
+              "items": [
+                 "repo_name", 
+                 {
+	            "type": "select",
+	            "key": "repo_url",
+	            "readonly": false
+	         },
+	         "private_repo",
+	         "has_issues",
+	         "enable_traceability"
+              ]
+          }, 
+          {
+             "type": "section",
+             "description": "Link to the repository that is specified in the Source repository URL field.",
+             "items": [
+                {
+                   "type": "select",
+	           "key": "repo_url",
+	           "readonly": false
+                },
+                "enable_traceability"
+             ]
+          }
+       ]
+    }
+ ]
+}
+```
+
+![Selectfieldset with option clone ](https://github.ibm.com/org-ids/otc-sdk/blob/master/images/selectfieldset_clone.png)
+
+![Selectfieldset with option Existing](https://github.ibm.com/org-ids/otc-sdk/blob/master/images/selectfieldset_existing.png)
+
+![Selectfieldset with option fork](https://github.ibm.com/org-ids/otc-sdk/blob/master/images/selectfieldset_fork.png)
+
+![Selectfieldset with option New](https://github.ibm.com/org-ids/otc-sdk/blob/master/images/selectfieldset_new.png)
+
+
+ 
+###table
+Renders a complex table layout. Below is the example of json form along with the rendered UI. 
+
+It contains 3 columns and width of each column is also specified. `items` define the UI elements of each column. First three elements are part of first column, next three are a part of second and last three will go to third column
+
+```javascript
+{
+        "type": "table",
+        "columnCount": 3,
+        "widths": ["47%", "6%", "47%"],
+        "items": [
+            {
+              "type": "label",
+              "title": "Source Repository"
+            },
+            {
+              "type": "label",
+              "title": ""
+            },
+            {
+              "type": "label",
+              "title": {
+                "$ref": "Target Repository"
+              }
+            },
+            {
+              "type": "text",
+              "key": "catalog-api-repo_url"
+            },
+            {
+              "type": "icon",
+              "iconType": "right_arrow"
+            },
+            {
+              "type": "text",
+              "key": "catalog-api-repo_name"
+            },
+            {
+              "type": "text",
+              "key": "orders-api-repo_url"
+            },
+            {
+              "type": "icon",
+              "iconType": "right_arrow"
+            },
+            {
+              "type": "text",
+              "key": "orders-api-repo_name"
+            },  {
+              "type": "text",
+              "key": "ui-repo_url"
+            },
+            {
+              "type": "icon",
+              "iconType": "right_arrow"
+            },
+            {
+              "type": "text",
+              "key": "ui-repo_name"
+            }
+        ]
+      }
+```
+
+![Custom Github](https://github.ibm.com/org-ids/otc-sdk/blob/master/images/github_custom.jpg)
+
+###section
+
+Renders a group of related elements in a form.
+
+```javascript
+{
+   "type": "section",
+   "description": "Create an empty repository.",
+   "items": [
+      "repo_name",
+      "private_repo",
+      "has_issues",
+      "enable_traceability"
+   ]
+}
+```
+
+
+##Extra Types (for completeness, maybe not to be documented)
+
+###icon
+
+Renders an icon.
+
+###validator
