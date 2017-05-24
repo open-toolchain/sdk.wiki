@@ -207,7 +207,7 @@ Below is a typical example of a json form:
 ```
 Here is the screenshot of UI generated using [deploy.json](deploy.json)
 
-![Rendered Object](https://github.ibm.com/org-ids/otc-sdk/blob/master/images/pipeline_custom.png)
+![Rendered Object](https://github.com/open-toolchain/sdk/blob/master/images/pipeline_custom.png)
 
 ## UI Elements
 
@@ -250,7 +250,7 @@ In addition, an object can contain a special property `enum` to define a set of 
 	
 Here are the details for the UI elements that can be used as types in the form declaration. *Note*: some of the elements have additional properties that can be set.
 
-###boolean
+#### boolean
 
 Renders as a checkbox. Uses the *title* attribute for a label. If a *description* is provided, an info help icon will be provided. The form will respect the *default* value if set.
 
@@ -263,7 +263,7 @@ Renders as a checkbox. Uses the *title* attribute for a label. If a *description
 }
 ```
 
-###string
+### string
 
 Renders as a textbox, *title* appears as label.
 
@@ -274,11 +274,11 @@ Renders as a textbox, *title* appears as label.
 }
 ```
 
-###password
+### password
 
 Renders as a password textbox, *title* appears as label.
 
-###label
+### label
 
 Renders a label, uses *title* for text. Note you are allowed to use Markdown in the *title* property.
 
@@ -290,7 +290,7 @@ Renders a label, uses *title* for text. Note you are allowed to use Markdown in 
 }
 ```
 
-###link
+### link
 
 Renders a button, uses  *label* for the text, on-click of button, it would open up a *URL* in new tab.
 
@@ -302,7 +302,7 @@ Renders a button, uses  *label* for the text, on-click of button, it would open 
 }
 ```
 
-###object
+### object
 
 Renders a group of related elements in a form. Below example shows how `labels` object is rendered on UI:
 
@@ -322,9 +322,9 @@ Renders a group of related elements in a form. Below example shows how `labels` 
 }
 ```
 
-![Rendered Object](https://github.ibm.com/org-ids/otc-sdk/blob/master/images/render_object.jpg)
+![Rendered Object](https://github.com/open-toolchain/sdk/blob/master/images/render_object.jpg)
 
-###selectfieldset
+### selectfieldset
 Renders a dropdown with options to select different UI components. UI components are group of related elements. 
 Below example shows how `selectfieldset` with options `New`, `Fork`, `Existing` and `Clone` is rendered on the UI along with their respective UI components.
 
@@ -438,17 +438,17 @@ The `form` defines the `selectfieldset` as per the `type` property. It contains 
 }
 ```
 
-![Selectfieldset with option clone ](https://github.ibm.com/org-ids/otc-sdk/blob/master/images/selectfieldset_clone.png)
+![Selectfieldset with option clone ](https://github.com/open-toolchain/sdk/blob/master/images/selectfieldset_clone.png)
 
-![Selectfieldset with option Existing](https://github.ibm.com/org-ids/otc-sdk/blob/master/images/selectfieldset_existing.png)
+![Selectfieldset with option Existing](https://github.com/open-toolchain/sdk/blob/master/images/selectfieldset_existing.png)
 
-![Selectfieldset with option fork](https://github.ibm.com/org-ids/otc-sdk/blob/master/images/selectfieldset_fork.png)
+![Selectfieldset with option fork](https://github.com/open-toolchain/sdk/blob/master/images/selectfieldset_fork.png)
 
-![Selectfieldset with option New](https://github.ibm.com/org-ids/otc-sdk/blob/master/images/selectfieldset_new.png)
+![Selectfieldset with option New](https://github.com/open-toolchain/sdk/blob/master/images/selectfieldset_new.png)
 
 
  
-###table
+### table
 Renders a complex table layout. Below is the example of json form along with the rendered UI. 
 
 It contains 3 columns and width of each column is also specified. `items` define the UI elements of each column. First three elements are part of first column, next three are a part of second and last three will go to third column
@@ -512,9 +512,9 @@ It contains 3 columns and width of each column is also specified. `items` define
       }
 ```
 
-![Custom Github](https://github.ibm.com/org-ids/otc-sdk/blob/master/images/github_custom.jpg)
+![Custom Github](https://github.com/open-toolchain/sdk/blob/master/images/github_custom.jpg)
 
-###section
+### section
 
 Renders a group of related elements in a form.
 
