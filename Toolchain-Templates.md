@@ -11,15 +11,15 @@ Bluemix DevOps comes with a few built-in templates to help you create your first
 
 The components of an Open Toolchain Template are:
 
-### template.yml
+### toolchain.yml
 
-Each Open Toolchain Template must contain, at minimum, one main template.yml file. This file describes the tools that are to be integrated. The template.yml file can also provide default values that are to be displayed when the template is rendered.
+Each Open Toolchain Template must contain, at minimum, one main toolchain.yml file. This file describes the tools that are to be integrated. The toolchain.yml file can also provide default values that are to be displayed when the template is rendered.
 
 ### Individual files for tool integrations, ui customization and translations
 
-Although it is possible to write your entire template in just the template.yml file, it is sometimes more convienent to separate the various tools into individual files and include them into the main template.yml file. Any portion of the template can be broken up into a separate file and included by using the `file:` directive.
+Although it is possible to write your entire template in just the toolchain.yml file, it is sometimes more convienent to separate the various tools into individual files and include them into the main toolchain.yml file. Any portion of the template can be broken up into a separate file and included by using the `file:` directive.
 
-2 common use cases where you might want to consider breaking up the template.yml into smaller files are 
+2 common use cases where you might want to consider breaking up the toolchain.yml into smaller files are 
 
 i) when you are writing a custom UI that overrides the default UI for a tool 
 
@@ -35,7 +35,7 @@ Within the repo, all files must go under a top-level folder called .bluemix.
 
 Here is the Open Toolchain Template directory structure for a [Simple Toolchain](https://github.com/open-toolchain/simple-toolchain). Note that the files are all under the .bluemix folder.
 
-You can see the template.yml file is there as well as some individual files.
+You can see the toolchain.yml file is there as well as some individual files.
 
 ## How do I create an Open Toolchain Template?
 
