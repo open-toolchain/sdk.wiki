@@ -9,4 +9,4 @@ _The information contained in this publication is provided for informational pur
 The Open Toolchain Developer Documentation aims to provides the developer with everything they need to customize and extend the toolchain platform. It's organized around two main areas:
 
 1. [Toolchain Templates](Toolchain-Templates): Provides an overview of what a toolchain template is and how to go about getting started creating your own templates.
-2. [Reference Section](): Description of the [template file format](Template-File-Format) and parameters used in Open Toolchain   
+2. [Reference Section](): Reference for the [template file format](Template-File-Format), [custom UI format](Template-Custom-UI) and [parameters](Toolchain-Creation-page-params) used in Open Toolchain   
