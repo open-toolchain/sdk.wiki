@@ -57,7 +57,7 @@ You can add/remove which tools will appear on the page. Consult the [services](s
 
 To see the new template in action you can paste the url for your repo:
 
-[https://console.ng.bluemix.net/devops/setup/deploy?repositorty=YOUR_GITHUB_REPO_URL]
+[https://console.ng.bluemix.net/devops/setup/deploy?repository=YOUR_TEMPLATE_GIT_REPO_URL]
 
 ## Where do I go from here?
 
