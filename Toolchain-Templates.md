@@ -63,4 +63,4 @@ To see the new template in action you can paste the url for your repo:
 
 Once you've gotten your feet wet and have successfully customized the [Simple Toolchain](https://github.com/open-toolchain/simple-toolchain) you can consult the [Template File Format](Template-File-Format) guide for a comprehensive example of what else you can do.
 
-You should also browse the [Open Toolchain](https://github.com/open-toolchain) repo and take a look at some of the other sample templates to see some more complex examples of templates.
+You should also browse the [Open Toolchain](https://github.com/open-toolchain) org repos and take a look at some of the other sample templates to see some more complex examples of templates. You may clone any of them, and customize them further.
