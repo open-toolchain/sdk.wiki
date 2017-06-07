@@ -18,7 +18,7 @@ This curl command will return the same page you'll see if you navigate directly 
 These parameters provide the [Toolchain Template](Toolchain-Templates) that the page uses to render itself. If none of these are provided, the page will not load (you will be redirected to a "welcome" page instead).
 * `repository`: URL of the Git repository containing the template.
     Example: https://github.com/open-toolchain/simple-toolchain
-  * `branch`: The Git branch name that the template will be read from. Optional. Defaults to `master`.
+* `branch`: The Git branch name that the template will be read from. Optional. Defaults to `master`.
 * `zip_url`: URL of a zip file containing the template. The `zip_url` is mutually exclusive with `repository`.
 * `redirect_uri`: URL where the page should be redirected upon successful creation of a toolchain. A `toolchain_url` query parameter will be added to the `redirect_uri` to allow further introspection of the toolchain.
 
