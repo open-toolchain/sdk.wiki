@@ -20,6 +20,7 @@ These parameters provide the [Toolchain Template](Toolchain-Templates) that the 
     Example: https://github.com/open-toolchain/simple-toolchain
   * `branch`: The Git branch name that the template will be read from. Optional. Defaults to `master`.
 * `zip_url`: URL of a zip file containing the template. The `zip_url` is mutually exclusive with `repository`.
+* `redirect_uri`: URL where the page should be redirected upon successful creation of a toolchain. A `toolchain_url` query parameter will be added to the `redirect_uri` to allow further introspection of the toolchain.
 
 ### Setting the application info
 The following params allow the toolchain to be associated with a CloudFoundry app immediately upon creation. They are mainly used to implement the workflow of Bluemix Console's "Enable Continuous Delivery" button.
