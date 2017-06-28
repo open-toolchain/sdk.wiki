@@ -21,11 +21,26 @@ i) adding the validator to the broker catalog service definition
 ii) implementing the apv protocol in the broker code to handle your service's needs
 
 
-### Adding validator to broker catalog
+## Adding validator to broker catalog
 
-### Implementing the apv protocol
+## Implementing the apv protocol
 
 As mentioned previously, the APV protocol consists of 3 different parts: authorize, populate and validate. Users are free to implement as much of the protocol as is useful for their particular needs. 
+
+The cycle for APV always works in the following manner:
+
+Authorize -> if response is 200, proceed to Populate step. If response is 401, render authorize button for OAuth flow. The authorize flow only runs once when the page is initially rendered. Once the auth has been completed it doesn't run again.
+
+Populate -> the schema + contents are sent down to the broker, and the broker has a chance to add/modify values and send them back to the form. 
+
+Validate -> the schema + contents are send down to the broker and the broker can mark fields as invalid and provide and error message to display in the UI.
+
+The populate and validate steps are run continuously upon any updates in the UI.
+
+### APV broker endpoint
+
+In order to receive calls from the UI, your broker needs to handle the '' endpoint.
+
 
 
  
