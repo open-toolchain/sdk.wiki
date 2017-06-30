@@ -48,6 +48,21 @@ In order to receive calls from the UI, your broker needs to handle the `/[SERVIC
 "services": [{
 ``` 
 
-To handle the apv calls for this instance, you had have to add a handler for `/todolist-broker/api/v1/form`.
+To handle the apv calls for this instance, you must add a handler for `/todolist-broker/api/v1/form`.
+
+### APV Request
+
+The apv request.body contains the following values:
+
+service_id - the service id that this call is meant for. This is useful if you have packaged multiple services into one broker and want to be able to differentiate between apv calls.
+
+type - the type of request. Value must be `authenticate`, `populate` or `validate`.
+
+
+
+
+
+
+
  
 
