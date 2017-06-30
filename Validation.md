@@ -41,12 +41,13 @@ The populate and validate steps are run continuously upon any updates in the UI.
 
 In order to receive calls from the UI, your broker needs to handle the `/[SERVICE_ID_URL]/v1/form` endpoint. The value for SERVICE_ID can be found in the broker-catalog.json entry for your service - under the url property. For example, here is an excerpt from the todolist-broker entry in the catalog:
 
-```    "url": "/todolist-broker/api",
-        "brokerName": "todoListBroker",
-        "type": "service_broker",
-        "services": [{``` 
+```    
+"url": "/todolist-broker/api",
+"brokerName": "todoListBroker",
+"type": "service_broker",
+"services": [{
+``` 
 
-
-
+To handle the apv calls for this instance, you had have to add a handler for `/todolist-broker/api/v1/form`.
  
 
