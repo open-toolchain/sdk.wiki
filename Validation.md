@@ -39,7 +39,7 @@ The populate and validate steps are run continuously upon any updates in the UI.
 
 ### APV broker endpoint
 
-In order to receive calls from the UI, your broker needs to handle a '/[_SERVICE_ID_/api/v1/form' endpoint.
+In order to receive calls from the UI, your broker needs to handle a `/[_SERVICE_ID_/api/v1/form` endpoint.
 
 
 
