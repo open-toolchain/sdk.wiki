@@ -71,8 +71,9 @@ The `authenticate` call allows the broker to check if a user is authenticated.
 
 Name | Description
 ---------- | -------------
-service_id | The start date is after end date.
-type | The start date is before the current date.
+service_id | the service id
+type | "authenticate"
+userInfo | userInfo
 
 #### Responses
 
@@ -87,9 +88,12 @@ Response | Description
 
 Name | Description
 ---------- | -------------
-service_id | The start date is after end date.
-type | The start date is before the current date.
-
+service_id | the service id
+type | "populate"
+userInfo | userInfo
+properties | properties
+cf | cfTarget
+          
 #### Responses
 
 Response | Description
@@ -103,9 +107,12 @@ Response | Description
 
 Name | Description
 ---------- | -------------
-service_id | The start date is after end date.
-type | The start date is before the current date.
-
+service_id | the service id
+type | "populate"
+userInfo | userInfo
+properties | properties
+validationType | "create"
+            
 #### Responses
 
 Response | Description
