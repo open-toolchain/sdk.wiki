@@ -39,7 +39,7 @@ The populate and validate steps are run continuously upon any updates in the UI.
 
 ### APV broker endpoint
 
-In order to receive calls from the UI, your broker needs to handle the `/[SERVICE_ID_URL]/v1/form` endpoint. The value for SERVICE_ID can be found in the broker-catalog.json entry for your service - under the url property. For example, here is an excerpt from the todolist-broker entry in the catalog:
+In order to receive calls from the UI, your broker needs to handle a POST to the `/[SERVICE_ID_URL]/v1/form` endpoint. The value for SERVICE_ID can be found in the broker-catalog.json entry for your service - under the url property. For example, here is an excerpt from the todolist-broker entry in the catalog:
 
 ```    
 "url": "/todolist-broker/api",
@@ -52,12 +52,66 @@ To handle the apv calls for this instance, you must add a handler for `/todolist
 
 ### APV Request
 
-The apv request.body contains the following values:
+The apv request always contains the following parameters:
+
+| Name | Located in | Description |
+| ---- | ---------- | ----------- |
+| service_id | body | the service id that this call is meant for. This is useful if you have packaged multiple services into one broker and want to be able to differentiate between apv calls. | 
+| type | body | Pet object that needs to be added to the store | 
 
 service_id - the service id that this call is meant for. This is useful if you have packaged multiple services into one broker and want to be able to differentiate between apv calls.
 
 type - the type of request. Value must be `authenticate`, `populate` or `validate`.
 
+### Authenticate
+
+The `authenticate` call allows the broker to check if a user is authenticated. 
+
+#### Parameters
+
+Name | Description
+---------- | -------------
+service_id | The start date is after end date.
+type | The start date is before the current date.
+
+#### Responses
+
+Response | Description
+---------- | -------------
+200 | The start date is after end date.
+401 | The start date is before the current date.
+
+### Populate
+
+#### Parameters
+
+Name | Description
+---------- | -------------
+service_id | The start date is after end date.
+type | The start date is before the current date.
+
+#### Responses
+
+Response | Description
+---------- | -------------
+200 | The start date is after end date.
+401 | The start date is before the current date.
+
+### Validate
+
+#### Parameters
+
+Name | Description
+---------- | -------------
+service_id | The start date is after end date.
+type | The start date is before the current date.
+
+#### Responses
+
+Response | Description
+---------- | -------------
+200 | The start date is after end date.
+401 | The start date is before the current date.
 
 
 
