@@ -7,6 +7,10 @@ There are currently 2 types of validation that are supported for templates:
 
 # Schema-based validation
 
+The values provided by the user are validated against the schema using jsen. This is often the easiest way to include validation of user entered properties as it doesn't involve any code.
+
+Here is a link to the [JSON Schema spec](http://json-schema.org/documentation.html) and this is the link that deals with [schema validation](http://json-schema.org/latest/json-schema-validation.html).
+
 # Custom asyc validation
 
 There are lots of cases where the template needs to interact with the broker to validate parameters or provide a set of values to display in the UI.
@@ -17,8 +21,8 @@ APV describes the steps of the validation protocol - first a check for authoriza
 
 There are 2 parts to enabling custom validation for a service:
 
-i) adding the validator to the broker catalog service definition
-ii) implementing the apv protocol in the broker code to handle your service's needs
+* adding the validator to the broker catalog service definition
+* implementing the apv protocol in the broker code to handle your service's needs
 
 
 ## Adding validator to broker catalog
