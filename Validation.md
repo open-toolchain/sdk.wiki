@@ -81,6 +81,8 @@ The apv request always contains the following parameters:
 
 The `authenticate` call allows the broker to check if a user is authenticated. If 200 is received in the response, it will proceed to call `populate`.
 
+If no authentication is needed, the broker should just return a 200.
+
 #### Parameters
 
 Name | Description
@@ -99,6 +101,8 @@ Response | Description
 ### Populate
 
 The `populate` call happen initially when the page loads and after any subsequent changes to the form values. The current form properties are passed to the broker. The broker can make modifications to the properties and send them back in the response and they will be reflected in the UI. This provides a mechanism to populate fields etc.
+
+At a minimum, the broker must respond with 200 and the same list of properties sent in. 
 
 Upon receiving a 200 from the `populate` call, `validate` is called.
 
@@ -135,6 +139,7 @@ var propertiesData = req.body.properties;
 propertiesData.myField.validationMessage = "Not a valid entry";
 return res.status(200).json({properties: propertiesData});
 ```
+At a minimum, the broker must respond with 200 and the same list of properties sent in. 
 
 #### Parameters
 
