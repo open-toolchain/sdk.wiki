@@ -15,7 +15,7 @@ Here is an [excellent guide to JSON Schema](http://spacetelescope.github.io/unde
 
 # Custom asyc validation
 
-There are lots of cases where the template needs to interact with the broker to validate parameters or provide a set of values to display in the UI.
+There are also cases where the template needs to interact with the broker to validate parameters or provide a set of values to display in the UI.
 
 For these cases we provide a mechanism to talk to the broker that provides the integration - it is called APV (stands for "authorize, populate and validate").
 
