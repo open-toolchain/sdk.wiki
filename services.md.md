@@ -1,14 +1,14 @@
 # Services  
 
 
-Services form the backbone of your template - these are the integrations that you want to use in your toolchain.  
+Services form the backbone of your template, providing the integrations that you want to use in your toolchain.  
 
-Here is a current list of the services available to be used in your  template.  
+Here is a current list of the services available to be used in your template.  
 
 * [Alert Notification](#alertnotification)
 * [Availability Monitoring](#apm)
 * [Artifactory](#artifactory)
-* [Other Tool](#customtool)
+* [Other tool](#customtool)
 * [DevOps Insights](#draservicebroker)
 * [Application Security on Cloud](#appscan)
 * [Cloud Event Management](#eventmanagement)
@@ -36,7 +36,7 @@ Here is a current list of the services available to be used in your  template.
 
 Receive notifications about issues during your DevOps process. Spend more time innovating, confident that you're not ignoring critical issues.
 
- If you don't have an Alert Notification account, [sign up for one](https://console.ng.bluemix.net/catalog/services/ibm-alert-notification/).
+ If you don't have an IBM&trade; Alert Notification account, [sign up for one](https://console.ng.bluemix.net/catalog/services/ibm-alert-notification/).
 
 ### id:  
 
@@ -69,7 +69,7 @@ description: Type the password that the Alert Notification service generated for
 
 ## <a name=apm></a>Availability Monitoring
 
-Test, monitor, and improve your application’s health as you build it. Isolate problems, identify patterns, and improve performance before users are affected. Test your app from locations around the world, integrate with delivery pipelines, and gain insights on how to continuously optimize your code.
+Test, monitor, and improve your application’s health as you build it using IBM&trade; Bluemix Availability Monitoring. Isolate problems, identify patterns, and improve performance before users are affected. Test your app from locations around the world, integrate with delivery pipelines, and gain insights on how to continuously optimize your code.
 
 ### id:  
 
@@ -101,7 +101,7 @@ name: name
 
 type: string  
 
-description: Type a name for this specific tool integration; for example: my-artifactory.  
+description: Type a name for this specific tool integration; for example: `my-artifactory`.  
 
 ***
 name: dashboard_url  
@@ -122,7 +122,7 @@ name: user_id
 
 type: string  
 
-description: Type the User ID or email for your Artifactory repository.  
+description: Type the user ID or email for your Artifactory repository.  
 
 ***
 name: token  
@@ -155,7 +155,7 @@ description: Type the URL for your Artifactory snapshot repository.
 ***
   
 
-## <a name=customtool></a>Other Tool
+## <a name=customtool></a>Other tool
 
 Create a custom integration with any tool that your team uses, and make the integration available to your team and to the other tools in the toolchain.
 
@@ -176,7 +176,8 @@ name: lifecyclePhase
 
 type: string  
 
-description: Select the lifecycle phase of the IBM Bluemix Garage Method that is the most closely associated with this tool.  
+description: Select the lifecycle phase of the [IBM&trade; Bluemix&trade; Garage Method](https://www.ibm.com/devops/method
+) that is the most closely associated with this tool.  
 
 ***
 name: imageUrl  
@@ -225,7 +226,7 @@ description: (Advanced) Type any information that is needed to integrate with ot
 
 ## <a name=draservicebroker></a>DevOps Insights
 
-DevOps Insights aggregates data from multiple tools and provides insights to improve the agility, reliability, and security of your applications and your DevOps process. Use its built-in dashboards and data reporting services to learn where you most need to improve your developer productivity, code quality, and delivery cycle times.
+IBM Cloud DevOps Insights aggregates data from multiple tools and provides insights to improve the agility, reliability, and security of your applications and your DevOps process. Use its built-in dashboards and data reporting services to learn where you most need to improve your developer productivity, code quality, and delivery cycle times.
 
 ### id:  
 
@@ -277,14 +278,14 @@ name: dashboard_url
 
 type: string  
 
-description: Type the URL of the instance of Application Security on Cloud that you want to open when you click the card.  
+description: Type the URL of the instance of Application Security on Cloud that you want to open when the card is clicked. 
 
 ***
   
 
 ## <a name=eventmanagement></a>Cloud Event Management
 
-Help your DevOps team achieve reliable operational health, service quality, and continuous improvement goals. Harness disparate sources of measurement, synchronize your teams, and expedite mean time to repair, all with immediate time to value and low total cost of ownership.
+Help your DevOps team achieve reliable operational health, service quality, and continuous improvement goals using the IBM Cloud Event Management for Bluemix service. Harness disparate sources of measurement, synchronize your teams, and expedite mean time to repair, all with immediate time to value and low total cost of ownership.
 
 ### id:  
 
@@ -294,7 +295,7 @@ eventmanagement
 
 ## <a name=github></a>GitHub Enterprise
 
-GitHub Enterprise makes social coding possible for large-scale enterprise software development teams that use Bluemix Dedicated.
+IBM Bluemix Dedicated for GitHub Enterprise makes social coding possible for large-scale enterprise software development teams that use Bluemix Dedicated.
 
 ### id:  
 
@@ -325,23 +326,23 @@ description: undefined
 ***
 name: private_repo  
 
-type: boolean  
+type: Boolean  
 
 description: Select this check box to make this repository private.  
 
 ***
 name: has_issues  
 
-type: boolean  
+type: Boolean  
 
 description: Select this check box to enable GitHub Issues for lightweight issue tracking.  
 
 ***
 name: enable_traceability  
 
-type: boolean  
+type: Boolean  
 
-description: Select this check box to track the deployment of code changes by creating tags, labels and comments on commits, pull requests and referenced issues.  
+description: Select this check box to track the deployment of code changes by creating tags, labels and comments on commits, pull requests, and referenced issues.  
 
 ***
   
@@ -379,16 +380,16 @@ description: undefined
 ***
 name: has_issues  
 
-type: boolean  
+type: Boolean  
 
 description: Select this check box to enable GitHub Issues for lightweight issue tracking.  
 
 ***
 name: enable_traceability  
 
-type: boolean  
+type: Boolean  
 
-description: Select this check box to track the deployment of code changes by creating tags, labels and comments on commits, pull requests and referenced issues.  
+description: Select this check box to track the deployment of code changes by creating tags, labels and comments on commits, pull requests, and referenced issues.  
 
 ***
   
@@ -426,23 +427,23 @@ description: undefined
 ***
 name: private_repo  
 
-type: boolean  
+type: Boolean  
 
 description: Select this check box to make this repository private.  
 
 ***
 name: has_issues  
 
-type: boolean  
+type: Boolean  
 
 description: Select this check box to enable GitHub Issues for lightweight issue tracking.  
 
 ***
 name: enable_traceability  
 
-type: boolean  
+type: Boolean  
 
-description: Select this check box to track the deployment of code changes by creating tags, labels and comments on commits, pull requests and referenced issues.  
+description: Select this check box to track the deployment of code changes by creating tags, labels and comments on commits, pull requests, and referenced issues.  
 
 ***
   
@@ -480,23 +481,23 @@ description: undefined
 ***
 name: private_repo  
 
-type: boolean  
+type: Boolean  
 
 description: Select this check box to make this repository private.  
 
 ***
 name: has_issues  
 
-type: boolean  
+type: Boolean  
 
 description: Select this check box to enable Issues for lightweight issue tracking.  
 
 ***
 name: enable_traceability  
 
-type: boolean  
+type: Boolean  
 
-description: Select this check box to track the deployment of code changes by creating tags, labels and comments on commits, pull requests and referenced issues.  
+description: Select this check box to track the deployment of code changes by creating tags, labels and comments on commits, pull requests, and referenced issues.  
 
 ***
   
@@ -505,7 +506,7 @@ description: Select this check box to track the deployment of code changes by cr
 
 With the Jenkins tool integration, you can send your Jenkins job notifications to other tools in your toolchain, such as Slack and PagerDuty. To trace code in deployments, you can add deployment messages to your Git commits and your related Git or JIRA issues. You can also view your deployments on the Toolchain Connections page. You can feed test results to DevOps Insights, add automated quality gates, and track your deployment risk.
 
-Before you create an integration, you must have a Jenkins server.
+Before you create an integration with Jenkins, you must have a Jenkins server.
 
 
 For instructions, see [Configuring Jenkins](https://console.ng.bluemix.net/docs/services/ContinuousDelivery/toolchains_integrations.html#jenkins).
@@ -527,14 +528,14 @@ name: dashboard_url
 
 type: string  
 
-description: Type the URL of the Jenkins server that you want to open when you click the Jenkins card in your toolchain.  
+description: Type the URL of the Jenkins server that you want to open when the Jenkins card in your toolchain is clicked.  
 
 ***
 name: webhook_url  
 
 type: string  
 
-description: Paste this webhook into the URL field of the Notification Plugin on your Jenkins server.  
+description: Paste this webhook into the **URL** field of the Notification Plugin on your Jenkins server.  
 
 ***
   
@@ -543,7 +544,7 @@ description: Paste this webhook into the URL field of the Notification Plugin on
 
 The JIRA tool integration updates your project's issues whenever Jenkins or Delivery Pipeline runs a deployment. When this tool integration is part of a toolchain that contains DevOps Insights, DevOps Insights can mine JIRA issues to provide perspectives on your project's quality. In order for the JIRA tool integration to track your issues, you must use [JIRA Smart Commits](https://confluence.atlassian.com/fisheye/using-smart-commits-298976812.html) in your commit messages.
 
-For detailed instructions, see [Configuring JIRA](https://console.ng.bluemix.net/docs/services/ContinuousDelivery/toolchains_integrations.html#jira).
+For detailed instructions, see [Configuring JIRA](https://console.ng.bluemix.net/docs/services/ContinuousDelivery/toolchains_integrations.html#jira) in the Bluemix Docs.
 
 ### id:  
 
@@ -597,21 +598,21 @@ name: password
 
 type: password  
 
-description: Your password is required only if you are connecting to a private JIRA instance or if you are connecting to a public instance and want to receive traceability information. Otherwise, you do not need to enter your user name.  
+description: Your password is required only if you are connecting to a private JIRA instance or if you are connecting to a public instance and want to receive traceability information. Otherwise, you do not need to enter your password.  
 
 ***
 name: enable_traceability  
 
-type: boolean  
+type: Boolean  
 
-description: Select this check box to track the deployment of code changes by creating tags, labels and comments on commits, pull requests and referenced issues.  
+description: Select this check box to track the deployment of code changes by creating tags, labels and comments on commits, pull requests, and referenced issues.  
 
 ***
   
 
 ## <a name=nexus></a>Nexus
 
-With the Nexus tool integration, pipelines in your toolchain can publish and retrieve versioned apps and their dependencies by using central repositories that are accessible from other environments.
+With the Nexus Repository OSS tool integration, pipelines in your toolchain can publish and retrieve versioned apps and their dependencies by using central repositories that are accessible from other environments.
 
 Before you create this tool integration, you must have a Nexus server set up and configured.
 
@@ -621,7 +622,7 @@ This tool integration will contain the following information:
 - The credentials for Maven or npm to connect to your Nexus server. For an npm registry, you must provide an email address and a Nexus authentication token. For a Maven repository, you must provide your Nexus user ID and password.
 - The connection URLs that are used by the build tools for your npm registry or Maven repository.
 
-To use the integration information in a pipeline, see [Configuring a Nexus npm build job in your pipeline](https://console.ng.bluemix.net/docs/services/ContinuousDelivery/toolchains_integrations.html#config_nexus_npm) or [Configuring a Nexus Maven build job in your pipeline](https://console.ng.bluemix.net/docs/services/ContinuousDelivery/toolchains_integrations.html#config_nexus_maven).
+To use the integration information in a pipeline, see [Configuring a Nexus npm build job in your pipeline](https://console.ng.bluemix.net/docs/services/ContinuousDelivery/toolchains_integrations.html#config_nexus_npm) or [Configuring a Nexus Maven build job in your pipeline](https://console.ng.bluemix.net/docs/services/ContinuousDelivery/toolchains_integrations.html#config_nexus_maven) in the Bluemix Docs.
 
 ### id:  
 
@@ -633,14 +634,14 @@ name: name
 
 type: string  
 
-description: Type a name for this specific tool integration; for example: my-nexus.  
+description: Type a name for this specific tool integration; for example: `my-nexus`.  
 
 ***
 name: dashboard_url  
 
 type: string  
 
-description: Type the URL that you want to navigate to when you click the Nexus integration tile.  
+description: Type the URL that you want to navigate to when the Nexus integration card is clicked.  
 
 ***
 name: type  
@@ -689,7 +690,7 @@ description: Type the URL for your Nexus snapshot repository.
 
 ## <a name=nodered></a>Node-RED
 
-With Node-RED, you can wire together hardware devices, APIs, and online services in new and interesting ways.
+With the Node-RED brwoser-based flow editor. you can wire together hardware devices, APIs, and online services in new and interesting ways.
 
 ### id:  
 
@@ -740,7 +741,7 @@ name: api_key
 
 type: string  
 
-description: Type your API access key. You can find or create this key on the Configuration/API Access section of the PagerDuty website. [PagerDuty Support article on how to get API Key](https://support.pagerduty.com/hc/en-us/articles/202829310-Generating-an-API-Key).  
+description: Type your API access key. You can find or create this key on the Configuration/API Access section of the PagerDuty website. See the [PagerDuty Support article on how to get API Key](https://support.pagerduty.com/hc/en-us/articles/202829310-Generating-an-API-Key).  
 
 ***
 name: service_name  
@@ -768,7 +769,7 @@ description: Type the phone number of the user to contact when an alert is poste
 
 ## <a name=pipeline></a>Delivery Pipeline
 
-The Delivery Pipeline service automates continuous deployment.
+The Delivery Pipeline is part of the IBM Bluemix Continuous Delivery service.  It automates continuous deployment.
 
 ### id:  
 
@@ -785,7 +786,7 @@ description: undefined
 ***
 name: ui_pipeline  
 
-type: boolean  
+type: Boolean  
 
 description: When this check box is selected, the applications that this pipeline deploys are shown in the View app menu on the toolchain page. This setting is best for UI apps that can be accessed from a browser.  
 
@@ -794,7 +795,7 @@ description: When this check box is selected, the applications that this pipelin
 
 ## <a name=rationalteamconcert></a>Rational Team Concert
 
-Teams use Rational Team Concert to integrate development tasks, including iteration planning, change management, defect tracking, source control, build automation, and reporting.
+Teams use IBMRational Team Concert&tm; to integrate development tasks, including iteration planning, change management, defect tracking, source control, build automation, and reporting.
 
 ### id:  
 
@@ -848,7 +849,7 @@ description: undefined
 
 ## <a name=runbookautomation></a>IBM Runbook Automation
 
-Use IBM Runbook Automation to build and execute runbooks that can help IT staff to solve common operational problems. IBM Runbooks Automation can automate procedures that do not require human interaction, thereby increasing the efficiency of IT operations processes. Operators can spend more time innovating and are freed from performing time-consuming manual tasks.
+Use the IBM Runbook Automation service to build and execute runbooks that can help IT staff to solve common operational problems. IBM Runbooks Automation can automate procedures that do not require human interaction, thereby increasing the efficiency of IT operations processes. Operators can spend more time innovating and are freed from performing time-consuming manual tasks.
 
 ### id:  
 
@@ -971,7 +972,7 @@ timeline
 
 ## <a name=urbancodedeploy></a>UrbanCode Deploy
 
-View deployment trends across applications, teams, and environments. Find bottlenecks in the delivery pipeline and which areas are more efficient. This tool is configured on the Settings tab in DevOps Insights. For more information, see the Docs.
+View deployment trends across applications, teams, and environments. Find bottlenecks in the delivery pipeline and which areas are more efficient. IBM UrbanCode Deploys  is configured on the **Settings** tab in DevOps Insights. For more information, see [Showing data from IBM UrbanCode Deploy servers](https://console.bluemix.net/docs/services/DevOpsInsights/uc_insights_connect_ucd.html#connect_ucd) in the Bluemix Docs.
 
 ### id:  
 
