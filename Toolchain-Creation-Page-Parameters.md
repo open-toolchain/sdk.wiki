@@ -56,6 +56,6 @@ function parse(value) {
 	return value;
 }
 ```
-Thus a URL parameter `&foo=true` will be injected into the template as a boolean value `true`, not the string `"true"`.
+Thus, a URL parameter `&foo=true` will be injected into the template as a Boolean value `true`, not the string `"true"`.
 
 [add-toolchain]: https://github.com/open-toolchain/add-toolchain
