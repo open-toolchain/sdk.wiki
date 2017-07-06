@@ -121,8 +121,21 @@ Response | Description
 
 ### Validate
 
-`Validate` is called on the initial page load and after any subsequent changes to the form values.
- 
+`Validate` is called on the initial page load and after any subsequent changes to the form values. The current form properties are passed to the broker.
+
+The broker can then proceed to validate each property. If a problem is found with a property, a `validationMessage` describing what is wrong with the property is added. This will be displayed in the UI.
+
+If all of the properties pass validation, the broker must return the properties without any modifications.
+
+For example, here is how you would indicate that there is a problem with a property named myField:
+
+```
+var propertiesData = req.body.properties;
+//Do some validation on properties, determine that myField is incorrect
+propertiesData.myField.validationMessage = "Not a valid entry";
+return res.status(200).json({properties: propertiesData});
+```
+
 #### Parameters
 
 Name | Description
