@@ -11,6 +11,8 @@ The values provided by the user are validated against the schema using jsen. Thi
 
 Here is a link to the [JSON Schema spec](http://json-schema.org/documentation.html) and this is the link that deals with [schema validation](http://json-schema.org/latest/json-schema-validation.html).
 
+Here is an [excellent guide to JSON Schema](http://spacetelescope.github.io/understanding-json-schema/UnderstandingJSONSchema.pdf).
+
 # Custom asyc validation
 
 There are lots of cases where the template needs to interact with the broker to validate parameters or provide a set of values to display in the UI.
