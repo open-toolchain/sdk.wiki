@@ -1,0 +1,61 @@
+The "Create a Toolchain toolchain page" (also called the setup page,) is hosted at `https://console.bluemix.net/devops/setup/deploy`.
+
+The page allows callers to provide certain parameters that drive toolchain creation. The parameters are documented here. Please note that none of these API details are stable.
+
+### Use of GET or POST
+Parameters can be provided to the page in the query (`?repository=…`) or in the POST body as `application/x-www-form-urlencoded` data.
+
+#### POST example
+This following curl command returns the same page you will see if you navigate directly to [/devops/setup/deploy?repository=https://github.com/open-toolchain/simple-toolchain&branch=dedicated](https://console.bluemix.net/devops/setup/deploy?repository=https://github.com/open-toolchain/simple-toolchain&branch=dedicated).
+
+    curl -X POST -H "Cookie: ___" \
+      -d repository=https%3A%2F%2Fgithub.com%2Fopen-toolchain%2Fsimple-toolchain&branch=dedicated \
+      https://console.bluemix.net/devops/setup/deploy
+
+## Parameters
+Template, application, and page display details are set using a variety of parameters.  You can also create custom parameters.
+
+### Setting the template
+A few parameters provide the [Toolchain Template](Toolchain-Templates) that the page uses to render itself. If none of these parameters are provided, the page will not load (you will be redirected to a "welcome" page instead).
+* `repository`: URL of the Git repository containing the template.
+    Example: https://github.com/open-toolchain/simple-toolchain
+* `branch`: The Git branch name that the template will be read from. Optional. Defaults to `master`.
+* `zip_url`: URL of a compressed file containing the template. The `zip_url` parameter is mutually exclusive with the `repository` parameter.
+* `redirect_uri`: URL where the page should be redirected upon successful creation of a toolchain. A `toolchain_url` query parameter will be added to the `redirect_uri` parameter to allow further introspection of the toolchain.
+
+### Setting the application information
+The following params allow the toolchain to be associated with a CloudFoundry app immediately upon creation. They are mainly used to implement the workflow of the Bluemix console "Enable Continuous Delivery" button.
+
+At present, setting these parameters will cause the `repository` and `zip_url` parameterss to be ignored; instead, the template will be fetched from [add-toolchain]. (Note that this is kind of surprising, so it mig change in the future.)
+
+* `application_guid`: GUID of the CloudFoundry application that the created toolchain will be associated with.
+* `region_id`: The region ID that the CF app is running in. Examples: `ibm:yp:us-south`, `ibm:yp:eu-gb`.
+* `zip_location`: Provides the URL of a compressed (.zip) file containing the boilerplate code for the app. Some templates use this URL to configure tools. For example, [add-toolchain] uses the boilerplate URL to configure the GitHub service such that created repos are initialized with the contents of the boilerplate compressed (.zip) file.
+
+### Page display options
+You can control page display options by using the following queru settings:
+* `auth`: Loading the page with `auth=false` in the query allows it to render for users who have not logged in. (Note that this is currently an implementation detail, not part of the API, and it is subject to change.)
+* `nocreate`: Loading the page with `nocreate` in the query will disable the **Create** button. Instead of creating the toolchain, the page will log the POST body to the browser's JavaScript console. this parameter is useful for debugging.
+
+### Other parameters
+Any parameters not documented easrlier in this document can be provided and referenced as the target of a `{{mustache}}` expression within a toolchain template.
+
+For example, loading the page using the URL `/devops/setup/deploy?repository=/devops/setup/deploy?repository=https://github.com/me/myrepo&fizz=buzz` will allow the toolchain template hosted at https://github.com/me/myrepo to contain mustache templates `{{fizz}}`, which evaluate to `"buzz"` at creation time.
+
+Query parameters are parsed into typed values using a JSON-like algorithm: 
+```js
+function parse(value) {
+	switch (true) {
+		case "null" === value:
+		case "true" === value:
+		case "false" === value:
+		case /^-?(0|[1-9]\d*)(\.\d+)?([Ee][+-]?\d+)?$/.test(value):
+		case /^("(((?=\\)\\(["\\\/bfnrt]|u[0-9a-fA-F]{4}))|[^"\\\0-\x1F\x7F]+)*")$/.test(value):
+			return JSON.parse(value);
+	}
+	return value;
+}
+```
+Thus a URL parameter `&foo=true` will be injected into the template as a boolean value `true`, not the string `"true"`.
+
+[add-toolchain]: https://github.com/open-toolchain/add-toolchain
