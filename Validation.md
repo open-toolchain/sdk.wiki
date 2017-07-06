@@ -79,7 +79,7 @@ The apv request always contains the following parameters:
 
 ### Authenticate
 
-The `authenticate` call allows the broker to check if a user is authenticated. 
+The `authenticate` call allows the broker to check if a user is authenticated. If 200 is received in the response, it will proceed to call `populate`.
 
 #### Parameters
 
@@ -97,6 +97,10 @@ Response | Description
 401 | The user is not authenticated
 
 ### Populate
+
+The `populate` call happen initially when the page loads and after any subsequent changes to the form values. The current form properties are passed to the broker. The broker can make modifications to the properties and send them back in the response and they will be reflected in the UI. This provides a mechanism to populate fields etc.
+
+Upon receiving a 200 from the `populate` call, `validate` is called.
 
 #### Parameters
 
@@ -117,6 +121,8 @@ Response | Description
 
 ### Validate
 
+`Validate` is called on the initial page load and after any subsequent changes to the form values.
+ 
 #### Parameters
 
 Name | Description
