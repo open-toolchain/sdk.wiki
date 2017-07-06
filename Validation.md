@@ -7,7 +7,7 @@ There are currently 2 types of validation that are supported for templates:
 
 # Schema-based validation
 
-The values provided by the user are validated against the schema using jsen. This is often the easiest way to include validation of user entered properties as it doesn't involve any code.
+The values provided by the user are validated against the schema using [JSEN](https://bugventure.github.io/jsen/). This is often the easiest way to include validation of user entered properties as it doesn't involve any code.
 
 Here is a link to the [JSON Schema spec](http://json-schema.org/documentation.html) and this is the link that deals with [schema validation](http://json-schema.org/latest/json-schema-validation.html).
 
