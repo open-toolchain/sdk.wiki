@@ -74,11 +74,8 @@ The apv request always contains the following parameters:
 | Name | Located in | Description |
 | ---- | ---------- | ----------- |
 | service_id | body | the service id that this call is meant for. This is useful if you have packaged multiple services into one broker and want to be able to differentiate between apv calls. | 
-| type | body | Pet object that needs to be added to the store | 
+| type | body | the type of request. Value must be `authenticate`, `populate` or `validate`. | 
 
-service_id - the service id that this call is meant for. This is useful if you have packaged multiple services into one broker and want to be able to differentiate between apv calls.
-
-type - the type of request. Value must be `authenticate`, `populate` or `validate`.
 
 ### Authenticate
 
