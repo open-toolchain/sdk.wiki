@@ -29,6 +29,17 @@ There are 2 parts to enabling custom validation for a service:
 
 ## Adding validator to broker catalog
 
+To add a validator to the broker catalog you must add the following JSON to the form declaration for your broker:
+
+```
+"form": [
+{		
+  "type": "validator",		
+  "source": "broker",		
+  "version": "1"		
+},
+etc.
+```
 ## Implementing the apv protocol
 
 As mentioned previously, the APV protocol consists of 3 different parts: authorize, populate and validate. Users are free to implement as much of the protocol as is useful for their particular needs. 
