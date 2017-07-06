@@ -1,6 +1,6 @@
-By default, the user interface (UI) for configuring a toolchain service is automatically generated based on the properties specified in the service's JSON schema. The default UI is very simple: properties of type `string` are rendered as text input fields, `boolean`s as checkboxes, etc.
+By default, the user interface (UI) for configuring a toolchain service is automatically generated based on the properties specified in the service's JSON schema. The default UI is very simple: properties of type `string` are rendered as text input fields, `Boolean value as checkboxes, and so on.
 
-To override the default UI, the template author can provide a JSON file containing a **custom UI**. The custom UI format is essentially JSON Schema augmented with additional JSON Form properties. These additional properties control how the schema is rendered visually as input fields.
+To override the default UI, the template author can provide a JSON file containing a custom UI. The custom UI format is essentially JSON Schema augmented with additional JSON Form properties. These additional properties control how the schema is rendered visually as input fields.
 
 The best way to demonstrate this is with a walkthrough of the sections of a custom UI JSON file.
 
@@ -8,7 +8,7 @@ For reference, [here is a complete custom UI file](https://github.com/open-toolc
 
 ## Annotated example
 
-Here is an annotated example of a custom UI.
+This section provides an annotated example of a custom UI.
 
 ### Boilerplate
 This boilerplate identifies the custom UI as [JSON Schema](https://json-schema.org). 
@@ -19,16 +19,16 @@ This boilerplate identifies the custom UI as [JSON Schema](https://json-schema.o
 ```
 
 ### Messages
-Refers to a locales file providing keys and translated strings for different languages. The `i18n` ref gets resolved to the keys and their strings in the client's preferred locale, allowing field names and labels to be translated.
+Refers to a locales file providing keys and translated strings for different languages. The `i18n` reference gets resolved to the keys and their strings in the client's preferred locale, allowing field names and labels to be translated.
 
-See [Template-File-Format#messages-section](Template-File-Format#messages-section) for a complete explanation of how the messages section works.
+See the [Template-File-Format#messages-section](Template-File-Format#messages-section) for a complete explanation of how the messages section works.
 ```javascript
     "messages": {
         "$i18n": "locales.yml"
     },
 ```
 
-### Optional Metadata
+### Optional metadata
 Title, description and long description. The long description string is rendered in the UI. Title and description are not currently displayed.
 
 ```javascript
@@ -39,7 +39,7 @@ Title, description and long description. The long description string is rendered
 
 ### Properties
 
-Specify the properties that you want returned from this UI. The property's name (`prod-region`, `prod-organization`, etc) allows it to be referenced from the [form](#form) section.
+Specify the properties that you want returned from this UI. The property's name (`prod-region`, `prod-organization`, and so on) allows it to be referenced from the [form](#form) section.
 
 ```javascript
     "type": "object",
@@ -64,7 +64,7 @@ Specify the properties that you want returned from this UI. The property's name 
     },
 ```
 ### Required fields
-Adds an asterisk after all field names (for properties of type string):
+Adds an asterisk after all field names (for properties of type `string`):
 
 ```javascript
     "required": ["prod-region", "prod-organization", "prod-space", "prod-app-name"],
@@ -77,150 +77,151 @@ Each element in the form array can either:
 
 * reference an element in the schema by name:
 
-```javascript
-{
-  "properties": {
-     ....
-     "prod-space": {
-        "description": "The bluemix space",
-        "type": "string"
-     }
-     ....
-  }
-  "form": [
-     ....
-     "items": [
-        "prod-space"
-     ]
-  ]
-}
-```
-* `key` property in the element references the name of a schema property
-
-```javascript
-{
-  "properties": {
-     ....
-     "prod-app-name": {
-        "description": "App Name",
-        "type": "string",
-        "pattern": "\\S"
-     }
-     ....
-  }
-  "form": [
-     ....
-     "items": [
-        {
-            "type": "text",
-            "readonly": false,
-            "title": "App Name",
-            "key": "prod-app-name"
+   ```javascript
+   {
+     "properties": {
+        ....
+        "prod-space": {
+           "description": "The bluemix space",
+           "type": "string"
         }
+        ....
+     }
+     "form": [
+        ....
+        "items": [
+           "prod-space"
+        ]
      ]
-  ]
-}
-```
+   }
+   ```
+* Reference the name of a schema property in a `key` property
 
-* not reference any element in the schema (ie. be a standalone type)
-
-```javascript
-{
-  ...
-  "form": [{
-     "type": "validator",
-     "url": "/devops/setup/bm-helper/github_helper.html"
-  }]
-}
-```
-Below is a typical example of a json form:
-
-```javascript    
-    "form": [
-        {
-            "type": "validator",
-            "url": "/devops/setup/bm-helper/helper.html"
-        },
-        {
-            "type": "text",
-            "readonly": false,
-            "title": {
-                "$ref": "#/messages/deploy.appName"
-            },
-            "key": "prod-app-name"
-        },
-        {
-            "type": "table",
-            "columnCount": 4,
-            "widths": [
-                "15%",
-                "28%",
-                "28%",
-                "28%"
-            ],
-            "items": [
-                {
-                    "type": "label",
-                    "title": ""
-                },
-                {
-                    "type": "label",
-                    "title": {
-                        "$ref": "#/messages/region"
-                    }
-                },
-                {
-                    "type": "label",
-                    "title": {
-                        "$ref": "#/messages/organization"
-                    }
-                },
-                {
-                    "type": "label",
-                    "title": {
-                        "$ref": "#/messages/space"
-                    }
-                },
-                {
-                    "type": "label",
-                    "title": {
-                        "$ref": "#/messages/prodStage"
-                    }
-                },
-                {
-                    "type": "select",
-                    "key": "prod-region"
-                },
-                {
-                    "type": "select",
-                    "key": "prod-organization"
-                },
-                {
-                    "type": "select",
-                    "key": "prod-space",
-                    "readonly": false
-                }
-            ]
+   ```javascript
+   {
+     "properties": {
+        ....
+        "prod-app-name": {
+           "description": "App Name",
+           "type": "string",
+           "pattern": "\\S"
         }
-    ]
-}
-```
-Here is the screenshot of UI generated using [deploy.json](https://github.com/open-toolchain/simple-toolchain/blob/master/.bluemix/deploy.json)
+        ....
+     }
+     "form": [
+        ....
+        "items": [
+           {
+               "type": "text",
+               "readonly": false,
+               "title": "App Name",
+               "key": "prod-app-name"
+           }
+        ]
+     ]
+   }
+   ```
+
+* not reference any element in the schema, as a standalone type
+
+   ```javascript
+   {
+     ...
+     "form": [{
+        "type": "validator",
+        "url": "/devops/setup/bm-helper/github_helper.html"
+     }]
+   }
+   ```
+
+Below is a typical example of a JSON form:
+
+   ```javascript    
+       "form": [
+           {
+               "type": "validator",
+               "url": "/devops/setup/bm-helper/helper.html"
+           },
+           {
+               "type": "text",
+               "readonly": false,
+               "title": {
+                   "$ref": "#/messages/deploy.appName"
+               },
+               "key": "prod-app-name"
+           },
+           {
+               "type": "table",
+               "columnCount": 4,
+               "widths": [
+                   "15%",
+                   "28%",
+                   "28%",
+                   "28%"
+               ],
+               "items": [
+                   {
+                       "type": "label",
+                       "title": ""
+                   },
+                   {
+                       "type": "label",
+                       "title": {
+                           "$ref": "#/messages/region"
+                       }
+                   },
+                   {
+                       "type": "label",
+                       "title": {
+                           "$ref": "#/messages/organization"
+                       }
+                   },
+                   {
+                       "type": "label",
+                       "title": {
+                           "$ref": "#/messages/space"
+                       }
+                   },
+                   {
+                       "type": "label",
+                       "title": {
+                           "$ref": "#/messages/prodStage"
+                       }
+                    },
+                    {
+                        "type": "select",
+                        "key": "prod-region"
+                    },
+                    {
+                        "type": "select",
+                        "key": "prod-organization"
+                    },
+                    {
+                        "type": "select",
+                        "key": "prod-space",
+                        "readonly": false
+                   }
+               ]
+           }
+        ]
+     }
+     ```
+
+Here is the screenshot of UI generated using [deploy.json](https://github.com/open-toolchain/simple-toolchain/blob/master/.bluemix/deploy.json):
 
 ![Rendered Object](https://github.com/open-toolchain/sdk/blob/master/images/pipeline_custom.png)
 
-## UI Elements
+## UI elements
 
 The UI elements used in OTC templates follows the JSON forms syntax. 
 
-You define a properties object that is made up of one or more property objects - each one must be one of the types below.
+You define a properties object that is made up of one or more property objects. Each one must be one of the types below.
 
-Each property object contains:
+Each property object contains the following elements:
 
-* title - used for labels
-* description - used for help info
-
-* type - one of the following:
+* title: used for labels
+* description: used for help information
+* type: one of the following:
 
    * [boolean](#boolean)
    * [string](#string)
@@ -234,7 +235,7 @@ Each property object contains:
    * [icon](#icon)
    * [validator](#validator)
 
-In addition, an object can contain a special property `enum` to define a set of named constants. The details section for UI elements explains how this property is being rendered on UI.
+In addition, an object can contain a special property `enum` to define a set of named constants. The details section for UI elements explains how this property is being rendered on the UI.
 
 ```javascript
      "type": {
@@ -248,11 +249,13 @@ In addition, an object can contain a special property `enum` to define a set of 
      }
 ```
 	
-Here are the details for the UI elements that can be used as types in the form declaration. *Note*: some of the elements have additional properties that can be set.
+Here are the details for the UI elements that can be used as types in the form declaration. 
+
+**Note**: Some of the elements have additional properties that can be set.
 
 #### boolean
 
-Renders as a checkbox. Uses the *title* attribute for a label. If a *description* is provided, an info help icon will be provided. The form will respect the *default* value if set.
+Renders as a checkbox. Uses the *title* attribute for a label. If *description* text is provided, an info help icon will be provided. The form will respect the *default* value if set.
 
 ```javascript
 "has_issues": {
@@ -280,7 +283,7 @@ Renders as a password textbox, *title* appears as label.
 
 ### label
 
-Renders a label, uses *title* for text. Note you are allowed to use Markdown in the *title* property.
+Renders a label, uses *title* for text. Note that you are allowed to use markdown in the *title* property.
 
 ```javascript
 "label": {
@@ -292,7 +295,7 @@ Renders a label, uses *title* for text. Note you are allowed to use Markdown in 
 
 ### link
 
-Renders a button, uses  *label* for the text, on-click of button, it would open up a *URL* in new tab.
+Renders a button, uses  *label* for the text; Upon a click of button, it opens up a *URL* in a new tab.
 
 ```javascript
 { 
@@ -304,7 +307,7 @@ Renders a button, uses  *label* for the text, on-click of button, it would open 
 
 ### object
 
-Renders a group of related elements in a form. Below example shows how `labels` object is rendered on UI:
+Renders a group of related elements in a form. The following example shows how the `labels` object is rendered on the UI:
 
 ```javascript
 "labels": {
@@ -325,10 +328,10 @@ Renders a group of related elements in a form. Below example shows how `labels` 
 ![Rendered Object](https://github.com/open-toolchain/sdk/blob/master/images/render_object.jpg)
 
 ### selectfieldset
-Renders a dropdown with options to select different UI components. UI components are group of related elements. 
-Below example shows how `selectfieldset` with options `New`, `Fork`, `Existing` and `Clone` is rendered on the UI along with their respective UI components.
+Renders a dropdown menu with options to select different UI components. UI components are a group of related elements. 
+The following example shows how `selectfieldset` with options `New`, `Fork`, `Existing` and `Clone` is rendered on the UI, along with their respective UI components.
 
-The `form` defines the `selectfieldset` as per the `type` property. It contains 4 UI components corresponding to the `enum` with 4 constants (new, fork, clone and link) of the `type` property. 
+The `form` defines the `selectfieldset` as per the `type` property. It contains four UI components corresponding to the `enum` with four constants (new, fork, clone, and link) of the `type` property. 
 
 ```javascript
 {
@@ -449,9 +452,9 @@ The `form` defines the `selectfieldset` as per the `type` property. It contains 
 
  
 ### table
-Renders a complex table layout. Below is the example of json form along with the rendered UI. 
+Renders a complex table layout. The following example shows a JSON form along with the rendered UI. 
 
-It contains 3 columns and width of each column is also specified. `items` define the UI elements of each column. First three elements are part of first column, next three are a part of second and last three will go to third column
+It contains three columns and the width of each column is also specified. The `items` property defines the UI elements of each column. The first three elements are part of the first column, the next three are a part of the second column, and the last three will go to the third column.
 
 ```javascript
 {
