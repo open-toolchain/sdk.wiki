@@ -1,6 +1,8 @@
 # Toolchain YML
 
-## Toolchain Format
+The format of the toolchain template file is described in detail in this document.
+
+## Toolchain format
 
 ```yml
 version: '2'
@@ -34,9 +36,11 @@ form:
     parameters:
 
 ```
-# Toolchain Format Section by Section
+# Toolchain format, section by section
 
-## Top Level Sections
+Use the following reference material to understand the content of each section of the toolchain file. You can find examples and learn what is required or optional. 
+
+## Top level sections
 
 ```
 version: '2' => required
@@ -52,22 +56,21 @@ services:
 form:
 ```
 
-The top level of the template specified the current template [version](#version) (required), the [Messages Section](#messages-section), the [Template Section](#template-section) (required), the [Toolchain Section](#toolchain-section), the [Services Section](#services-section) and the [Form Section](#form-section).
+The top level of the template specifies the current template [version](#version) (required), the [Messages Section](#messages-section), the [Template Section](#template-section) (required), the [Toolchain Section](#toolchain-section), the [Services Section](#services-section) and the [Form Section](#form-section).
 
 ### Version
 ### version: '2'
 (*required*, *string*)
 
-The current version of the template format - this value is constant and not user-modifiable. 
+The current version of the template format. This value is constant and not cannot be modified by the users of the toolchain teamplate. 
 
 ---
 
-### Messages Section
+### Messages Ssection
 
-#### Overview
-The messages section is an optional section that defines a way to import the template strings and their translations required. It contains the special i18n ref which resolves to the keys and their strings in a client's preferred locale.
+The messages section is an optional section that defines a way to import the template strings and their translations required. It contains the special `i18n` ref that resolves to the keys and their strings in a client's preferred locale.
 
-The following example shows an $i18n reference to a `locales.yml` file
+The following example shows an $i18n reference to a `locales.yml` file:
 
 ```yml
 messages: 
@@ -91,16 +94,16 @@ Finally, the template engine would replace `i18n` with only the strings for a cl
 }
 ```
 
-The messages file(s) that get imported by the locales.yml may contain strings that can be used in 3 places:
+The messages file(s) that get imported by the `locales.yml` file can contain strings that can be used in three places:
 
 * Template strings
 * UI strings
 * SVG image strings
 
-This [messages.yml](messages.yml) is an example of a message file that contains all 3 types of strings.
+This [messages.yml](messages.yml) file is an example of a message file that contains all three types of strings.
 
-Template strings are json refs substitution for the values in the template (ex name, description etc)
-In the below example, the name and description are local json refs to the keys `template.name` and `template.description` of `messages` object respectively:
+Template strings are JSON ref substitutions for the values in the template such as name or description.
+In the following example, the name and description are local JSON references to the keys `template.name` and `template.description` of  the `messages` object, respectively:
 
 ```yml
 name:
@@ -116,29 +119,27 @@ name: "Simple Cloud Foundry Toolchain"
 description: "sample toolchain"
 ```
 
-UI strings are used to translate custom UI elements. See the [Form Section](#form-section) for more info on how to localize a custom UI.
+UI strings are used to translate custom UI elements. See the [Form section](#form-section) for more information on how to localize a custom UI.
 
-SVG Strings are used to externalize the text in SVG images. This is done by assigining an id(matching with one of the keys in messages) to the text that you want translated. For example here we assign the id "issueTracker" :
+SVG strings are used to externalize the text in SVG images. This is done by assigning an ID (matching with one of the keys in messages) to the text that you want translated. For example here we assign the ID "issueTracker" :
 
 ```xml
 <text id="issueTracker" transform="matrix(0.9271 0 0 1 1.9888 130.2944)" class="st26 st27">ISSUE TRACKER</text>
 ```
 
-#### Messages Section Properties
+#### Messages section properties
 
 ### messages:
 (optional, *$i18n*)
 
-An $i18n ref to the yml file location that contains the english strings as well as their translations.
+An $i18n ref to the yml file location that contains the English strings as well as their translations.
 
 ---
-### Template Section
+### Template section
 
-#### Overview
+The template section contains metadata about the template, and it is the other element that is required in order to render a template, in additional to the [version](#version) parameter.
 
-The template section contains metadata about the template and is the other required element in order to render a template (the other, if you recall, was the [version](#version) parameter).
-
-You don't need to write very much in order to produce a valid template. Here, for example, is the world's smallest (valid) template:
+You don't need to write very much in order to produce a valid template. Here, for example, is the world's smallest (valid) toolchain template:
 
 ```
 ---
@@ -147,11 +148,11 @@ template:
   
 ```
 
-This template, of course, doesn't do very much but it will still render.
+This template, of course, doesn't do very much, but it will still render.
 
 Here are the other properties that can be added to make the template more useful.
 
-#### Template Section Properties
+#### Template section properties
 
 ### name:
 (optional, *string*)
@@ -165,13 +166,12 @@ name: "Simple Cloud Foundry Toolchain"
 ### description:
 (optional, *string* in [Markdown format][1])
 
-The description of the template. It is displayed to the user in the sidebar on the setup page. Conventionally, the description should tell the user what the template is for, explain what services the template adds to created toolchains, and offer links to more detailed documentation.
+The description of the template. The description text is displayed to the user in the sidebar on the setup page. Conventionally, the description should tell the user what the template is for, explain what services the template adds to created toolchains, and offer links to more detailed documentation.
 
 ### header:
 (optional, *string* in [Markdown format][1])
 
-The `header` will be displayed to the user in the setup page's main content area. While `header` can contain any Markdown
-text, it conventionally contains just a single image tag. For example, this is a typical header:
+The `header` property will be displayed to the user in the setup page's main content area. While the `header` property can contain any markdown text, it conventionally contains just a single image tag. For example, the following is a typical header:
 
 ```yml
 header: '![Image showing preview of the toolchain](toolchain.svg)'
@@ -180,7 +180,7 @@ header: '![Image showing preview of the toolchain](toolchain.svg)'
 Breaking down the parts of the header shown above:
 
 * `Image showing preview of the toolchain`: Gives the alt text for the image tag.
-* `toolchain.svg`: Gives the path to the header image file. In this case `toolchain.svg` is an SVG image located in
+* `toolchain.svg`: Gives the path to the header image file. In this case, `toolchain.svg` is an SVG image located in
   the same folder as the template's `toolchain.yml` file.
 
 Note that the setup page applies special styling to the first image (if any) present in the header field, by resizing it
@@ -195,12 +195,12 @@ The template can indicate that an SVG header image should be localized. To enabl
 header: '![](toolchain.svg?localize)'
 ```
 
-Localization is performed using the mechanism described in the [Messages Section](#messages-section). Localization is supported only on SVG format images.
+Localization is performed using the mechanism described in the [Messages Section](#messages-section). Localization is supported only for SVG format images.
 
 ### icon:
 (optional, *string*)
 
-A reference to an icon that gets displayed at the top of the page next to the template name.
+A reference to an icon that is displayed at the top of the page next to the template name.
 
 ### required:
 (optional, *array of string*)
@@ -232,18 +232,16 @@ info:
 
 ---
 
-### Toolchain Section
+### Toolchain section
 
-#### Overview
+The toolchain section is an optional section that contains information about the toolchain to be created.
 
-The toolchain section is an optional section that contains info about the toolchain to be created.
-
-#### Toolchain Section Properties
+#### Toolchain section properties
 
 ### key:
 (optional, *string*)
 
-Unique identifier for toolchain.
+Unique identifier for the toolchain.
 
 ### name:
 (optional, *string*)
@@ -253,7 +251,7 @@ A name for the yet-to-be created toolchain.
 ### organization_guid:
 (optional, *string*)
 
-Guid of the organization that this toolchain will be created in.
+Globally unique identify (GUID) of the organization that this toolchain will be created in.
 
 ### description:
 (optional, *string*)
@@ -263,7 +261,7 @@ A description for this toolchain.
 
 ### Internal properties
 
-The following properties are not really of interest to template authors but are included for completeness:
+The following properties are not really of interest to template authors, but they are included for completeness:
 
 ### generator:
 (optional, *string*)
@@ -273,7 +271,7 @@ Metadata field about who is creating this toolchain.
 ### template:
 (optional, *object*)
 
-Metadata about the template that created this toolchain. It can contain the `string` or `ref` to `getting_started` text which will be displayed to the user after the toolchain is created. Following example shows its usage:
+Metadata about the template that created this toolchain. It can contain the `string` or `ref` to `getting_started` text that will be displayed to the user after the toolchain is created. The following example shows its usage:
 
 ```yml
 template:
@@ -282,16 +280,14 @@ template:
 
 ---
 
-### Services Section
-
-#### Overview
+### Services section
 
 The services section is where you define the services that are to be used in your toolchain. While the format of each service definition is generally the same, you need to consult the service's schema to determine what parameters the service requires.
 
 Here is the [complete list of services](services.md) you can currently include in your templates.
 
 
-#### Services Section Properties
+#### Services section properties
 
 
 The common part shared by all services includes the following fields:
@@ -299,12 +295,12 @@ The common part shared by all services includes the following fields:
 ### name
 (optional, *string*)
 
-A user generated string used to identify this service in the context of the current file. This name can be used to mark a service as required.
+A user-generated string used to identify this service in the context of the current file. This name can be used to mark a service as required.
 
 ### service_id
 (optional, *string*)
 
-A unique string that identifies the service - this comes directly from the service catalog. Consult the [service catalog](services.md) to find the appropriate id.
+A unique string that identifies the service. This string comes directly from the service catalog. Consult the [service catalog](services.md) to find the appropriate ID.
 
 ### parameters
 (optional, *string*)
@@ -324,35 +320,33 @@ services:
 
 #### Internal properties
 
-The following property is not of interest to template authors but is included for completeness:
+The following property is not of interest to template authors, but it is included for completeness:
 
 ### schema
 (optional, *[JSON Schema][2] object*)
 
-If provided, overrides the schema specified by the broker's catalog entry. Using a schema that differs from the catalog entry can lead to configuration errors from the broker.
+If provided, overrides the schema specified by the broker's catalog entry. Note that using a schema that differs from the catalog entry can lead to configuration errors from the broker.
 
 ---
 
-### Form Section
-
-#### Overview
+### Form section
 
 All services that require parameters will have a default UI provided by the setup page. Services can also specify a custom UI by providing a forms element in their declaration. 
 
-Individual Templates can override any UI provided by service by specifying the new UI in a new section. This section needs to contain:
+Individual templates can override any UI provided by a service by specifying the new UI in a new section. This section needs to contain these form properties:
 
 
-#### Form Section Properties
+#### Form section properties
 
 ### service_id
 (*string*)
 
-The service_id of the service whose UI you are overwriting. Note in the example below that you just use the service_id as a name parameter ("pipeline").
+The service_id of the service whose UI you are overwriting. In the example provided below, note that you just use the service_id as a name parameter ("pipeline").
 
 ### schema
 (*$ref* to a [Custom UI][3] file)
 
-Refers to a JSON file that provides the **Custom UI** for this service. See [Template Custom UI](Template-Custom-UI) for a complete explanation of the format.
+Refers to a JSON file that provides the custom UI for this service. See [Template Custom UI](Template-Custom-UI) for a complete explanation of the format.
 
 ### parameters
 (*string*)
@@ -371,7 +365,7 @@ form:
         prod-app-name: "{{sample-repo.parameters.repo_name}}"
 ```
 
-For more information about how to extend the UI, please see the [Custom UI Example](customuiexample.md).
+For more information about how to extend the UI, see the [Custom UI Example](customuiexample.md).
 
 
 [1]: https://daringfireball.net/projects/markdown/syntax
