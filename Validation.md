@@ -79,8 +79,8 @@ userInfo | userInfo
 
 Response | Description
 ---------- | -------------
-200 | The start date is after end date.
-401 | The start date is before the current date.
+200 | The user is authenticated
+401 | The user is not authenticated
 
 ### Populate
 
@@ -98,8 +98,8 @@ cf | cfTarget
 
 Response | Description
 ---------- | -------------
-200 | The start date is after end date.
-401 | The start date is before the current date.
+200 | Populate completed
+
 
 ### Validate
 
@@ -117,8 +117,7 @@ validationType | "create"
 
 Response | Description
 ---------- | -------------
-200 | The start date is after end date.
-401 | The start date is before the current date.
+200 | Validation completed
 
 
 
