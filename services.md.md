@@ -36,7 +36,7 @@ Here is a current list of the services available to be used in your template.
 
 Receive notifications about issues during your DevOps process. Spend more time innovating, confident that you're not ignoring critical issues.
 
- If you don't have an IBM&trade; Alert Notification account, [sign up for one](https://console.ng.bluemix.net/catalog/services/ibm-alert-notification/).
+ If you don't have an IBM&reg; Alert Notification account, [sign up for one](https://console.ng.bluemix.net/catalog/services/ibm-alert-notification/).
 
 ### id:  
 
@@ -69,7 +69,7 @@ description: Type the password that the Alert Notification service generated for
 
 ## <a name=apm></a>Availability Monitoring
 
-Test, monitor, and improve your application’s health as you build it using IBM&trade; Bluemix Availability Monitoring. Isolate problems, identify patterns, and improve performance before users are affected. Test your app from locations around the world, integrate with delivery pipelines, and gain insights on how to continuously optimize your code.
+Test, monitor, and improve your application’s health as you build it using IBM&reg; Bluemix Availability Monitoring. Isolate problems, identify patterns, and improve performance before users are affected. Test your app from locations around the world, integrate with delivery pipelines, and gain insights on how to continuously optimize your code.
 
 ### id:  
 
@@ -176,7 +176,7 @@ name: lifecyclePhase
 
 type: string  
 
-description: Select the lifecycle phase of the [IBM&trade; Bluemix&trade; Garage Method](https://www.ibm.com/devops/method
+description: Select the lifecycle phase of the [IBM&reg; Bluemix&reg; Garage Method](https://www.ibm.com/devops/method
 ) that is the most closely associated with this tool.  
 
 ***
@@ -769,7 +769,7 @@ description: Type the phone number of the user to contact when an alert is poste
 
 ## <a name=pipeline></a>Delivery Pipeline
 
-The Delivery Pipeline is part of the IBM Bluemix Continuous Delivery service.  It automates continuous deployment.
+The Delivery Pipeline is part of the IBM&reg; Bluemix&reg; Continuous Delivery service.  It automates continuous deployment.
 
 ### id:  
 
@@ -795,7 +795,7 @@ description: When this check box is selected, the applications that this pipelin
 
 ## <a name=rationalteamconcert></a>Rational Team Concert
 
-Teams use IBMRational Team Concert&tm; to integrate development tasks, including iteration planning, change management, defect tracking, source control, build automation, and reporting.
+Teams use IBMRational Team Concert&trade; to integrate development tasks, including iteration planning, change management, defect tracking, source control, build automation, and reporting.
 
 ### id:  
 
