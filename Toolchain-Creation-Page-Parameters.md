@@ -12,6 +12,13 @@ This following curl command returns the same page you will see if you navigate d
       -d repository=https%3A%2F%2Fgithub.com%2Fopen-toolchain%2Fsimple-toolchain&branch=dedicated \
       https://console.bluemix.net/devops/setup/deploy
 
+#### Headless Toolchain Creation
+A toolchain can also be created directly through a POST request without going to Toolchain Creation page using the parameters autocreate, repository, orgGuid, spaceGuid and env_Id. The following curl command creates a toolchain in the organization "abc" and redirects to created toolchain page. It can also redirect to the URI mentioned in the redirect_uri query parameter.
+
+   curl -X POST -H "Cookie: ___" \
+      -d repository=https%3A%2F%2Fgithub.com%2Fopen-toolchain%2Fsimple-toolchain&branch=dedicated&orgGuid=abc&spaceGuid=abc&env_Id=abc \
+      https://dev-console.bluemix.net/devops/setup/deploy
+
 ## Parameters
 Template, application, and page display details are set using a variety of parameters.  You can also create custom parameters.
 
