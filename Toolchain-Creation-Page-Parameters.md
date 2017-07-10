@@ -43,8 +43,8 @@ At present, setting these parameters will cause the `repository` and `zip_url` p
 * `zip_location`: Provides the URL of a compressed (.zip) file containing the boilerplate code for the app. Some templates use this URL to configure tools. For example, [add-toolchain] uses the boilerplate URL to configure the GitHub service such that created repos are initialized with the contents of the boilerplate compressed (.zip) file.
 
 ### Headless Toolchain Creation
-A few parameters provide the API `https://console.bluemix.net/devops/setup/deploy`, information to create a toolchain, without going to Toolchain Creation page.
-The request should be POST and the parameter `autocreate` should `true` for this flow otherwise it will just load the Toolchain Creation page. We will get the error, if no OrgGuid, spaceGuid or envId are provided for the headless creation
+The following params provide the API `https://console.bluemix.net/devops/setup/deploy`, information to create a toolchain, without going to Toolchain Creation page.
+The request should be POST and the param `autocreate` should `true` for this flow otherwise it will just load the Toolchain Creation page. We will get the error, if no OrgGuid, spaceGuid or envId are provided for the headless creation.
 
 * `repository`: URL of the Git repository containing the template.
     Example: https://github.com/open-toolchain/simple-toolchain
