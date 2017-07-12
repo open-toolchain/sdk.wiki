@@ -3,7 +3,7 @@
 There are currently 2 types of validation that are supported for templates:
 
 * Schema-based validation
-* Custom asyc broker-based validation
+* Custom broker-based validation
 
 # Schema-based validation
 
@@ -13,7 +13,7 @@ Here is a link to the [JSON Schema spec](http://json-schema.org/documentation.ht
 
 Here is an [excellent guide to JSON Schema](http://spacetelescope.github.io/understanding-json-schema/UnderstandingJSONSchema.pdf).
 
-# Custom asyc validation
+# Custom broker-based validation
 
 There are also cases where the template needs to interact with the broker to validate parameters or provide a set of values to display in the UI.
 
