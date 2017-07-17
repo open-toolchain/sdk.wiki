@@ -44,7 +44,7 @@ At present, setting these parameters will cause the `repository` and `zip_url` p
 
 ### Headless Toolchain Creation
 The following params provide the API `https://console.bluemix.net/devops/setup/deploy`, information to create a toolchain, without going to Toolchain Creation page.
-The request should be POST and the param `autocreate` should `true` for this flow otherwise it will just load the Toolchain Creation page. We will get the error, if no OrgGuid, spaceGuid or envId are provided for the headless creation.
+The request should be POST and the param `autocreate` should be `true` for this flow otherwise it will just load the Toolchain Creation page. We will get the error, if no OrgGuid, spaceGuid or envId are provided for the headless creation.
 
 * `repository`: URL of the Git repository containing the template.
     Example: https://github.com/open-toolchain/simple-toolchain
