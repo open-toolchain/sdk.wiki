@@ -1,9 +1,9 @@
-The "Create a Toolchain toolchain page" (also called the setup page,) is hosted at `https://console.bluemix.net/devops/setup/deploy`.
+The "Create a toolchain page" (also called the toolchain creation page) is hosted at `https://console.bluemix.net/devops/setup/deploy`.
 
-The page allows callers to provide certain parameters that drive toolchain creation. The parameters are documented here. Please note that none of these API details are stable.
+The page allows users to provide certain parameters that drive toolchain creation. The parameters are documented here. **Please note that none of these API details are stable**.
 
 ### Use of GET or POST
-Parameters can be provided to the page in the query (`?repository=…`) or in the POST body as `application/x-www-form-urlencoded` data.
+Parameters can be provided to the toolchain creation page in the query (`?repository=…`) or in the POST body as `application/x-www-form-urlencoded` data.
 
 #### POST example
 This following curl command returns the same page you will see if you navigate directly to [/devops/setup/deploy?repository=https://github.com/open-toolchain/simple-toolchain&branch=dedicated](https://console.bluemix.net/devops/setup/deploy?repository=https://github.com/open-toolchain/simple-toolchain&branch=dedicated).
@@ -13,9 +13,9 @@ This following curl command returns the same page you will see if you navigate d
       https://console.bluemix.net/devops/setup/deploy
 
 #### Headless Toolchain Creation
-A toolchain can also be created directly through a POST request without going to Toolchain Creation page with the parameters autocreate, repository, orgGuid, spaceGuid and env_Id.
+A toolchain can also be created directly through a POST request without going to toolchain creation page with the parameters autocreate, repository, orgGuid, spaceGuid and env_Id.
 
-The following curl command creates a toolchain in the organization "abc" and redirects to created toolchain page. It can also redirect to the URI mentioned in the redirect_uri query parameter.
+The following curl command creates a toolchain in the organization "abc" and redirects to the created toolchain page (as if the user clicked **Create** on the toolchain creation page). It can also redirect to the URI mentioned in the redirect_uri query parameter.
 
     curl -X POST -H "Cookie: ___" \
       -d repository=https%3A%2F%2Fgithub.com%2Fopen-toolchain%2Fsimple-
@@ -34,34 +34,34 @@ A few parameters provide the [Toolchain Template](Toolchain-Templates) that the 
 * `redirect_uri`: URL where the page should be redirected upon successful creation of a toolchain. A `toolchain_url` query parameter will be added to the `redirect_uri` parameter to allow further introspection of the toolchain.
 
 ### Setting the application information
-The following params allow the toolchain to be associated with a CloudFoundry app immediately upon creation. They are mainly used to implement the workflow of the Bluemix console "Enable Continuous Delivery" button.
+The following parameters allow the toolchain to be associated with a Cloud Foundry app immediately upon creation. They are mainly used to implement the workflow of the Bluemix app dashboard overview page "Enable Continuous Delivery" button.
 
-At present, setting these parameters will cause the `repository` and `zip_url` parameterss to be ignored; instead, the template will be fetched from [add-toolchain]. (Note that this is kind of surprising, so it mig change in the future.)
+At present, setting these parameters will cause the `repository` and `zip_url` parameterss to be ignored; instead, the template will be fetched from [add-toolchain]. (Note that this is kind of surprising, so it might change in the future.)
 
-* `application_guid`: GUID of the CloudFoundry application that the created toolchain will be associated with.
-* `region_id`: The region ID that the CF app is running in. Examples: `ibm:yp:us-south`, `ibm:yp:eu-gb`.
-* `zip_location`: Provides the URL of a compressed (.zip) file containing the boilerplate code for the app. Some templates use this URL to configure tools. For example, [add-toolchain] uses the boilerplate URL to configure the GitHub service such that created repos are initialized with the contents of the boilerplate compressed (.zip) file.
+* `application_guid`: The GUID of the Cloud Foundry application that the created toolchain will be associated with.
+* `region_id`: The Bluemix region ID that the CF app is running in. Examples: `ibm:yp:us-south`, `ibm:yp:eu-gb`.
+* `zip_location`:  The URL of a compressed (.zip) file containing the boilerplate code for the app. Some templates use this URL to configure tools. For example, [add-toolchain] uses the boilerplate URL to configure the GitHub service such that created repos are initialized with the contents of the boilerplate compressed (.zip) file.
 
 ### Headless Toolchain Creation
 The following params provide the API `https://console.bluemix.net/devops/setup/deploy`, information to create a toolchain, without going to Toolchain Creation page.
-The request should be POST and the param `autocreate` should be `true` for this flow otherwise it will just load the Toolchain Creation page. We will get the error, if no OrgGuid, spaceGuid or envId are provided for the headless creation.
+The request should be POST and the param `autocreate` should be `true` for this flow otherwise it will just load the Toolchain Creation page. You just specify OrgGuid, spaceGuid, and envId for the headless creation.
 
-* `repository`: URL of the Git repository containing the template.
+* `repository`: The URL of the Git repository containing the template.
     Example: https://github.com/open-toolchain/simple-toolchain
 * `branch`: The Git branch name that the template will be read from. Optional. Defaults to `master`.
-* `zip_url`: URL of a compressed file containing the template. The `zip_url` parameter is mutually exclusive with the `repository` parameter.
-* `orgGuid`: guid of an org where toolchain will be created
-* `spaceGuid`: guid of a space where toolchain will be created
-* `autocreate`: true. If this param is not provided, then the creation will be ignored and it will just load the setup page.
-* `redirect_uri`: URL where the page should be redirected upon successful creation of a toolchain. A `toolchain_url` query parameter will be added to the `redirect_uri` parameter to allow further introspection of the toolchain. If not provided, it will redirect to created toolchain page.
+* `zip_url`: The URL of a compressed file containing the template. The `zip_url` parameter is mutually exclusive with the `repository` parameter.
+* `orgGuid`: The GUID of an org where toolchain will be created
+* `spaceGuid`: The GUID of a space where toolchain will be created
+* `autocreate`: true. If this param is not provided, then the creation will be ignored and it will just load the toolchain creation page.
+* `redirect_uri`: The URL where the page should be redirected upon successful creation of a toolchain. A `toolchain_url` query parameter will be added to the `redirect_uri` parameter to allow further introspection of the toolchain. If not provided, it will redirect to created toolchain page.
 
 ### Page display options
-You can control page display options by using the following queru settings:
+You can control page display options by using the following query settings:
 * `auth`: Loading the page with `auth=false` in the query allows it to render for users who have not logged in. (Note that this is currently an implementation detail, not part of the API, and it is subject to change.)
 * `nocreate`: Loading the page with `nocreate` in the query will disable the **Create** button. Instead of creating the toolchain, the page will log the POST body to the browser's JavaScript console. this parameter is useful for debugging.
 
 ### Other parameters
-Any parameters not documented easrlier in this document can be provided and referenced as the target of a `{{mustache}}` expression within a toolchain template.
+Any parameters not documented easlier in this document can be provided and referenced as the target of a `{{mustache}}` expression within a toolchain template.
 
 For example, loading the page using the URL `/devops/setup/deploy?repository=/devops/setup/deploy?repository=https://github.com/me/myrepo&fizz=buzz` will allow the toolchain template hosted at https://github.com/me/myrepo to contain mustache templates `{{fizz}}`, which evaluate to `"buzz"` at creation time.
 
