@@ -61,7 +61,7 @@ You can control page display options by using the following query settings:
 * `nocreate`: Loading the page with `nocreate` in the query will disable the **Create** button. Instead of creating the toolchain, the page will log the POST body to the browser's JavaScript console. this parameter is useful for debugging.
 
 ### Other parameters
-Any parameters not documented easlier in this document can be provided and referenced as the target of a `{{mustache}}` expression within a toolchain template.
+Any parameters not documented earlier in this document can be provided and referenced as the target of a `{{mustache}}` expression within a toolchain template.
 
 For example, loading the page using the URL `/devops/setup/deploy?repository=/devops/setup/deploy?repository=https://github.com/me/myrepo&fizz=buzz` will allow the toolchain template hosted at https://github.com/me/myrepo to contain mustache templates `{{fizz}}`, which evaluate to `"buzz"` at creation time.
 
