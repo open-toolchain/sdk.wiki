@@ -61,24 +61,10 @@ You can control page display options by using the following query settings:
 * `nocreate`: Loading the page with `nocreate` in the query will disable the **Create** button. Instead of creating the toolchain, the page will log the POST body to the browser's JavaScript console. this parameter is useful for debugging.
 
 ### Other parameters
-Any parameters not documented earlier in this document can be provided and referenced as the target of a `{{mustache}}` expression within a toolchain template.
+Any parameters not documented earlier in this document can be provided via URL query parameters and referenced as the target of a `{{mustache}}` expression within a toolchain template.
 
-For example, loading the page using the URL `/devops/setup/deploy?repository=/devops/setup/deploy?repository=https://github.com/me/myrepo&fizz=buzz` will allow the toolchain template hosted at https://github.com/me/myrepo to contain mustache templates `{{fizz}}`, which evaluate to `"buzz"` at creation time.
+For example, loading the page using the URL `/devops/setup/deploy?repository=/devops/setup/deploy?repository=https://github.com/me/myrepo&fizz=buzz` (query parameter `fizz`) will allow the toolchain template hosted at https://github.com/me/myrepo to contain mustache templates `{{fizz}}`, which evaluate to the value `"buzz"` at creation time.
 
-Query parameters are parsed into typed values using a JSON-like algorithm: 
-```js
-function parse(value) {
-	switch (true) {
-		case "null" === value:
-		case "true" === value:
-		case "false" === value:
-		case /^-?(0|[1-9]\d*)(\.\d+)?([Ee][+-]?\d+)?$/.test(value):
-		case /^("(((?=\\)\\(["\\\/bfnrt]|u[0-9a-fA-F]{4}))|[^"\\\0-\x1F\x7F]+)*")$/.test(value):
-			return JSON.parse(value);
-	}
-	return value;
-}
-```
-Thus, a URL parameter `&foo=true` will be injected into the template as a Boolean value `true`, not the string `"true"`.
+Query parameters are parsed into typed values, for example a URL parameter `&foo=true` will be injected into the template as a Boolean value `true`, not the string `"true"`.
 
 [add-toolchain]: https://github.com/open-toolchain/add-toolchain
