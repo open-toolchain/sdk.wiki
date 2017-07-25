@@ -67,4 +67,8 @@ For example, loading the page using the URL `/devops/setup/deploy?repository=/de
 
 Query parameters are parsed into typed values, for example a URL parameter `&foo=true` will be injected into the template as a Boolean value `true`, not the string `"true"`.
 
+Similarly,
+URL parameter `&foo=false` evaluates to the Boolean value `false`, not the string `"false"`
+URL parameter `&foo=null` evaluates to `null`, not the string `"null"`
+
 [add-toolchain]: https://github.com/open-toolchain/add-toolchain
