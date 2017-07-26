@@ -69,6 +69,7 @@ Query parameters are parsed into typed values, for example a URL parameter `&foo
 
 Similarly,
 URL parameter `&foo=false` evaluates to the Boolean value `false`, not the string `"false"`
+
 URL parameter `&foo=null` evaluates to `null`, not the string `"null"`
 
 [add-toolchain]: https://github.com/open-toolchain/add-toolchain
