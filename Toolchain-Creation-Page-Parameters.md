@@ -27,8 +27,8 @@ Template, application, Headless Creation and page display details are set using 
 
 ### Setting the template
 A few parameters provide the [Toolchain Template](Toolchain-Templates) that the page uses to render itself. If none of these parameters are provided, the page will not load (you will be redirected to a "welcome" page instead).
-* `repository`: URL of the Git repository containing the template.
-    Example: https://github.com/open-toolchain/simple-toolchain
+* `repository`: URL of the Git repository containing the template. (For example: https://github.com/open-toolchain/simple-toolchain)
+  * If you are using a private github.com or GitHub Enterprise to host your template you will need to embed a [personal access token](https://github.com/settings/tokens) in the authentication portion of the URL (For example: https://PERSONAL_ACCESS_TOKEN@github.mycompany.com/templates/toolchain-repo) 
 * `branch`: The Git branch name that the template will be read from. Optional. Defaults to `master`.
 * `zip_url`: URL of a compressed file containing the template. The `zip_url` parameter is mutually exclusive with the `repository` parameter.
 * `redirect_uri`: URL where the page should be redirected upon successful creation of a toolchain. A `toolchain_url` query parameter will be added to the `redirect_uri` parameter to allow further introspection of the toolchain.
