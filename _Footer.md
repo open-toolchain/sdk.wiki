@@ -1,1 +1,1 @@
-_**Before using information from this site, please see the warning on the [Home](Home) page.**_
+_**Before using information from this site, please see the information on the [Home](Home) page.**_
