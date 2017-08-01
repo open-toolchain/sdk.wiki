@@ -16,4 +16,4 @@ You can also find all the [Services](services.md) that can be added to a templat
 
 ## Additional resources
 
-[Creating custom toolchains](https://console.bluemix.net/docs/services/ContinuousDelivery/toolchains_custom.html#toolchains_custom) in the Bluemix Docs
+* [Creating custom toolchains](https://console.bluemix.net/docs/services/ContinuousDelivery/toolchains_custom.html#toolchains_custom) in the Bluemix Docs
