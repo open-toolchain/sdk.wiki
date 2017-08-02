@@ -2,27 +2,27 @@ The "Create a toolchain page" (also called the toolchain creation page) is hoste
 
 The page allows users to provide certain parameters that drive toolchain creation. The parameters are documented here. 
 
-### Use of GET or POST
+### Use of GET or POST to display Toolchain Creation Page
 Parameters can be provided to the toolchain creation page in the query (`?repository=…`) or in the POST body as `application/x-www-form-urlencoded` data.
 
 #### POST example
-This following curl command returns the same page you will see if you navigate directly to [/devops/setup/deploy?repository=https://github.com/open-toolchain/simple-toolchain&branch=dedicated](https://console.bluemix.net/devops/setup/deploy?repository=https://github.com/open-toolchain/simple-toolchain&branch=dedicated).
+This following curl command returns the same Toolchain Setup page you will see if you navigate directly to [/devops/setup/deploy?repository=https://github.com/open-toolchain/simple-toolchain](https://console.bluemix.net/devops/setup/deploy?repository=https://github.com/open-toolchain/simple-toolchain).
 
-    curl -X POST -H "Cookie: ___" \
+    curl -X POST -H "Authorization: <BEARER_TOKEN>" \
       -d repository=https%3A%2F%2Fgithub.com%2Fopen-toolchain%2Fsimple-toolchain&branch=dedicated \
       https://console.bluemix.net/devops/setup/deploy
 
 #### Headless Toolchain Creation
 A toolchain can also be created directly through a POST request without going to toolchain creation page with the parameters autocreate, repository, orgGuid, spaceGuid and env_Id.
 
-The following curl command creates a toolchain in the organization "abc" and redirects to the created toolchain page (as if the user clicked **Create** on the toolchain creation page). It can also redirect to the URI mentioned in the redirect_uri query parameter.
+The following curl command uses UAA bearer token to create a toolchain in the organization "abc" and redirects to the created toolchain page (as if the user clicked **Create** on the toolchain creation page). It can also redirect to the URI mentioned in the redirect_uri query parameter.
 
-    curl -X POST -H "Cookie: ___" \
+    curl -X POST -H "Authorization: <BEARER_TOKEN>" \
       -d repository=https%3A%2F%2Fgithub.com%2Fopen-toolchain%2Fsimple-
       toolchain&branch=dedicated&orgGuid=abc&spaceGuid=abc&env_Id=abc \
       https://dev-console.stage1.bluemix.net/devops/setup/deploy
 
-#### Authorization using user's bearer token for the headless toolchain creation
+#### Below are the detailed steps for using the above command:
 
 1) Install the Bluemix CLI from https://console.bluemix.net/docs/cli/reference/bluemix_cli/all_versions.html#bluemix-cli-installer-downloads
 
