@@ -12,6 +12,8 @@ This following curl command returns the same Toolchain Setup page you will see i
       -d repository=https%3A%2F%2Fgithub.com%2Fopen-toolchain%2Fsimple-toolchain&branch=dedicated \
       https://console.bluemix.net/devops/setup/deploy
 
+The steps explaining how to find out the UAA bearer token are explained [below](https://github.com/open-toolchain/sdk/wiki/Toolchain-Creation-page-parameters#below-are-the-detailed-steps-for-using-the-above-command)
+
 #### Post example of Headless Toolchain Creation
 A toolchain can also be created directly through a POST request without going to toolchain creation page with the parameters autocreate, repository, orgGuid, spaceGuid and env_Id.
 
