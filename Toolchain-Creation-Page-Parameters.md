@@ -30,14 +30,14 @@ The following curl command uses UAA bearer token to create a toolchain in the or
 
 2) On the terminal, Use this command to specify the URL of the API endpoint of Bluemix
      
-     cf api [BluemixServerURL]
+     cf api <BluemixServerURL>
      
      Example: cf api https://api.stage1.ng.bluemix.net
 
 3) Login in to Bluemix with a user name of user_name, no specified password for security reasons, and an 
    organization name of org_name and space name of space_name.
     
-     cf login -u [user_name] -o [org_name] -s [space_name]
+     cf login -u <user_name> -o <org_name> -s <space_name>
      
      You need to provide your Bluemix password when it prompts.
 
