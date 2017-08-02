@@ -22,6 +22,28 @@ The following curl command creates a toolchain in the organization "abc" and red
       toolchain&branch=dedicated&orgGuid=abc&spaceGuid=abc&env_Id=abc \
       https://dev-console.stage1.bluemix.net/devops/setup/deploy
 
+Authorization using user's bearer token for the headless toolchain creation
+
+1) Install the Bluemix CLI from https://console.bluemix.net/docs/cli/reference/bluemix_cli/all_versions.html#bluemix-cli-installer-downloads
+
+2) On the terminal, Use this command to specify the URL of the API endpoint of Bluemix
+     cf api [BluemixServerURL]
+     Example: cf api https://api.stage1.ng.bluemix.net
+
+3) Login in to Bluemix with a user name of user_name, no specified password for security reasons, and an 
+   organization name of org_name and space name of space_name.
+    cf login -u [user_name] -o [org_name] -s [space_name]
+   You need to provide your Bluemix password when it prompts.
+
+4) Following curl command will create the toolchain using bearer token
+
+curl -v -X POST -H "Authorization: <BEARER_TOKEN>" -d "repository=<TEMPLATE_REPO>&env_id=<REGION_ID>&autocreate=true&orgGuid=<ORG_GUID>&spaceGuid=<SPACE_GUID> -k <BLUEMIX_URL>/devops/setup/deploy
+
+Example:
+
+curl -v -X POST -H "Authorization: $(cf oauth-token)" -d "repository=https://github.com/jasmsing/simple-toolchain&env_id=ibm:ys1:us-south&autocreate=true&orgGuid=$(cf org $(cf t |grep Org | sed 's/Org\:[ ]*//g') --guid)&spaceGuid=$(cf space $(cf t |grep Space | sed 's/Space\:[ ]*//g') --guid)" -k https://console.bluemix.net/devops/setup/deploy
+
+
 ## Parameters
 Template, application, Headless Creation and page display details are set using a variety of parameters.  You can also create custom parameters.
 
