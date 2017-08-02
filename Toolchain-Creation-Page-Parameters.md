@@ -14,7 +14,7 @@ This following curl command returns the same Toolchain Setup page you will see i
 
 The steps explaining how to find out the UAA bearer token are explained [below](https://github.com/open-toolchain/sdk/wiki/Toolchain-Creation-page-parameters#below-are-the-detailed-steps-for-using-the-above-command)
 
-#### Post example of Headless Toolchain Creation
+#### Headless Toolchain Creation using POST
 A toolchain can also be created directly through a POST request without going to toolchain creation page with the parameters autocreate, repository, orgGuid, spaceGuid and env_Id.
 
 The following curl command uses UAA bearer token to create a toolchain in the organization "abc" and redirects to the created toolchain page (as if the user clicked **Create** on the toolchain creation page). It can also redirect to the URI mentioned in the redirect_uri query parameter.
