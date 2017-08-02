@@ -26,7 +26,7 @@ The following curl command uses UAA bearer token to create a toolchain in the or
 
 #### Below are the detailed steps for using the above command:
 
-1) Install the Bluemix CLI from https://console.bluemix.net/docs/cli/reference/bluemix_cli/all_versions.html#bluemix-cli-installer-downloads
+1) Install the [Cloud Foundry CLI](https://github.com/cloudfoundry/cli#downloads)
 
 2) On the terminal, Use this command to specify the URL of the API endpoint of Bluemix
      
