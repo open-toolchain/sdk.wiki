@@ -27,6 +27,7 @@ Authorization using user's bearer token for the headless toolchain creation
 1) Install the Bluemix CLI from https://console.bluemix.net/docs/cli/reference/bluemix_cli/all_versions.html#bluemix-cli-installer-downloads
 
 2) On the terminal, Use this command to specify the URL of the API endpoint of Bluemix
+     
      cf api [BluemixServerURL]
      Example: cf api https://api.stage1.ng.bluemix.net
 
