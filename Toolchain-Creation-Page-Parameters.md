@@ -34,8 +34,9 @@ Authorization using user's bearer token for the headless toolchain creation
 
 3) Login in to Bluemix with a user name of user_name, no specified password for security reasons, and an 
    organization name of org_name and space name of space_name.
-    cf login -u [user_name] -o [org_name] -s [space_name]
-   You need to provide your Bluemix password when it prompts.
+    
+     cf login -u [user_name] -o [org_name] -s [space_name]
+     You need to provide your Bluemix password when it prompts.
 
 4) Following curl command will create the toolchain using bearer token
 
