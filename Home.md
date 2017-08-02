@@ -4,7 +4,7 @@
 
 Both this site and the capabilities it refers to are under active development. The information contained in this publication is provided for informational purposes only.  While efforts were made to verify the completeness and accuracy of the information contained in this publication, it is provided as is without warranty of any kind, express or implied.  IBM shall not be responsible for any damages arising out of the use of, or otherwise related to, this publication or any other materials.  Nothing contained in this publication is intended to, nor shall have the effect of, creating any warranties or representations from IBM or its suppliers or licensors, or altering the terms and conditions of the applicable license agreement governing the use of IBM software.
 
-If you have questions, or suggestions, please file [issues](https://github.com/open-toolchain/sdk/issues/new).
+Please help us improve this capability and information by filing questions or comments as [issues](https://github.com/open-toolchain/sdk/issues/new).
 
 ## Overview
 
