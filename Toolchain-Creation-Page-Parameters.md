@@ -42,9 +42,9 @@ The following curl command creates a toolchain in the organization "abc" and red
 4) Following curl command will create the toolchain using bearer token. `cf oauth-token` command gives us the 
    bearer token
       
-      'curl -v -X POST -H "Authorization: <BEARER_TOKEN>" -d "repository=<TEMPLATE_REPO>&env_id=
+      curl -v -X POST -H "Authorization: <BEARER_TOKEN>" -d "repository=<TEMPLATE_REPO>&env_id=
       <REGION_ID>&autocreate=true&orgGuid=<ORG_GUID>&spaceGuid=<SPACE_GUID> -k 
-      <BLUEMIX_URL>/devops/setup/deploy'
+      <BLUEMIX_URL>/devops/setup/deploy
 
 Example:
 
