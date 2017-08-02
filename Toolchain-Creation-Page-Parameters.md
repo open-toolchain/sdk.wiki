@@ -22,7 +22,7 @@ The following curl command creates a toolchain in the organization "abc" and red
       toolchain&branch=dedicated&orgGuid=abc&spaceGuid=abc&env_Id=abc \
       https://dev-console.stage1.bluemix.net/devops/setup/deploy
 
-Authorization using user's bearer token for the headless toolchain creation
+## Authorization using user's bearer token for the headless toolchain creation
 
 1) Install the Bluemix CLI from https://console.bluemix.net/docs/cli/reference/bluemix_cli/all_versions.html#bluemix-cli-installer-downloads
 
