@@ -1,6 +1,6 @@
 The "Create a toolchain page" (also called the toolchain creation page) is hosted at `https://console.bluemix.net/devops/setup/deploy`.
 
-The page allows users to provide certain parameters that drive toolchain creation. The parameters are documented here. **Please note that none of these API details are stable**.
+The page allows users to provide certain parameters that drive toolchain creation. The parameters are documented here. 
 
 ### Use of GET or POST
 Parameters can be provided to the toolchain creation page in the query (`?repository=…`) or in the POST body as `application/x-www-form-urlencoded` data.
