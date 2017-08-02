@@ -40,7 +40,7 @@ The following curl command creates a toolchain in the organization "abc" and red
      You need to provide your Bluemix password when it prompts.
 
 4) Following curl command will create the toolchain using bearer token
-
+      
       curl -v -X POST -H "Authorization: <BEARER_TOKEN>" -d "repository=<TEMPLATE_REPO>&env_id=
       <REGION_ID>&autocreate=true&orgGuid=<ORG_GUID>&spaceGuid=<SPACE_GUID> -k <BLUEMIX_URL>/devops/setup/deploy
 
