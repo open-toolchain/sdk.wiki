@@ -10,7 +10,6 @@ There's a hierarchy of different types of authoring problems that template autho
 4) The Yaml is well formed, but the template does not conform to the JSON schema. (INVALID_TEMPLATE)
     - This can happen because of incorrect $ref's, missing required properties, etc.
 5) The template is valid, but doesn't do what the author intended.
-6) Success (rare)
 
 When a level 2 error occurs, the server returns the data structure that failed validation.
 
