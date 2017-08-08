@@ -13,5 +13,5 @@ There's a hierarchy of different types of authoring problems that template autho
 
 When a level 2 error occurs, the server returns the data structure that failed validation.
 
-Then we should log it in the browser JS console, so that the author can inspect it and hopefully diagnose the problem.
+Then we log it in the browser JS console, so that the author can inspect it and hopefully diagnose the problem.
 
