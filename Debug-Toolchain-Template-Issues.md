@@ -1,0 +1,1 @@
+#### Template Errors are logged to browser's js console
