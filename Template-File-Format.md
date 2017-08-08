@@ -66,7 +66,7 @@ The current version of the template format. This value is constant and not canno
 
 ---
 
-### Messages Ssection
+### Messages Section
 
 The messages section is an optional section that defines a way to import the template strings and their translations required. It contains the special `i18n` ref that resolves to the keys and their strings in a client's preferred locale.
 
