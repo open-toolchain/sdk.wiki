@@ -146,7 +146,7 @@ At a minimum, the broker must respond with 200 and the same list of properties s
 Name | Description
 ---------- | -------------
 service_id | the service id
-type | "populate"
+type | "validate"
 userInfo | userInfo
 properties | properties
 validationType | "create"
