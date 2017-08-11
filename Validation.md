@@ -19,7 +19,7 @@ There are also cases where the template needs to interact with the broker to val
 
 For these cases we provide a mechanism to talk to the broker that provides the integration - it is called APV (stands for "authorize, populate and validate").
 
-APV describes the steps of the validation protocol - first a check for authorization occurs, then the broker is given a change to populate the form with some values and finally the broker is given the opportunity to validate the contents of a form.
+APV describes the steps of the validation protocol - first a check for authorization occurs, then the broker is given a chance to populate the form with some values and finally the broker is given the opportunity to validate the contents of a form.
 
 There are 2 parts to enabling custom validation for a service:
 
