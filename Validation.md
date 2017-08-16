@@ -7,7 +7,9 @@ There are currently 2 types of validation that are supported for templates:
 
 # Schema-based validation
 
-The values provided by the user are validated against the schema using [JSEN](https://bugventure.github.io/jsen/). This is often the easiest way to include validation of user entered properties as it doesn't involve any code.
+The values provided by the user are validated against the schema defined by the broker author in the broker catalog using [JSEN](https://bugventure.github.io/jsen/). This is often the easiest way to include validation of user entered properties as it doesn't involve any code.
+
+This type of validation currently only runs only on the template setup page, after the Create button is pressed.
 
 Here is a link to the [JSON Schema spec](http://json-schema.org/documentation.html) and this is the link that deals with [schema validation](http://json-schema.org/latest/json-schema-validation.html).
 
@@ -48,9 +50,9 @@ The cycle for APV always works in the following manner:
 
 Authorize -> if response is 200, proceed to Populate step. If response is 401, render authorize button for OAuth flow. The authorize flow only runs once when the page is initially rendered. Once the auth has been completed it doesn't run again.
 
-Populate -> the schema + contents are sent down to the broker, and the broker has a chance to add/modify values and send them back to the form. 
+Populate -> the schema + contents are sent down to the broker. The broker has a chance to add/modify values and send them back to the form. 
 
-Validate -> the schema + contents are send down to the broker and the broker can mark fields as invalid and provide and error message to display in the UI.
+Validate -> the schema + contents are sent down to the broker. The broker can mark fields as invalid and provide an error message to display in the UI.
 
 The populate and validate steps are run continuously upon any updates in the UI.
 
@@ -118,6 +120,8 @@ cf | cfTarget
           
 #### Responses
 
+Note that the 200 returned here only indicates that the populate cycle was completed - it doesn't have any special meaning about the contents of the returned object.
+
 Response | Description
 ---------- | -------------
 200 | Populate completed
@@ -152,6 +156,8 @@ properties | properties
 validationType | "create"
             
 #### Responses
+
+Note that the 200 returned here only indicates that the validate cycle was completed - it doesn't have any special meaning about the contents of the returned object.
 
 Response | Description
 ---------- | -------------
