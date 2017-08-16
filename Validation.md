@@ -44,9 +44,9 @@ etc.
 ```
 ## Implementing the apv protocol
 
-As mentioned previously, the APV protocol consists of 3 different parts: authorize, populate and validate. Users are free to implement as much of the protocol as is useful for their particular needs. 
+As mentioned previously, the APV protocol consists of 3 different parts: authorize, populate and validate. APV authors are free to implement as much of the protocol as is useful for their particular needs. If they wish to skip over any part of the protocol, they can simply return a 200 for a particular stage.
 
-The cycle for APV always works in the following manner:
+The cycle for APV is controlled by the UI on the template creation and add tool pages, and always works in the following manner:
 
 Authorize -> if response is 200, proceed to Populate step. If response is 401, render authorize button for OAuth flow. The authorize flow only runs once when the page is initially rendered. Once the auth has been completed it doesn't run again.
 
