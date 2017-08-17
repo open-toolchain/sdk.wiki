@@ -20,7 +20,6 @@ template:
 toolchain:
   name:
   description:
-  organization_guid:
   generator:
   template:
   key:
