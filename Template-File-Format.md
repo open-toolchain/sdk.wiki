@@ -247,11 +247,6 @@ Unique identifier for the toolchain.
 
 A name for the yet-to-be created toolchain.
 
-### organization_guid:
-(optional, *string*)
-
-Globally unique identify (GUID) of the organization that this toolchain will be created in.
-
 ### description:
 (optional, *string*)
 
