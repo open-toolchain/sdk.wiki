@@ -80,6 +80,7 @@ The apv request always contains the following parameters:
 | userInfo | body | the user making the request. | 
 
 The userInfo object contains the following:
+
 ```
 {
  "email": "john_smith@emailprovider.com",
@@ -89,6 +90,8 @@ The userInfo object contains the following:
  "user_name": "johnsmith"
 }
 ```
+This is provided to allow brokers a way to validate that the user making the request is allowed to make the request. How (and if) the brokers make use of this info is up to them.
+
 ### Authenticate
 
 The `authenticate` call allows the broker to check if a user is authenticated. If 200 is received in the response, it will proceed to call `populate`.
@@ -126,7 +129,6 @@ service_id | the service id
 type | "populate"
 userInfo | userInfo
 properties | properties
-cf | cfTarget
           
 #### Responses
 
@@ -143,7 +145,7 @@ Response | Description
 
 The broker can then proceed to validate each property. If a problem is found with a property, a `validationMessage` describing what is wrong with the property is added. This will be displayed in the UI.
 
-If all of the properties pass validation, the broker must return the properties without any modifications.
+If all of the properties pass validation, the broker must return the properties without any modifications. Receiving a JSON object with no modification indicates to the UI that there is nothing to report.
 
 For example, here is how you would indicate that there is a problem with a property named myField:
 
