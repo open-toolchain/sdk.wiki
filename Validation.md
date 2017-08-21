@@ -121,6 +121,24 @@ At a minimum, the broker must respond with 200 and the same list of properties s
 
 Upon receiving a 200 from the `populate` call, `validate` is called.
 
+The properties object is a JSON object. Here is an example:
+
+```
+{
+   "dashboard_url":{  
+      "description":"some description",
+      "title":"A title",
+      "type":"string",
+      "value":"Some value"
+   },
+   "user_login":{  
+      "description":"some login desc",
+      "type":"string",
+      "value":""
+   }
+}
+```
+
 #### Parameters
 
 Name | Description
