@@ -79,13 +79,13 @@ The apv request always contains the following parameters:
 | type | body | the type of request. Value must be `authenticate`, `populate` or `validate`. | 
 | userInfo | body | the user making the request. | 
 
-The userInfo object contains the following:
+The userInfo object looks like this:
 
 ```
 {
  "email": "john_smith@emailprovider.com",
  "name": "John Smith",
- "tiam_id_token": [an id token string].
+ "tiam_id_token": [a tiam id token string].
  "user-id": [some id string],
  "user_name": "johnsmith"
 }
@@ -121,7 +121,7 @@ At a minimum, the broker must respond with 200 and the same list of properties s
 
 Upon receiving a 200 from the `populate` call, `validate` is called.
 
-The properties object is a JSON object. Here is an example:
+The properties object is a JSON object. Here is an example with two properties:
 
 ```
 {
@@ -173,6 +173,25 @@ var propertiesData = req.body.properties;
 propertiesData.myField.validationMessage = "Not a valid entry";
 return res.status(200).json({properties: propertiesData});
 ```
+Using the properties example from the populate section, this is what the would look like if there was a validation problem with the user_login property: 
+
+```
+{
+   "dashboard_url":{  
+      "description":"some description",
+      "title":"A title",
+      "type":"string",
+      "value":"Some value"
+   },
+   "user_login":{  
+      "description":"some login desc",
+      "type":"string",
+      "value":"",
+      "validationMessage": "No login value provided"
+   }
+}
+```
+
 At a minimum, the broker must respond with 200 and the same list of properties sent in. 
 
 #### Parameters
