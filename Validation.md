@@ -161,7 +161,7 @@ Response | Description
 
 `Validate` is called on the initial page load and after any subsequent changes to the form values. The current form properties are passed to the broker.
 
-The broker can then proceed to validate each property. If a problem is found with a property, a `validationMessage` describing what is wrong with the property is added. This will be displayed in the UI.
+The broker can then proceed to validate each property. If a problem is found with a property, a `validationMessage` describing what is wrong with the property is added. This message will be displayed in the UI.
 
 If all of the properties pass validation, the broker must return the properties without any modifications. Receiving a JSON object with no modification indicates to the UI that there is nothing to report.
 
