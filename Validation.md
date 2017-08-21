@@ -54,7 +54,7 @@ Populate -> the schema + contents are sent down to the broker. The broker has a 
 
 Validate -> the schema + contents are sent down to the broker. The broker can mark fields as invalid and provide an error message to display in the UI.
 
-The populate and validate steps are run continuously upon any updates in the UI.
+The populate and validate steps are run continuously upon any updates in the UI, once a pause is detected in the input of data.
 
 ### APV broker endpoint
 
@@ -77,8 +77,18 @@ The apv request always contains the following parameters:
 | ---- | ---------- | ----------- |
 | service_id | body | the service id that this call is meant for. This is useful if you have packaged multiple services into one broker and want to be able to differentiate between apv calls. | 
 | type | body | the type of request. Value must be `authenticate`, `populate` or `validate`. | 
+| userInfo | body | the user making the request. | 
 
-
+The userInfo object contains the following:
+```
+{
+ "email": "john_smith@emailprovider.com",
+ "name": "John Smith",
+ "tiam_id_token": [an id token string].
+ "user-id": [some id string],
+ "user_name": "johnsmith"
+}
+```
 ### Authenticate
 
 The `authenticate` call allows the broker to check if a user is authenticated. If 200 is received in the response, it will proceed to call `populate`.
