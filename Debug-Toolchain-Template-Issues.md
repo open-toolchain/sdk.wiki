@@ -6,7 +6,7 @@ There's a hierarchy of different types of authoring problems that template autho
 
 1) The template repo or branch doesn't exist (err codes NOT_FOUND, INVALID_REPO_URL).
 2) The template repo is hosted on GitHub Enterprise (GHE) and the repo URL is missing GHE credentials (Personal Access Token)(err code UNAUTHORIZED_REPO.
-3) The `toolchain.yml` file contains a YAML parse error (INVALID_TEMPLATE)
+3) The `toolchain.yml` file contains a YAML parse error (INVALID_TEMPLATE).
 4) The YAML is well formed, but the template does not conform to the JSON schema. (INVALID_TEMPLATE)
     - This can happen when there are incorrect $ref's, missing required properties, etc.
 5) The template is valid, but doesn't do what the author intended.
