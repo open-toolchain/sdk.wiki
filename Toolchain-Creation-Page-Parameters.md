@@ -58,7 +58,7 @@ Example:
 #### Note
 For the headless API to work, the organization, space and region should be {{mustache}} expressions within a toolchain template. These expressions will be resolved during the toolchain creation. The [custom UI](https://github.com/open-toolchain/sdk/wiki/Template-File-Format#parameters-1) in template file format shows the example. More details related to template file format can be found [here](https://github.com/open-toolchain/sdk/wiki/Template-File-Format).
 
-Here is an example template repo, which supports the headless creation. https://github.com/jasmsing/simple-toolchain
+Here is an example template repo, which supports the headless creation. https://github.com/open-toolchain/headless-toolchain
 
 
 ## Parameters
