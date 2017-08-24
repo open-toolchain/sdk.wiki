@@ -56,7 +56,7 @@ Example:
       https://console.bluemix.net/devops/setup/deploy
 
 #### Note
-For the headless API to work, the organization, space and region should be {{mustache}} expressions within a toolchain template. These expressions will be resolved during the toolchain creation. The [custom UI](https://github.com/open-toolchain/sdk/wiki/Template-File-Format#parameters-1) in template file format shows the example. More details related to template file format can be found [here](https://github.com/open-toolchain/sdk/wiki/Template-File-Format).
+For the headless API to work, the organization, space and region should be {{mustache}} expressions for a [pipeline section](https://github.com/open-toolchain/headless-toolchain/blob/master/.bluemix/toolchain.yml#L46) within a toolchain template. These expressions will be resolved during the toolchain creation. More details related to template file format can be found [here](https://github.com/open-toolchain/sdk/wiki/Template-File-Format).
 
 Here is an example template repo, which supports the headless creation. https://github.com/open-toolchain/headless-toolchain
 
