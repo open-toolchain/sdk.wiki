@@ -20,8 +20,8 @@ A toolchain can also be created directly through a POST request without going to
 The following curl command uses UAA bearer token to create a toolchain in the organization "abc" and redirects to the created toolchain page (as if the user clicked **Create** on the toolchain creation page). It can also redirect to the URI mentioned in the redirect_uri query parameter.
 
     curl -X POST -H "Authorization: <BEARER_TOKEN>" \
-      -d repository=https%3A%2F%2Fgithub.com%2Fopen-toolchain%2Fsimple-
-      toolchain&branch=dedicated&orgGuid=abc&spaceGuid=abc&env_Id=abc \
+      -d repository=https%3A%2F%2Fgithub.com%2Fopen-toolchain%2Fheadless-
+      toolchain&orgGuid=abc&spaceGuid=abc&env_Id=abc \
       https://dev-console.stage1.bluemix.net/devops/setup/deploy
 
 #### Below are the detailed steps for using the above command:
@@ -50,7 +50,7 @@ The following curl command uses UAA bearer token to create a toolchain in the or
 
 Example:
 
-      curl -v -X POST -H "Authorization: $(cf oauth-token)" -d "repository=https://github.com/jasmsing/simple-
+      curl -v -X POST -H "Authorization: $(cf oauth-token)" -d "repository=https://github.com/open-toolchain/headless-
       toolchain&env_id=ibm:ys1:us-south&autocreate=true&orgGuid=$(cf org $(cf t |grep Org | sed 's/Org\:[ 
       ]*//g') --guid)&spaceGuid=$(cf space $(cf t |grep Space | sed 's/Space\:[ ]*//g') --guid)" -k 
       https://console.bluemix.net/devops/setup/deploy
