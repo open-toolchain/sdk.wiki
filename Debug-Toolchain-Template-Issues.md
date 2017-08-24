@@ -9,9 +9,8 @@ There's a hierarchy of different types of authoring problems that template autho
 3) The `toolchain.yml` file contains a YAML parse error (INVALID_TEMPLATE).
 4) The YAML is well formed, but the template does not conform to the JSON schema. (INVALID_TEMPLATE)
     - This can happen when there are incorrect $ref's, missing required properties, etc.
-5) The template is valid, but doesn't do what the author intended.
 
-When a level 2 error occurs, the server returns the data structure that failed validation.
+When a level 3 error occurs, the server returns the data structure that failed validation.
 
 Then we log it in the browser JS console, so that the author can inspect it and hopefully diagnose the problem.
 
