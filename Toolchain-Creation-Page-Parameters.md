@@ -55,6 +55,14 @@ Example:
       ]*//g') --guid)&spaceGuid=$(cf space $(cf t |grep Space | sed 's/Space\:[ ]*//g') --guid)" -k 
       https://console.bluemix.net/devops/setup/deploy
 
+#### Get toolchain json using GET
+
+curl -v -X GET -H "Authorization: $(cf oauth-token)" -H "Accept: application/json" -k https://dev-console.stage1.bluemix.net/devops/toolchains/{toolchain_guid}
+
+Example:
+
+curl -v -X GET -H "Authorization: $(cf oauth-token)" -H "Accept: application/json" -k https://dev-console.stage1.bluemix.net/devops/toolchains/91319b9c-2efa-4500-b40e-321678f1b06b
+
 #### Note
 For the headless API to work, the organization, space and region should be {{mustache}} expressions for a [pipeline section](https://github.com/open-toolchain/headless-toolchain/blob/master/.bluemix/toolchain.yml#L46) within a toolchain template. These expressions will be resolved during the toolchain creation. More details related to template file format can be found [here](https://github.com/open-toolchain/sdk/wiki/Template-File-Format).
 
