@@ -1,3 +1,7 @@
+#### Debug Template errors by adding `nocreate` query parameter to the URL
+
+nocreate: Loading the page with nocreate in the query will disable the Create button. Instead of creating the toolchain, the page will log the POST body to the browser's JavaScript console. this parameter is useful for debugging.
+
 #### Template Errors are logged to js console
 
 When the toolchain setup page fails to load because there's a YAML error in the template repo, the user can open the browser JS console and see the error message there.
