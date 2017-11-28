@@ -28,25 +28,25 @@ The following curl command uses UAA bearer token to create a toolchain in the or
 
 1) Install the [Cloud Foundry CLI](https://github.com/cloudfoundry/cli#downloads)
 
-2) On the terminal, Use this command to specify the URL of the API endpoint of Bluemix
+2) On the terminal, Use this command to specify the URL of the API endpoint of IBM Cloud
      
-     cf api <BluemixServerURL>
+     cf api <IBMCloudServerURL>
      
      Example: cf api https://api.stage1.ng.bluemix.net
 
-3) Login in to Bluemix with a user name of user_name, no specified password for security reasons, and an 
+3) Login in to IBM Cloud with a user name of user_name, no specified password for security reasons, and an 
    organization name of org_name and space name of space_name.
     
      cf login -u <user_name> -o <org_name> -s <space_name>
      
-     You need to provide your Bluemix password when it prompts.
+     You need to provide your IBM Cloud password when it prompts.
 
 4) Following curl command will create the toolchain using bearer token. `cf oauth-token` command gives us the 
    bearer token
       
       curl -v -X POST -H "Authorization: <BEARER_TOKEN>" -d "repository=<TEMPLATE_REPO>&env_id=
       <REGION_ID>&autocreate=true&orgGuid=<ORG_GUID>&spaceGuid=<SPACE_GUID> -k 
-      <BLUEMIX_URL>/devops/setup/deploy
+      <IBM_Cloud_URL>/devops/setup/deploy
 
 Example:
 
@@ -81,12 +81,12 @@ A few parameters provide the [Toolchain Template](Toolchain-Templates) that the 
 * `redirect_uri`: URL where the page should be redirected upon successful creation of a toolchain. A `toolchain_url` query parameter will be added to the `redirect_uri` parameter to allow further introspection of the toolchain.
 
 ### Setting the application information
-The following parameters allow the toolchain to be associated with a Cloud Foundry app immediately upon creation. They are mainly used to implement the workflow of the Bluemix app dashboard overview page "Enable Continuous Delivery" button.
+The following parameters allow the toolchain to be associated with a Cloud Foundry app immediately upon creation. They are mainly used to implement the workflow of the IBM Cloud app dashboard overview page "Enable Continuous Delivery" button.
 
 At present, setting these parameters will cause the `repository` and `zip_url` parameterss to be ignored; instead, the template will be fetched from [add-toolchain]. (Note that this is kind of surprising, so it might change in the future.)
 
 * `application_guid`: The GUID of the Cloud Foundry application that the created toolchain will be associated with.
-* `region_id`: The Bluemix region ID that the CF app is running in. Examples: `ibm:yp:us-south`, `ibm:yp:eu-gb`.
+* `region_id`: The IBM Cloud region ID that the CF app is running in. Examples: `ibm:yp:us-south`, `ibm:yp:eu-gb`.
 * `zip_location`:  The URL of a compressed (.zip) file containing the boilerplate code for the app. Some templates use this URL to configure tools. For example, [add-toolchain] uses the boilerplate URL to configure the GitHub service such that created repos are initialized with the contents of the boilerplate compressed (.zip) file.
 
 ### Headless Toolchain Creation
