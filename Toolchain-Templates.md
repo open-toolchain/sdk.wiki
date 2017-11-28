@@ -5,7 +5,7 @@ They're great for getting groups of people all on one page setup with a developm
 
 Open Toolchain (OTC) Templates are customizable so teams can craft a set of templates specific to their organization  that will help them get new projects up and running quickly with a known set of well-integrated tools.
 
-Bluemix DevOps comes with a few built-in templates to help you create your first toolchains and understand concepts. You can take a look at some existing templates today in the [Open-Toolchain GitHub repo](https://github.com/open-toolchain).
+IBM Cloud DevOps comes with a few built-in templates to help you create your first toolchains and understand concepts. You can take a look at some existing templates today in the [Open-Toolchain GitHub repo](https://github.com/open-toolchain).
 
 ## What makes up an Open Toolchain Template?
 
