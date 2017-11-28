@@ -82,7 +82,7 @@ Each element in the form array can either:
      "properties": {
         ....
         "prod-space": {
-           "description": "The bluemix space",
+           "description": "IBM Cloud space",
            "type": "string"
         }
         ....
