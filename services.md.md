@@ -69,7 +69,7 @@ description: Type the password that the Alert Notification service generated for
 
 ## <a name=apm></a>Availability Monitoring
 
-Test, monitor, and improve your application’s health as you build it using IBM&reg; Bluemix Availability Monitoring. Isolate problems, identify patterns, and improve performance before users are affected. Test your app from locations around the world, integrate with delivery pipelines, and gain insights on how to continuously optimize your code.
+Test, monitor, and improve your application’s health as you build it using IBM&reg; IBM Cloud Availability Monitoring. Isolate problems, identify patterns, and improve performance before users are affected. Test your app from locations around the world, integrate with delivery pipelines, and gain insights on how to continuously optimize your code.
 
 ### id:  
 
@@ -176,7 +176,7 @@ name: lifecyclePhase
 
 type: string  
 
-description: Select the lifecycle phase of the [IBM&reg; Bluemix&reg; Garage Method](https://www.ibm.com/devops/method
+description: Select the lifecycle phase of the [IBM&reg; IBM Cloud&reg; Garage Method](https://www.ibm.com/devops/method
 ) that is the most closely associated with this tool.  
 
 ***
@@ -252,7 +252,7 @@ description: This default option provides deployment insights. For deployment, d
 
 ## <a name=appscan></a>Application Security on Cloud
 
-To leverage the IBM Application Security on Cloud service for your toolchain, you must add the service to the toolchain’s organization in Bluemix. Provide the broker instance with a name and a URL to your Application Security on Cloud service in Bluemix. The IBM Security Static Analyzer job in the DevOps pipeline provides additional integration with IBM Application Security on Cloud.
+To leverage the IBM Application Security on Cloud service for your toolchain, you must add the service to the toolchain’s organization in IBM Cloud. Provide the broker instance with a name and a URL to your Application Security on Cloud service in IBM Cloud. The IBM Security Static Analyzer job in the DevOps pipeline provides additional integration with IBM Application Security on Cloud.
 
 ### id:  
 
@@ -285,7 +285,7 @@ description: Type the URL of the instance of Application Security on Cloud that 
 
 ## <a name=eventmanagement></a>Cloud Event Management
 
-Help your DevOps team achieve reliable operational health, service quality, and continuous improvement goals using the IBM Cloud Event Management for Bluemix service. Harness disparate sources of measurement, synchronize your teams, and expedite mean time to repair, all with immediate time to value and low total cost of ownership.
+Help your DevOps team achieve reliable operational health, service quality, and continuous improvement goals using the IBM Cloud Event Management for IBM Cloud service. Harness disparate sources of measurement, synchronize your teams, and expedite mean time to repair, all with immediate time to value and low total cost of ownership.
 
 ### id:  
 
@@ -295,7 +295,7 @@ eventmanagement
 
 ## <a name=github></a>GitHub Enterprise
 
-IBM Bluemix Dedicated for GitHub Enterprise makes social coding possible for large-scale enterprise software development teams that use Bluemix Dedicated.
+IBM Cloud Dedicated for GitHub Enterprise makes social coding possible for large-scale enterprise software development teams that use IBM Cloud Dedicated.
 
 ### id:  
 
@@ -544,7 +544,7 @@ description: Paste this webhook into the **URL** field of the Notification Plugi
 
 The JIRA tool integration updates your project's issues whenever Jenkins or Delivery Pipeline runs a deployment. When this tool integration is part of a toolchain that contains DevOps Insights, DevOps Insights can mine JIRA issues to provide perspectives on your project's quality. In order for the JIRA tool integration to track your issues, you must use [JIRA Smart Commits](https://confluence.atlassian.com/fisheye/using-smart-commits-298976812.html) in your commit messages.
 
-For detailed instructions, see [Configuring JIRA](https://console.ng.bluemix.net/docs/services/ContinuousDelivery/toolchains_integrations.html#jira) in the Bluemix Docs.
+For detailed instructions, see [Configuring JIRA](https://console.ng.bluemix.net/docs/services/ContinuousDelivery/toolchains_integrations.html#jira) in the IBM Cloud Docs.
 
 ### id:  
 
@@ -622,7 +622,7 @@ This tool integration will contain the following information:
 - The credentials for Maven or npm to connect to your Nexus server. For an npm registry, you must provide an email address and a Nexus authentication token. For a Maven repository, you must provide your Nexus user ID and password.
 - The connection URLs that are used by the build tools for your npm registry or Maven repository.
 
-To use the integration information in a pipeline, see [Configuring a Nexus npm build job in your pipeline](https://console.ng.bluemix.net/docs/services/ContinuousDelivery/toolchains_integrations.html#config_nexus_npm) or [Configuring a Nexus Maven build job in your pipeline](https://console.ng.bluemix.net/docs/services/ContinuousDelivery/toolchains_integrations.html#config_nexus_maven) in the Bluemix Docs.
+To use the integration information in a pipeline, see [Configuring a Nexus npm build job in your pipeline](https://console.ng.bluemix.net/docs/services/ContinuousDelivery/toolchains_integrations.html#config_nexus_npm) or [Configuring a Nexus Maven build job in your pipeline](https://console.ng.bluemix.net/docs/services/ContinuousDelivery/toolchains_integrations.html#config_nexus_maven) in the IBM Cloud Docs.
 
 ### id:  
 
@@ -769,7 +769,7 @@ description: Type the phone number of the user to contact when an alert is poste
 
 ## <a name=pipeline></a>Delivery Pipeline
 
-The Delivery Pipeline is part of the IBM&reg; Bluemix&reg; Continuous Delivery service.  It automates continuous deployment.
+The Delivery Pipeline is part of the IBM&reg; IBM Cloud&reg; Continuous Delivery service.  It automates continuous deployment.
 
 ### id:  
 
@@ -972,7 +972,7 @@ timeline
 
 ## <a name=urbancodedeploy></a>UrbanCode Deploy
 
-View deployment trends across applications, teams, and environments. Find bottlenecks in the delivery pipeline and which areas are more efficient. IBM UrbanCode Deploys  is configured on the **Settings** tab in DevOps Insights. For more information, see [Showing data from IBM UrbanCode Deploy servers](https://console.bluemix.net/docs/services/DevOpsInsights/uc_insights_connect_ucd.html#connect_ucd) in the Bluemix Docs.
+View deployment trends across applications, teams, and environments. Find bottlenecks in the delivery pipeline and which areas are more efficient. IBM UrbanCode Deploys  is configured on the **Settings** tab in DevOps Insights. For more information, see [Showing data from IBM UrbanCode Deploy servers](https://console.bluemix.net/docs/services/DevOpsInsights/uc_insights_connect_ucd.html#connect_ucd) in the IBM Cloud Docs.
 
 ### id:  
 
