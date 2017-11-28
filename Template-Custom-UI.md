@@ -45,15 +45,15 @@ Specify the properties that you want returned from this UI. The property's name 
     "type": "object",
     "properties": {
         "prod-region": {
-            "description": "The bluemix region",
+            "description": "IBM Cloud region",
             "type": "string"
         },
         "prod-organization": {
-            "description": "The bluemix org",
+            "description": "IBM Cloud org",
             "type": "string"
         },
         "prod-space": {
-            "description": "The bluemix space",
+            "description": "IBM Cloud space",
             "type": "string"
         },
         "prod-app-name": {
