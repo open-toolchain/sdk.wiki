@@ -14,14 +14,21 @@ This following curl command returns the same Toolchain Setup page you will see i
 
 The steps explaining how to find out the UAA bearer token are explained [below](https://github.com/open-toolchain/sdk/wiki/Toolchain-Creation-page-parameters#below-are-the-detailed-steps-for-using-the-above-command)
 
-#### Headless Toolchain Creation using POST
-A toolchain can also be created directly through a POST request without going to toolchain creation page with the parameters autocreate, repository, orgGuid, spaceGuid and env_Id.
+#### Headless Toolchain Creation/Update using POST
+A toolchain can also be created directly through a POST request without going to toolchain creation page with the parameters autocreate, repository, orgGuid, spaceGuid and env_Id. In addition, an existing toolchain can be updated by passing the parameter toolchainId along with these parameters. By update, means adding services to an existing toolchain.
 
 The following curl command uses UAA bearer token to create a toolchain in the organization "abc" and redirects to the created toolchain page (as if the user clicked **Create** on the toolchain creation page). It can also redirect to the URI mentioned in the redirect_uri query parameter.
 
     curl -X POST -H "Authorization: <BEARER_TOKEN>" \
       -d repository=https%3A%2F%2Fgithub.com%2Fopen-toolchain%2Fheadless-
       toolchain&orgGuid=abc&spaceGuid=abc&env_Id=abc \
+      https://dev-console.stage1.bluemix.net/devops/setup/deploy
+
+The following curl command uses UAA bearer token to add the services listed in the template repository to an existing toolchain with id "123". 
+
+    curl -X POST -H "Authorization: <BEARER_TOKEN>" \
+      -d repository=https%3A%2F%2Fgithub.com%2Fopen-toolchain%2Fheadless-
+      toolchain&orgGuid=abc&spaceGuid=abc&env_Id=abc&toolchainId=123 \
       https://dev-console.stage1.bluemix.net/devops/setup/deploy
 
 #### Below are the detailed steps for using the above command:
@@ -89,17 +96,18 @@ At present, setting these parameters will cause the `repository` and `zip_url` p
 * `region_id`: The IBM Cloud region ID that the CF app is running in. Examples: `ibm:yp:us-south`, `ibm:yp:eu-gb`.
 * `zip_location`:  The URL of a compressed (.zip) file containing the boilerplate code for the app. Some templates use this URL to configure tools. For example, [add-toolchain] uses the boilerplate URL to configure the GitHub service such that created repos are initialized with the contents of the boilerplate compressed (.zip) file.
 
-### Headless Toolchain Creation
-The following params provide the API `https://console.bluemix.net/devops/setup/deploy`, information to create a toolchain, without going to Toolchain Creation page.
-The request should be POST and the param `autocreate` should be `true` for this flow otherwise it will just load the Toolchain Creation page. You just specify OrgGuid, spaceGuid, and envId for the headless creation.
+### Headless Toolchain Creation and Update
+The following params provide the API `https://console.bluemix.net/devops/setup/deploy`, information to create or update a toolchain, without going to Toolchain Creation page.
+The request should be POST and the param `autocreate` should be `true` for this flow otherwise it will just load the Toolchain Creation page. `toolchainId` is required to update the existing toolchain. You must specify OrgGuid, spaceGuid, and envId for the headless creation and update.
 
-* `repository`: The URL of the Git repository containing the template.
+* `repository`: The URL of the Git repository containing the template. In the update case, it contains the services which will be added to an existing toolchain.
     Example: https://github.com/open-toolchain/simple-toolchain
 * `branch`: The Git branch name that the template will be read from. Optional. Defaults to `master`.
 * `zip_url`: The URL of a compressed file containing the template. The `zip_url` parameter is mutually exclusive with the `repository` parameter.
 * `orgGuid`: The GUID of an org where toolchain will be created
 * `spaceGuid`: The GUID of a space where toolchain will be created
 * `autocreate`: true. If this param is not provided, then the creation will be ignored and it will just load the toolchain creation page.
+* `toolchainId`: In update case, the GUID of an existing toolchain
 * `redirect_uri`: The URL where the page should be redirected upon successful creation of a toolchain. A `toolchain_url` query parameter will be added to the `redirect_uri` parameter to allow further introspection of the toolchain. If not provided, it will redirect to created toolchain page.
 
 ### Page display options
