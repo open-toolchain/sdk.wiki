@@ -136,7 +136,8 @@ Each element in the form array can either:
 
 Below is a typical example of a JSON form:
 
-   ```javascript    
+   ```javascript
+     {
        "form": [
            {
                "type": "validator",
@@ -206,6 +207,7 @@ Below is a typical example of a JSON form:
         ]
      }
      ```
+
 
 Here is the screenshot of UI generated using [deploy.json](https://github.com/open-toolchain/simple-toolchain/blob/master/.bluemix/deploy.json):
 
