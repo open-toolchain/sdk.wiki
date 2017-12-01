@@ -240,15 +240,15 @@ Each property object contains the following elements:
 In addition, an object can contain a special property `enum` to define a set of named constants. The details section for UI elements explains how this property is being rendered on the UI.
 
 ```javascript
-     "type": {
-        "description": "Choose the type of repository for your Artifactory integration.",
-        "title": "Repository type",
-        "type": "string",
-        "enum": [
-           "npm",
-           "maven"
-        ]
-     }
+"type": {
+   "description": "Choose the type of repository for your Artifactory integration.",
+   "title": "Repository type",
+   "type": "string",
+   "enum": [
+     "npm",
+     "maven"
+   ]
+}
 ```
 	
 Here are the details for the UI elements that can be used as types in the form declaration. 
