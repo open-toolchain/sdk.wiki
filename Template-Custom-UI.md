@@ -141,13 +141,13 @@ Below is a typical example of a JSON form:
   "form": [
     {
       "type": "validator",
-      "url": "\/devops\/setup\/bm-helper\/helper.html"
+      "url": "/devops/setup/bm-helper/helper.html"
     },
     {
       "type": "text",
       "readonly": false,
       "title": {
-        "$ref": "#\/messages\/deploy.appName"
+        "$ref": "#/messages/deploy.appName"
       },
       "key": "prod-app-name"
     },
@@ -168,25 +168,25 @@ Below is a typical example of a JSON form:
         {
           "type": "label",
           "title": {
-            "$ref": "#\/messages\/region"
+            "$ref": "#/messages/region"
           }
         },
         {
           "type": "label",
           "title": {
-            "$ref": "#\/messages\/organization"
+            "$ref": "#/messages/organization"
           }
         },
         {
           "type": "label",
           "title": {
-            "$ref": "#\/messages\/space"
+            "$ref": "#/messages/space"
           }
         },
         {
           "type": "label",
           "title": {
-            "$ref": "#\/messages\/prodStage"
+            "$ref": "#/messages/prodStage"
           }
         },
         {
