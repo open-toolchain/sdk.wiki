@@ -136,78 +136,136 @@ Each element in the form array can either:
 
 Below is a typical example of a JSON form:
 
-   ```javascript
-   {
-       "form": [
-           {
-               "type": "validator",
-               "url": "/devops/setup/bm-helper/helper.html"
-           },
-           {
-               "type": "text",
-               "readonly": false,
-               "title": {
-                   "$ref": "#/messages/deploy.appName"
-               },
-               "key": "prod-app-name"
-           },
-           {
-               "type": "table",
-               "columnCount": 4,
-               "widths": [
-                   "15%",
-                   "28%",
-                   "28%",
-                   "28%"
-               ],
-               "items": [
-                   {
-                       "type": "label",
-                       "title": ""
-                   },
-                   {
-                       "type": "label",
-                       "title": {
-                           "$ref": "#/messages/region"
-                       }
-                   },
-                   {
-                       "type": "label",
-                       "title": {
-                           "$ref": "#/messages/organization"
-                       }
-                   },
-                   {
-                       "type": "label",
-                       "title": {
-                           "$ref": "#/messages/space"
-                       }
-                   },
-                   {
-                       "type": "label",
-                       "title": {
-                           "$ref": "#/messages/prodStage"
-                       }
-                    },
-                    {
-                        "type": "select",
-                        "key": "prod-region"
-                    },
-                    {
-                        "type": "select",
-                        "key": "prod-organization"
-                    },
-                    {
-                        "type": "select",
-                        "key": "prod-space",
-                        "readonly": false
-                   }
-               ]
-           }
-        ]
-     }
-     ```
+```javascript
 
+  "form": [
+    {
+      "type": "validator",
+      "url": "\/devops\/setup\/bm-helper\/helper.html"
+    },
+    {
+      "type": "text",
+      "readonly": false,
+      "title": {
+        "$ref": "#\/messages\/deploy.appName"
+      },
+      "key": "prod-app-name"
+    },
+    {
+      "type": "table",
+      "columnCount": 4,
+      "widths": [
+        "15%",
+        "28%",
+        "28%",
+        "28%"
+      ],
+      "items": [
+        {
+          "type": "label",
+          "title": ""
+        },
+        {
+          "type": "label",
+          "title": {
+            "$ref": "#\/messages\/region"
+          }
+        },
+        {
+          "type": "label",
+          "title": {
+            "$ref": "#\/messages\/organization"
+          }
+        },
+        {
+          "type": "label",
+          "title": {
+            "$ref": "#\/messages\/space"
+          }
+        },
+        {
+          "type": "label",
+          "title": {
+            "$ref": "#\/messages\/prodStage"
+          }
+        },
+        {
+          "type": "select",
+          "key": "prod-region"
+        },
+        {
+          "type": "select",
+          "key": "prod-organization"
+        },
+        {
+          "type": "select",
+          "key": "prod-space",
+          "readonly": false
+        }
+      ]
+    }
+  ]
+} 
+```
+
+Here is the screenshot of UI generated using [deploy.json](https://github.com/open-toolchain/simple-toolchain/blob/master/.bluemix/deploy.json):
+
+![Rendered Object](https://github.com/open-toolchain/sdk/blob/master/images/pipeline_custom.png)
+
+## UI elements
+
+The UI elements used in OTC templates follows the JSON forms syntax. 
+
+You define a properties object that is made up of one or more property objects. Each one must be one of the types below.
+
+Each property object contains the following elements:
+
+* title: used for labels
+* description: used for help information
+* type: one of the following:
+
+   * [boolean](#boolean)
+   * [string](#string)
+   * [password](#password)
+   * [label](#label)
+   * [link](#link)
+   * [object](#object)
+   * [section](#section)
+   * [selectfieldset](#selectfieldset)
+   * [table](#table)
+   * [icon](#icon)
+   * [validator](#validator)
+
+In addition, an object can contain a special property `enum` to define a set of named constants. The details section for UI elements explains how this property is being rendered on the UI.
+
+```javascript
+"type": {
+   "description": "Choose the type of repository for your Artifactory integration.",
+   "title": "Repository type",
+   "type": "string",
+   "enum": [
+     "npm",
+     "maven"
+   ]
+}
+```
+	
+Here are the details for the UI elements that can be used as types in the form declaration. 
+
+**Note**: Some of the elements have additional properties that can be set.
+
+#### boolean
+
+Renders as a checkbox. Uses the *title* attribute for a label. If *description* text is provided, an info help icon will be provided. The form will respect the *default* value if set.
+
+```javascript
+"has_issues": {
+   "title": "Enable GitHub Issues",
+   "description": "Select this check box to enable GitHub Issues for lightweight issue tracking.",
+   "type": "boolean",
+   "default": true
+}
+```
 
 ### string
 
