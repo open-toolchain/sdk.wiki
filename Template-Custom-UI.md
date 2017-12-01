@@ -209,47 +209,6 @@ Below is a typical example of a JSON form:
      ```
 
 
-Here is the screenshot of UI generated using [deploy.json](https://github.com/open-toolchain/simple-toolchain/blob/master/.bluemix/deploy.json):
-
-![Rendered Object](https://github.com/open-toolchain/sdk/blob/master/images/pipeline_custom.png)
-
-## UI elements
-
-The UI elements used in OTC templates follows the JSON forms syntax. 
-
-You define a properties object that is made up of one or more property objects. Each one must be one of the types below.
-
-Each property object contains the following elements:
-
-* title: used for labels
-* description: used for help information
-* type: one of the following:
-
-   * [boolean](#boolean)
-   * [string](#string)
-   * [password](#password)
-   * [label](#label)
-   * [link](#link)
-   * [object](#object)
-   * [section](#section)
-   * [selectfieldset](#selectfieldset)
-   * [table](#table)
-   * [icon](#icon)
-   * [validator](#validator)
-
-In addition, an object can contain a special property `enum` to define a set of named constants. The details section for UI elements explains how this property is being rendered on the UI.
-
-```javascript
-"type": {
-   "description": "Choose the type of repository for your Artifactory integration.",
-   "title": "Repository type",
-   "type": "string",
-   "enum": [
-     "npm",
-     "maven"
-   ]
-}
-```
 	
 Here are the details for the UI elements that can be used as types in the form declaration. 
 
