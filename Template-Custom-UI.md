@@ -209,24 +209,6 @@ Below is a typical example of a JSON form:
      ```
 
 
-	
-Here are the details for the UI elements that can be used as types in the form declaration. 
-
-**Note**: Some of the elements have additional properties that can be set.
-
-#### boolean
-
-Renders as a checkbox. Uses the *title* attribute for a label. If *description* text is provided, an info help icon will be provided. The form will respect the *default* value if set.
-
-```javascript
-"has_issues": {
-   "title": "Enable GitHub Issues",
-   "description": "Select this check box to enable GitHub Issues for lightweight issue tracking.",
-   "type": "boolean",
-   "default": true
-}
-```
-
 ### string
 
 Renders as a textbox, *title* appears as label.
