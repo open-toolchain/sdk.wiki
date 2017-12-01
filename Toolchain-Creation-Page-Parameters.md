@@ -24,7 +24,7 @@ The following curl command uses UAA bearer token to create a toolchain in the or
       toolchain&orgGuid=abc&spaceGuid=abc&env_Id=abc \
       https://dev-console.stage1.bluemix.net/devops/setup/deploy
 
-The following curl command uses UAA bearer token to add the services listed in the template repository to an existing toolchain with id "123". 
+The following curl command uses UAA bearer token to add the services listed in the template repository to an existing toolchain with guid "123". 
 
     curl -X POST -H "Authorization: <BEARER_TOKEN>" \
       -d repository=https%3A%2F%2Fgithub.com%2Fopen-toolchain%2Fheadless-
