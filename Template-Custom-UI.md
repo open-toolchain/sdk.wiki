@@ -137,7 +137,7 @@ Each element in the form array can either:
 Below is a typical example of a JSON form:
 
    ```javascript
-     {
+   {
        "form": [
            {
                "type": "validator",
