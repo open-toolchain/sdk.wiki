@@ -8,6 +8,6 @@ You can also find all the [Services](services.md) that can be added to a templat
 
 ## Additional resources
 
-* Step-by-step tutorial: [Create a template for a custom toolchain](https://www.ibm.com/cloud/garage/tutorials/create-a-template-for-a-custom-toolchain)
+* Step-by-step tutorial: [Create a template for a custom toolchain](https://www.ibm.com/cloud/garage/tutorials/create-a-template-for-a-custom-toolchain).
 
 * [Creating custom toolchains](https://console.bluemix.net/docs/services/ContinuousDelivery/toolchains_custom.html#toolchains_custom) in the Bluemix Docs.
