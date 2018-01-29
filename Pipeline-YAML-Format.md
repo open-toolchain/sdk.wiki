@@ -48,3 +48,15 @@ stages:
       # View logs
       # cf logs "${CF_APP}" --recent
 ```
+
+## Syntax
+
+### Pipeline
+ 
+```
+---
+stages:
+ <sequence of stages>
+hooks:
+ <sequense of hooks>
+```
