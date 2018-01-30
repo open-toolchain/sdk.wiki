@@ -49,7 +49,38 @@ stages:
       # cf logs "${CF_APP}" --recent
 ```
 
-The above yaml contains the references to environment variables which are defined in the Pipeline service definition of toolchain yml
+The above yaml contains the references to environment variables (enclosed with ${}) which are defined in the Pipeline service definition of toolchain yml . The pipeline service definition also contains the other parameters required to add pipeline to the toolchain.
+
+```
+services:
+  repo:
+    service_id: hostedgit
+    parameters:
+      repo_name: '{{toolchain.name}}'
+      repo_url: '{{repository}}'
+      type: clone
+      has_issues: true
+      enable_traceability: true
+  build:
+    service_id: pipeline
+    parameters:
+      services:
+        - repo
+      name: '{{toolchain.name}}'
+      ui-pipeline: true
+      configuration:
+        content:
+          $text: pipeline.yml
+        env:
+          REPO: repo
+          BRANCH: '{{branch}}'
+          CF_APP: '{{form.pipeline.parameters.app-name}}'
+          CF_SPACE: '{{space}}'
+          CF_ORGANIZATION: '{{organization}}'
+          CF_REGION_ID: '{{region}}'
+        execute: true
+```
+The "REPO" environment variable references the repository service, which defines whether we want to include Github or GRIT integration.
 
 ## Syntax
 
