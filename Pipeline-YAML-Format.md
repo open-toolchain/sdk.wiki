@@ -57,6 +57,24 @@ stages:
 ---
 stages:
  <sequence of stages>
-hooks:
- <sequense of hooks>
 ```
+
+### Stage
+```
+name: <name> 
+[inputs:   <sequence of inputs>] 
+[triggers:   <sequence of triggers>]
+ [properties:   <sequence of properties>]
+[jobs:   <sequence of jobs>]
+```
+
+### Input
+```
+type: 'git' | 'job' 
+[branch: <branch name>]   ; only for git inputs 
+[token: <github token>]   ; only for github 
+inputs [url: <github repo url>]   ; only for github inputs 
+stage: <stage name>   ; only for job inputs 
+job: <job name>       ; only for job inputs
+```
+
