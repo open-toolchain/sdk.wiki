@@ -126,6 +126,7 @@ value: <property value>
  [type: 'text' | 'secure' | 'text_area' | 'file']  ; text is assumed if not specified
 
 ### Job
+```
 [name: <job name>] 
 type: 'builder' | 'deployer' | 'tester'
  fail_stage: 'true' | 'false' 
@@ -142,13 +143,14 @@ build_type: <build type>]              ; builder only 
 kubernetes_cluster_id: <cluster id>]   ; deployer only, requires api_key or api_key_id of an api key for the account this cluster is in
 [target: <target>]                  ; deployer and extension jobs only
  *[<extension property name> : <value>]    ; extension jobs only
-
+```
 
 ### Target
+```
 region_id: <region id>
  organization: <organization name> 
 space: <space name> 
 [application: <application name>]
 [api_key: <api key>]  ; deployer only, requires kubernetes_cluster or kubernetes_cluster_id 
-
+```
 
