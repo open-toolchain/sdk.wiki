@@ -49,7 +49,7 @@ stages:
       # cf logs "${CF_APP}" --recent
 ```
 
-The above yaml contains the references to environment variables (enclosed with ${}) which are defined in the Pipeline service definition of toolchain yml . The pipeline service definition also contains the other parameters required to add pipeline to the toolchain.
+The above yaml contains the references to environment variables (enclosed with ${}) which are defined as a part of configuration in the Pipeline service definition of toolchain yml . For the above pipeline yml, the env. variables BRANCH, REPO, CF_APP, CF_SPACE, CF_ORGANIZATION, CF_REGION_ID are defined in the `env` property of pipeline service as shown below:  
 
 ```
 services:
@@ -80,11 +80,11 @@ services:
           CF_REGION_ID: '{{region}}'
         execute: true
 ```
-The "REPO" environment variable references the repository service, which defines whether we want to include Github or GRIT integration.
+Before creating the pipeline, the env. variables are resolved and substituted values will be used in the configuration. The "REPO" environment variable references the repository service, which defines whether we want to include Github or GRIT integration. The pipeline service definition also contains the other parameters required to add pipeline to the toolchain.
+
+For more information: https://console.bluemix.net/docs/services/ContinuousDelivery/pipeline_deploy_var.html#deliverypipeline_environment
 
 ## Syntax
-
-
 
 ### Pipeline
  
@@ -107,8 +107,48 @@ name: <name> 
 ```
 type: 'git' | 'job' 
 [branch: <branch name>]   ; only for git inputs 
-[service: <github/GRIT service definition>] ;can be referenced through environment variable
+[service: <repo>] ; GIT/GRIT repo service. referenced through environment variable
 stage: <stage name>   ; only for job inputs 
 job: <job name>       ; only for job inputs
 ```
+
+### Trigger
+
+```
+type: 'commit' | 'stage' ; for the build stage, type is commit and for the non build stage it is the previous stage 
+ [enabled: 'true' | 'false']   ; true is assumed if not specified
+
+```
+
+### Property
+name: <property name> 
+value: <property value>
+ [type: 'text' | 'secure' | 'text_area' | 'file']  ; text is assumed if not specified
+
+### Job
+[name: <job name>] 
+type: 'builder' | 'deployer' | 'tester'
+ fail_stage: 'true' | 'false' 
+[extension_id: <extension id>]          ; extension jobs only 
+[working_dir: <working dir path>]       ; builder and tester only 
+[artifact_dir: <artifact path>]         ; builder only [
+build_type: <build type>]              ; builder only 
+[script: <script>]                      ; not for extension jobs 
+[enable_tests: 'true' | 'false']        ; builder and tester only, some extensions may have support [test_file_pattern: <pattern>]          ; builder and tester only, some extensions may have support
+[coverage_type: 'cobertura' | 'jacoco' | 'istanbul']       ; builder and tester only, some extensions may have support 
+[coverage_directory: <path to directory>]            ; builder and tester only, some extensions may have support [coverage_file_pattern: <pattern>]                  ; builder and tester only, some extensions may have support
+[api_key_id: <api key UUID>]            ; deployer only, requires kubernetes_cluster or kubernetes_cluster_id
+[kubernetes_cluster: <cluster name>]    ; deployer only, requires api_key or api_key_id of an api key for the account this cluster is in [
+kubernetes_cluster_id: <cluster id>]   ; deployer only, requires api_key or api_key_id of an api key for the account this cluster is in
+[target: <target>]                  ; deployer and extension jobs only
+ *[<extension property name> : <value>]    ; extension jobs only
+
+
+### Target
+region_id: <region id>
+ organization: <organization name> 
+space: <space name> 
+[application: <application name>]
+[api_key: <api key>]  ; deployer only, requires kubernetes_cluster or kubernetes_cluster_id 
+
 
