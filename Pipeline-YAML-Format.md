@@ -121,9 +121,11 @@ type: 'commit' | 'stage' ; for the build stage, type is commit and for the non b
 ```
 
 ### Property
+```
 name: <property name> 
 value: <property value>
  [type: 'text' | 'secure' | 'text_area' | 'file']  ; text is assumed if not specified
+```
 
 ### Job
 ```
