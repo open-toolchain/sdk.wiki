@@ -80,7 +80,7 @@ services:
           CF_REGION_ID: '{{region}}'
         execute: true
 ```
-Before creating the pipeline, the env. variables are resolved and substituted values will be used in the configuration. The "REPO" environment variable references the repository service, which defines whether we want to include Github or GRIT integration. The pipeline service definition also contains the other parameters required to add pipeline to the toolchain.
+Before creating the pipeline, the env. variables are resolved and substituted values will be used in the configuration. The "REPO" environment variable references the repository service, which defines where we want ot host the repos either Github or GRI. The pipeline service definition also contains the other parameters required to add pipeline to the toolchain.
 
 For more information: https://console.bluemix.net/docs/services/ContinuousDelivery/pipeline_deploy_var.html#deliverypipeline_environment
 
