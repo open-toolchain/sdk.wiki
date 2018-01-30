@@ -132,15 +132,12 @@ type: 'builder' | 'deployer' | 'tester'
  fail_stage: 'true' | 'false' 
 [extension_id: <extension id>]          ; extension jobs only 
 [working_dir: <working dir path>]       ; builder and tester only 
-[artifact_dir: <artifact path>]         ; builder only [
-build_type: <build type>]              ; builder only 
+[artifact_dir: <artifact path>]         ; builder only 
+[build_type: <build type>]              ; builder only 
 [script: <script>]                      ; not for extension jobs 
 [enable_tests: 'true' | 'false']        ; builder and tester only, some extensions may have support [test_file_pattern: <pattern>]          ; builder and tester only, some extensions may have support
-[coverage_type: 'cobertura' | 'jacoco' | 'istanbul']       ; builder and tester only, some extensions may have support 
-[coverage_directory: <path to directory>]            ; builder and tester only, some extensions may have support [coverage_file_pattern: <pattern>]                  ; builder and tester only, some extensions may have support
-[api_key_id: <api key UUID>]            ; deployer only, requires kubernetes_cluster or kubernetes_cluster_id
-[kubernetes_cluster: <cluster name>]    ; deployer only, requires api_key or api_key_id of an api key for the account this cluster is in [
-kubernetes_cluster_id: <cluster id>]   ; deployer only, requires api_key or api_key_id of an api key for the account this cluster is in
+[coverage_type: 'cobertura' | 'jacoco' | 'istanbul']   ; builder and tester only, some extensions may have support 
+[coverage_directory: <path to directory>]   ; builder and tester only, some extensions may have support [coverage_file_pattern: <pattern>]         ; builder and tester only, some extensions may have support
 [target: <target>]                  ; deployer and extension jobs only
  *[<extension property name> : <value>]    ; extension jobs only
 ```
@@ -152,5 +149,8 @@ region_id: <region id>
 space: <space name> 
 [application: <application name>]
 [api_key: <api key>]  ; deployer only, requires kubernetes_cluster or kubernetes_cluster_id 
+[api_key_id: <api key UUID>]            ; deployer only, requires kubernetes_cluster or kubernetes_cluster_id
+[kubernetes_cluster: <cluster name>]    ; deployer only, requires api_key or api_key_id of an api key for the account this cluster is in 
+[kubernetes_cluster_id: <cluster id>]   ; deployer only, requires api_key or api_key_id of an api key for the account this cluster is in
 ```
 
