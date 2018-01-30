@@ -13,7 +13,7 @@ a pipeline based on that description will be created (and the first stage execut
 
 ## YAML Format
 
-The yaml format is a single yaml document containing a pipeline specification. Here is the pipeline.yml for  a Java application using ant with a build and a deploy stage:
+The yaml format is a single yaml document containing a pipeline specification. Here is the pipeline.yml to build and deploy nodejs application to IBM Cloud
 
 ```
 ---
@@ -49,7 +49,11 @@ stages:
       # cf logs "${CF_APP}" --recent
 ```
 
+The above yaml contains the references to environment variables which are defined in the Pipeline service definition of toolchain yml
+
 ## Syntax
+
+
 
 ### Pipeline
  
@@ -72,8 +76,7 @@ name: <name> 
 ```
 type: 'git' | 'job' 
 [branch: <branch name>]   ; only for git inputs 
-[token: <github token>]   ; only for github 
-inputs [url: <github repo url>]   ; only for github inputs 
+[service: <github/GRIT service definition>] ;can be referenced through environment variable
 stage: <stage name>   ; only for job inputs 
 job: <job name>       ; only for job inputs
 ```
