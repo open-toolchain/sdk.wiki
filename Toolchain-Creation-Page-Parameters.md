@@ -8,7 +8,7 @@ Parameters can be provided to the toolchain creation page in the query (`?reposi
 #### Rendering the Toolchain Setup page using POST
 This following curl command returns the same Toolchain Setup page you will see if you navigate directly to [/devops/setup/deploy?repository=https://github.com/open-toolchain/simple-toolchain](https://console.bluemix.net/devops/setup/deploy?repository=https://github.com/open-toolchain/simple-toolchain).
 
-    curl -X POST -H "Authorization: <BEARER_TOKEN>" \
+    curl -X POST -H "Authorization: <IAM_TOKEN>" \
       -d repository=https%3A%2F%2Fgithub.com%2Fopen-toolchain%2Fsimple-toolchain&branch=dedicated \
       https://console.bluemix.net/devops/setup/deploy
 
@@ -19,14 +19,14 @@ A toolchain can also be created directly through a POST request without going to
 
 The following curl command uses UAA bearer token to create a toolchain in the organization "abc" and redirects to the created toolchain page (as if the user clicked **Create** on the toolchain creation page). It can also redirect to the URI mentioned in the redirect_uri query parameter.
 
-    curl -X POST -H "Authorization: <BEARER_TOKEN>" \
+    curl -X POST -H "Authorization: <IAM_TOKEN>" \
       -d repository=https%3A%2F%2Fgithub.com%2Fopen-toolchain%2Fheadless-
       toolchain&orgGuid=abc&spaceGuid=abc&env_Id=abc \
       https://dev-console.stage1.bluemix.net/devops/setup/deploy
 
-The following curl command uses UAA bearer token to add the services listed in the template repository to an existing toolchain with guid "123". 
+The following curl command uses IAM token to add the services listed in the template repository to an existing toolchain with guid "123". 
 
-    curl -X POST -H "Authorization: <BEARER_TOKEN>" \
+    curl -X POST -H "Authorization: <IAM_TOKEN>" \
       -d repository=https%3A%2F%2Fgithub.com%2Fopen-toolchain%2Fheadless-
       toolchain&orgGuid=abc&spaceGuid=abc&env_Id=abc&toolchainId=123 \
       https://dev-console.stage1.bluemix.net/devops/setup/deploy
