@@ -17,7 +17,7 @@ The steps explaining how to find out the UAA bearer token are explained [below](
 #### Headless Toolchain Creation/Update using POST
 A toolchain can also be created directly through a POST request without going to toolchain creation page with the parameters autocreate, repository, orgGuid, spaceGuid and env_Id. In addition, an existing toolchain can be updated by passing the parameter toolchainId along with these parameters. By update, means adding services to an existing toolchain.
 
-The following curl command uses UAA bearer token to create a toolchain in the organization "abc" and redirects to the created toolchain page (as if the user clicked **Create** on the toolchain creation page). It can also redirect to the URI mentioned in the redirect_uri query parameter.
+The following curl command uses IAM token to create a toolchain in the organization "abc" and redirects to the created toolchain page (as if the user clicked **Create** on the toolchain creation page). It can also redirect to the URI mentioned in the redirect_uri query parameter.
 
     curl -X POST -H "Authorization: <IAM_TOKEN>" \
       -d repository=https%3A%2F%2Fgithub.com%2Fopen-toolchain%2Fheadless-
@@ -33,7 +33,7 @@ The following curl command uses IAM token to add the services listed in the temp
 
 #### Below are the detailed steps for using the above command:
 
-1) Install the [Cloud Foundry CLI](https://github.com/cloudfoundry/cli#downloads)
+1) Install the [IBM Cloud CLI](https://console.bluemix.net/docs/cli/reference/bluemix_cli/get_started.html). IBM Cloud CLI provides the command line interface to manage applications, containers, infrastructures, services, and other resources in IBM Cloud.
 
 2) On the terminal, Use this command to specify the URL of the API endpoint of IBM Cloud
      
