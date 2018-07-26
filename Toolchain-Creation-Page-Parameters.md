@@ -46,6 +46,7 @@ The following curl command uses IAM token to add the services listed in the temp
 4) Target the cf api to get the org and space info
 
       bx target --cf-api https://api.stage1.ng.bluemix.net
+      
       bx target -o <ORG_NAME> -s <SPACE_NAME>
 
  Following curl command will create the toolchain using bearer token. `bx iam oauth-tokens` command gives us the 
