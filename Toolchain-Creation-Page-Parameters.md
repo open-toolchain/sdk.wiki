@@ -35,21 +35,16 @@ The following curl command uses IAM token to add the services listed in the temp
 
 1) Install the [IBM Cloud CLI](https://console.bluemix.net/docs/cli/reference/bluemix_cli/get_started.html). IBM Cloud CLI provides the command line interface to manage applications, containers, infrastructures, services, and other resources in IBM Cloud.
 
-2) On the terminal, Use this command to specify the URL of the API endpoint of IBM Cloud
+2) On the terminal, Use this command to login to the IBM Cloud
      
-     cf api <IBMCloudServerURL>
+     bx login [-a API_ENDPOINT]
      
-     Example: cf api https://api.stage1.ng.bluemix.net
+     Example: bx login -a api.stage1.ng.bluemix.net
 
-3) Login in to IBM Cloud with a user name of user_name, no specified password for security reasons, and an 
-   organization name of org_name and space name of space_name.
-    
-     cf login -u <user_name> -o <org_name> -s <space_name>
-     
-     You need to provide your IBM Cloud password when it prompts.
+3) Login in to IBM Cloud with a user name of user_name. You need to provide your IBM Cloud password when it prompts. Select an account, in which you want to login 
 
-4) Following curl command will create the toolchain using bearer token. `cf oauth-token` command gives us the 
-   bearer token
+4) Following curl command will create the toolchain using bearer token. `bx iam oauth-tokens` command gives us the 
+   IAM_TOKEN
       
       curl -v -X POST -H "Authorization: <IAM_TOKEN>" -d "repository=<TEMPLATE_REPO>&env_id=
       <REGION_ID>&autocreate=true&orgGuid=<ORG_GUID>&spaceGuid=<SPACE_GUID> -k 
