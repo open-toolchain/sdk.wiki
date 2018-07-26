@@ -12,7 +12,7 @@ This following curl command returns the same Toolchain Setup page you will see i
       -d repository=https%3A%2F%2Fgithub.com%2Fopen-toolchain%2Fsimple-toolchain&branch=dedicated \
       https://console.bluemix.net/devops/setup/deploy
 
-The steps explaining how to find out the UAA bearer token are explained [below](https://github.com/open-toolchain/sdk/wiki/Toolchain-Creation-page-parameters#below-are-the-detailed-steps-for-using-the-above-command)
+The steps explaining how to find out the IAM token are explained [below](https://github.com/open-toolchain/sdk/wiki/Toolchain-Creation-page-parameters#below-are-the-detailed-steps-for-using-the-above-command)
 
 #### Headless Toolchain Creation/Update using POST
 A toolchain can also be created directly through a POST request without going to toolchain creation page with the parameters autocreate, repository, orgGuid, spaceGuid and env_Id. In addition, an existing toolchain can be updated by passing the parameter toolchainId along with these parameters. By update, means adding services to an existing toolchain.
@@ -51,7 +51,7 @@ The following curl command uses IAM token to add the services listed in the temp
 4) Following curl command will create the toolchain using bearer token. `cf oauth-token` command gives us the 
    bearer token
       
-      curl -v -X POST -H "Authorization: <BEARER_TOKEN>" -d "repository=<TEMPLATE_REPO>&env_id=
+      curl -v -X POST -H "Authorization: <IAM_TOKEN>" -d "repository=<TEMPLATE_REPO>&env_id=
       <REGION_ID>&autocreate=true&orgGuid=<ORG_GUID>&spaceGuid=<SPACE_GUID> -k 
       <IBM_Cloud_URL>/devops/setup/deploy
 
