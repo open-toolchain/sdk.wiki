@@ -64,7 +64,7 @@ Example:
 
 #### Get toolchain json using GET
 
-curl -v -X GET -H "Authorization: $(cf oauth-token)" -H "Accept: application/json" -k https://dev-console.stage1.bluemix.net/devops/toolchains/{toolchain_guid}
+curl -v -X GET -H "Authorization: Bearer IAM_TOKEN" -H "Accept: application/json" -k https://dev-console.stage1.bluemix.net/devops/toolchains/{toolchain_guid}
 
 Example:
 
