@@ -8,7 +8,7 @@ Parameters can be provided to the toolchain creation page in the query (`?reposi
 #### Rendering the Toolchain Setup page using POST
 This following curl command returns the same Toolchain Setup page you will see if you navigate directly to [/devops/setup/deploy?repository=https://github.com/open-toolchain/simple-toolchain](https://console.bluemix.net/devops/setup/deploy?repository=https://github.com/open-toolchain/simple-toolchain).
 
-    curl -X POST -H "Authorization: <IAM_TOKEN>" \
+    curl -X POST -H "Authorization: Bearer <IAM_TOKEN>" \
       -d repository=https%3A%2F%2Fgithub.com%2Fopen-toolchain%2Fsimple-toolchain&branch=dedicated \
       https://console.bluemix.net/devops/setup/deploy
 
@@ -19,14 +19,14 @@ A toolchain can also be created directly through a POST request without going to
 
 The following curl command uses IAM token to create a toolchain in the organization "abc" and redirects to the created toolchain page (as if the user clicked **Create** on the toolchain creation page). It can also redirect to the URI mentioned in the redirect_uri query parameter.
 
-    curl -X POST -H "Authorization: <IAM_TOKEN>" \
+    curl -X POST -H "Authorization: Bearer <IAM_TOKEN>" \
       -d repository=https%3A%2F%2Fgithub.com%2Fopen-toolchain%2Fheadless-
       toolchain&orgGuid=abc&spaceGuid=abc&env_Id=abc \
       https://dev-console.stage1.bluemix.net/devops/setup/deploy
 
 The following curl command uses IAM token to add the services listed in the template repository to an existing toolchain with guid "123". 
 
-    curl -X POST -H "Authorization: <IAM_TOKEN>" \
+    curl -X POST -H "Authorization: Bearer <IAM_TOKEN>" \
       -d repository=https%3A%2F%2Fgithub.com%2Fopen-toolchain%2Fheadless-
       toolchain&orgGuid=abc&spaceGuid=abc&env_Id=abc&toolchainId=123 \
       https://dev-console.stage1.bluemix.net/devops/setup/deploy
@@ -52,13 +52,13 @@ The following curl command uses IAM token to add the services listed in the temp
  Following curl command will create the toolchain using bearer token. `bx iam oauth-tokens` command gives us the 
  IAM_TOKEN
       
-      curl -v -X POST -H "Authorization: <IAM_TOKEN>" -d "repository=<TEMPLATE_REPO>&env_id=
+      curl -v -X POST -H "Authorization: Bearer <IAM_TOKEN>" -d "repository=<TEMPLATE_REPO>&env_id=
       <REGION_ID>&autocreate=true&orgGuid=<ORG_GUID>&spaceGuid=<SPACE_GUID> -k 
       <IBM_Cloud_URL>/devops/setup/deploy
 
 Example:
 
-      curl -v -X POST -H "Authorization: <IAM_TOKEN>" -d "repository=https://github.com/open-toolchain/headless-
+      curl -v -X POST -H "Authorization: Bearer <IAM_TOKEN>" -d "repository=https://github.com/open-toolchain/headless-
       toolchain&env_id=ibm:ys1:us-south&autocreate=true&orgGuid=$(bx cf org $(bx target |grep org | sed 's/Org\:[ ]*//g') --guid)&spaceGuid=$(bx cf space $(bx target |grep Space | sed 's/Space\:[ ]*//g') --guid)" -k 
       https://console.bluemix.net/devops/setup/deploy
 
@@ -68,7 +68,7 @@ curl -v -X GET -H "Authorization: $(cf oauth-token)" -H "Accept: application/jso
 
 Example:
 
-curl -v -X GET -H "Authorization: $(cf oauth-token)" -H "Accept: application/json" -k https://dev-console.stage1.bluemix.net/devops/toolchains/91319b9c-2efa-4500-b40e-321678f1b06b
+curl -v -X GET -H "Authorization: Bearer <IAM_TOKEN>" -H "Accept: application/json" -k https://dev-console.stage1.bluemix.net/devops/toolchains/91319b9c-2efa-4500-b40e-321678f1b06b
 
 #### Note
 For the headless API to work, the organization, space and region should be {{mustache}} expressions for a [pipeline section](https://github.com/open-toolchain/headless-toolchain/blob/master/.bluemix/toolchain.yml#L46) within a toolchain template. These expressions will be resolved during the toolchain creation. More details related to template file format can be found [here](https://github.com/open-toolchain/sdk/wiki/Template-File-Format).
