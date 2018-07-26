@@ -73,7 +73,7 @@ curl -v -X GET -H "Authorization: Bearer <IAM_TOKEN>" -H "Accept: application/js
 #### Note
 For the headless API to work, the organization, space and region should be {{mustache}} expressions for a [pipeline section](https://github.com/open-toolchain/headless-toolchain/blob/master/.bluemix/toolchain.yml#L46) within a toolchain template. These expressions will be resolved during the toolchain creation. More details related to template file format can be found [here](https://github.com/open-toolchain/sdk/wiki/Template-File-Format).
 
-Here is an example template repo, which supports the headless creation. https://github.com/open-toolchain/headless-toolchain
+Here is an example template repo, which supports the headless creation. https://github.com/open-toolchain/test-headless-toolchain
 
 
 ## Parameters
