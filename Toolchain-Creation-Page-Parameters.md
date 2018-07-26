@@ -43,8 +43,13 @@ The following curl command uses IAM token to add the services listed in the temp
 
 3) Login in to IBM Cloud with a user name of user_name. You need to provide your IBM Cloud password when it prompts. Select an account, in which you want to login 
 
-4) Following curl command will create the toolchain using bearer token. `bx iam oauth-tokens` command gives us the 
-   IAM_TOKEN
+4) Target the cf api to get the org and space info
+
+      bx target --cf-api https://api.stage1.ng.bluemix.net
+      bx target -o <ORG_NAME> -s <SPACE_NAME>
+
+ Following curl command will create the toolchain using bearer token. `bx iam oauth-tokens` command gives us the 
+ IAM_TOKEN
       
       curl -v -X POST -H "Authorization: <IAM_TOKEN>" -d "repository=<TEMPLATE_REPO>&env_id=
       <REGION_ID>&autocreate=true&orgGuid=<ORG_GUID>&spaceGuid=<SPACE_GUID> -k 
@@ -52,9 +57,8 @@ The following curl command uses IAM token to add the services listed in the temp
 
 Example:
 
-      curl -v -X POST -H "Authorization: $(cf oauth-token)" -d "repository=https://github.com/open-toolchain/headless-
-      toolchain&env_id=ibm:ys1:us-south&autocreate=true&orgGuid=$(cf org $(cf t |grep Org | sed 's/Org\:[ 
-      ]*//g') --guid)&spaceGuid=$(cf space $(cf t |grep Space | sed 's/Space\:[ ]*//g') --guid)" -k 
+      curl -v -X POST -H "Authorization: <IAM_TOKEN>" -d "repository=https://github.com/open-toolchain/headless-
+      toolchain&env_id=ibm:ys1:us-south&autocreate=true&orgGuid=$(bx cf org $(bx target |grep org | sed 's/Org\:[ ]*//g') --guid)&spaceGuid=$(bx cf space $(bx target |grep Space | sed 's/Space\:[ ]*//g') --guid)" -k 
       https://console.bluemix.net/devops/setup/deploy
 
 #### Get toolchain json using GET
