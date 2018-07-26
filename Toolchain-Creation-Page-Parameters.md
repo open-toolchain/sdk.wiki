@@ -104,8 +104,10 @@ The request should be POST and the param `autocreate` should be `true` for this 
     Example: https://github.com/open-toolchain/simple-toolchain
 * `branch`: The Git branch name that the template will be read from. Optional. Defaults to `master`.
 * `zip_url`: The URL of a compressed file containing the template. The `zip_url` parameter is mutually exclusive with the `repository` parameter.
-* `orgGuid`: The GUID of an org where toolchain will be created
-* `spaceGuid`: The GUID of a space where toolchain will be created
+* `apiKey`: IAM API Key is required if pipeline integration in toolchain template has deploy job. API Key is required to login to cf and kube environments.
+* `resourceGroupId`: The GUID of resource group where toolchain will be created.
+* `orgGuid`: The GUID of an org where toolchain will be created.
+* `spaceGuid`: The GUID of a space where pipeline associated to toolchain deploys an app.
 * `autocreate`: true. If this param is not provided, then the creation will be ignored and it will just load the toolchain creation page.
 * `toolchainId`: In update case, the GUID of an existing toolchain
 * `redirect_uri`: The URL where the page should be redirected upon successful creation of a toolchain. A `toolchain_url` query parameter will be added to the `redirect_uri` parameter to allow further introspection of the toolchain. If not provided, it will redirect to created toolchain page.
