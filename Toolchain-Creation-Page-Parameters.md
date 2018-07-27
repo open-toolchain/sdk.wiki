@@ -17,11 +17,11 @@ The steps explaining how to find out the IAM token are explained [below](https:/
 #### Headless Toolchain Creation/Update using POST
 A toolchain can also be created directly through a POST request without going to toolchain creation page with the parameters autocreate, repository, orgGuid, spaceGuid and env_Id. In addition, an existing toolchain can be updated by passing the parameter toolchainId along with these parameters. By update, means adding services to an existing toolchain.
 
-The following curl command uses IAM token to create a toolchain in the organization "abc" and redirects to the created toolchain page (as if the user clicked **Create** on the toolchain creation page). It can also redirect to the URI mentioned in the redirect_uri query parameter.
+The following curl command uses IAM token to create a toolchain in the organization "abc" and redirects to the created toolchain page (as if the user clicked **Create** on the toolchain creation page). `apiKey` param will be used by pipeline to deploy an app, if the toolchain template contains pipeline integration. It can also redirect to the URI mentioned in the redirect_uri query parameter.
 
     curl -X POST -H "Authorization: Bearer <IAM_TOKEN>" \
-      -d repository=https%3A%2F%2Fgithub.com%2Fopen-toolchain%2Fheadless-
-      toolchain&orgGuid=abc&spaceGuid=abc&env_Id=abc \
+      -d repository=https%3A%2F%2Fgithub.com%2Fopen-toolchain%2Ftest-headless-
+      toolchain&orgGuid=abc&spaceGuid=abc&apiKey=5ggffg&env_Id=abc \
       https://dev-console.stage1.bluemix.net/devops/setup/deploy
 
 The following curl command uses IAM token to add the services listed in the template repository to an existing toolchain with guid "123". 
@@ -53,14 +53,16 @@ The following curl command uses IAM token to add the services listed in the temp
  IAM_TOKEN
       
       curl -v -X POST -H "Authorization: Bearer <IAM_TOKEN>" -d "repository=<TEMPLATE_REPO>&env_id=
-      <REGION_ID>&autocreate=true&orgGuid=<ORG_GUID>&spaceGuid=<SPACE_GUID> -k 
+      <REGION_ID>&autocreate=true&orgGuid=<ORG_GUID>&spaceGuid=<SPACE_GUID>&apiKey=<API_KEY>" -k 
       <IBM_Cloud_URL>/devops/setup/deploy
 
-Example:
+Example of creating toolchain inside an org from a template which has pipeline integration containing the cf deploy job:
 
-      curl -v -X POST -H "Authorization: Bearer <IAM_TOKEN>" -d "repository=https://github.com/open-toolchain/headless-
-      toolchain&env_id=ibm:ys1:us-south&autocreate=true&orgGuid=$(bx cf org $(bx target |grep org | sed 's/Org\:[ ]*//g') --guid)&spaceGuid=$(bx cf space $(bx target |grep Space | sed 's/Space\:[ ]*//g') --guid)" -k 
-      https://console.bluemix.net/devops/setup/deploy
+      curl -v -X POST -H "Authorization: Bearer <IAM_TOKEN>" -d "repository=https://github.com/open-toolchain/test-headless-toolchain&env_id=ibm:ys1:us-south&autocreate=true&orgGuid=$(bx cf org $(bx target |grep org | sed 's/Org\:[ ]*//g') --guid)&spaceGuid=$(bx cf space $(bx target |grep Space | sed 's/Space\:[ ]*//g') --guid)&apiKey=<API_KEY>" -k https://console.bluemix.net/devops/setup/deploy
+
+Example of creating toolchain inside the resource group from a template which has pipeline integration containing the cf deploy job:
+
+curl -v -X POST -H "Authorization: Bearer <IAM_TOKEN>" -d "repository=https://github.com/open-toolchain/test-headless-toolchain&env_id=ibm:ys1:us-south&autocreate=true&orgGuid=$(bx cf org $(bx target |grep org | sed 's/Org\:[ ]*//g') --guid)&spaceGuid=$(bx cf space $(bx target |grep Space | sed 's/Space\:[ ]*//g') --guid)&apiKey=<API_KEY>&resourceGroupId=ABCD" -k https://console.bluemix.net/devops/setup/deploy
 
 #### Get toolchain json using GET
 
@@ -71,7 +73,7 @@ Example:
 curl -v -X GET -H "Authorization: Bearer <IAM_TOKEN>" -H "Accept: application/json" -k https://dev-console.stage1.bluemix.net/devops/toolchains/91319b9c-2efa-4500-b40e-321678f1b06b
 
 #### Note
-For the headless API to work, the organization, space and region should be {{mustache}} expressions for a [pipeline section](https://github.com/open-toolchain/headless-toolchain/blob/master/.bluemix/toolchain.yml#L46) within a toolchain template. These expressions will be resolved during the toolchain creation. More details related to template file format can be found [here](https://github.com/open-toolchain/sdk/wiki/Template-File-Format).
+For the headless API to work, the organization, space and region should be {{mustache}} expressions for a [pipeline section](https://github.com/open-toolchain/test-headless-toolchain/blob/master/.bluemix/toolchain.yml#L46) within a toolchain template. These expressions will be resolved during the toolchain creation. More details related to template file format can be found [here](https://github.com/open-toolchain/sdk/wiki/Template-File-Format).
 
 Here is an example template repo, which supports the headless creation. https://github.com/open-toolchain/test-headless-toolchain
 
