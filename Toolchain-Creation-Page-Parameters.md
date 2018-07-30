@@ -56,11 +56,11 @@ The following curl command uses IAM token to add the services listed in the temp
       <REGION_ID>&autocreate=true&orgGuid=<ORG_GUID>&spaceGuid=<SPACE_GUID>&apiKey=<API_KEY>" -k 
       <IBM_Cloud_URL>/devops/setup/deploy
 
-Example of creating toolchain inside an org from a template which has pipeline integration containing the cf deploy job:
+Example of creating toolchain inside an **org** from a template which has pipeline integration containing the cf deploy job:
 
       curl -v -X POST -H "Authorization: Bearer <IAM_TOKEN>" -d "repository=https://github.com/open-toolchain/test-headless-toolchain&env_id=ibm:ys1:us-south&autocreate=true&orgGuid=$(bx cf org $(bx target |grep org | sed 's/Org\:[ ]*//g') --guid)&spaceGuid=$(bx cf space $(bx target |grep Space | sed 's/Space\:[ ]*//g') --guid)&apiKey=<API_KEY>" -k https://console.bluemix.net/devops/setup/deploy
 
-Example of creating toolchain inside the resource group from a template which has pipeline integration containing the cf deploy job:
+Example of creating toolchain inside the **resource group** from a template which has pipeline integration containing the cf deploy job:
 
 curl -v -X POST -H "Authorization: Bearer <IAM_TOKEN>" -d "repository=https://github.com/open-toolchain/test-headless-toolchain&env_id=ibm:ys1:us-south&autocreate=true&orgGuid=$(bx cf org $(bx target |grep org | sed 's/Org\:[ ]*//g') --guid)&spaceGuid=$(bx cf space $(bx target |grep Space | sed 's/Space\:[ ]*//g') --guid)&apiKey=<API_KEY>&resourceGroupId=ABCD" -k https://console.bluemix.net/devops/setup/deploy
 
