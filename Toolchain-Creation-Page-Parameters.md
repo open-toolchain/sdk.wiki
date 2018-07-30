@@ -73,7 +73,7 @@ Example:
 curl -v -X GET -H "Authorization: Bearer <IAM_TOKEN>" -H "Accept: application/json" -k https://dev-console.stage1.bluemix.net/devops/toolchains/91319b9c-2efa-4500-b40e-321678f1b06b
 
 #### Note
-For the headless API to work, the organization, space and region should be {{mustache}} expressions for a [pipeline section](https://github.com/open-toolchain/test-headless-toolchain/blob/master/.bluemix/toolchain.yml#L46) within a toolchain template. These expressions will be resolved during the toolchain creation. More details related to template file format can be found [here](https://github.com/open-toolchain/sdk/wiki/Template-File-Format).
+For the headless API to work, the organization, space, region and apikey should be {{mustache}} expressions for a [pipeline section](https://github.com/open-toolchain/test-headless-toolchain/blob/master/.bluemix/toolchain.yml#L46) within a toolchain template. These expressions will be resolved during the toolchain creation. More details related to template file format can be found [here](https://github.com/open-toolchain/sdk/wiki/Template-File-Format).
 
 Here is an example template repo, which supports the headless creation. https://github.com/open-toolchain/test-headless-toolchain
 
@@ -107,7 +107,7 @@ The request should be POST and the param `autocreate` should be `true` for this 
 * `branch`: The Git branch name that the template will be read from. Optional. Defaults to `master`.
 * `zip_url`: The URL of a compressed file containing the template. The `zip_url` parameter is mutually exclusive with the `repository` parameter.
 * `apiKey`: IAM API Key is required if pipeline integration in toolchain template has deploy job. API Key is required to login to cf and kube environments.
-* `resourceGroupId`: The GUID of resource group where toolchain will be created.
+* `resourceGroupId`: The GUID of resource group where toolchain will be created. Pass this parameter, if you want to create the toolchain inside the resource group instead of an org.
 * `orgGuid`: The GUID of an org where toolchain will be created. This org guid is also used as an org in pipeline integration to deploy an app.
 * `spaceGuid`: The GUID of a space where pipeline associated to toolchain deploys an app.
 * `autocreate`: true. If this param is not provided, then the creation will be ignored and it will just load the toolchain creation page.
