@@ -75,7 +75,7 @@ curl -v -X GET -H "Authorization: Bearer <IAM_TOKEN>" -H "Accept: application/js
 #### Note
 For the headless API to work, the organization, space, region and apikey should be {{mustache}} expressions for a [pipeline section](https://github.com/open-toolchain/test-headless-toolchain/blob/master/.bluemix/toolchain.yml#L46) within a toolchain template. These expressions will be resolved during the toolchain creation. More details related to template file format can be found [here](https://github.com/open-toolchain/sdk/wiki/Template-File-Format).
 
-Here is an example template repo, which supports the headless creation. https://github.com/open-toolchain/test-headless-toolchain
+Here is an example of [template repo](https://github.com/open-toolchain/test-headless-toolchain), which supports the headless creation. There is no need to define the form (UI) in [deploy.json](https://github.com/open-toolchain/test-headless-toolchain/blob/master/.bluemix/deploy.json) as for the headless case, there is no UI, we just need to validate the pipeline params against the schema defined in `deploy.json`
 
 
 ## Parameters
@@ -100,7 +100,7 @@ At present, setting these parameters will cause the `repository` and `zip_url` p
 
 ### Headless Toolchain Creation and Update
 The following params provide the API `https://console.bluemix.net/devops/setup/deploy`, information to create or update a toolchain, without going to Toolchain Creation page.
-The request should be POST and the param `autocreate` should be `true` for this flow otherwise it will just load the Toolchain Creation page. `toolchainId` is required to update the existing toolchain. You must specify OrgGuid, spaceGuid, and envId for the headless creation and update.
+The request should be POST and the param `autocreate` should be `true` for this flow otherwise it will just load the Toolchain Creation page. `toolchainId` is required to update the existing toolchain. You must specify OrgGuid, apiKey and envId for the headless creation and update.
 
 * `repository`: The URL of the Git repository containing the template. In the update case, it contains the services which will be added to an existing toolchain.
     Example: https://github.com/open-toolchain/simple-toolchain
