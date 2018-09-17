@@ -27,7 +27,7 @@ The following are two common use cases where you might want to consider breaking
 
 ### GitHub repository and .bluemix folder
 
-In ordered to be rendered, templates must reside in a publicly available GitHub repository.
+In ordered to be rendered, templates must reside in a publicly available git repository.
 
 Within the repo, all files must go under a top-level folder called `.bluemix`.
 
