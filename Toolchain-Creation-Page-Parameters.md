@@ -111,8 +111,8 @@ The request should be POST and the param `autocreate` should be `true` for this 
 * `zip_url`: The URL of a compressed file containing the template. The `zip_url` parameter is mutually exclusive with the `repository` parameter.
 * `apiKey`: IAM API Key is required if pipeline integration in toolchain template has deploy job. API Key is required to login to cf and kube environments.
 * `resourceGroupId`: The GUID of resource group where toolchain will be created. Pass this parameter, if you want to create the toolchain inside the resource group instead of an org.
-* `orgGuid`: The GUID of an org where toolchain will be created. This org guid is also used as an org in pipeline integration to deploy an app.
-* `spaceGuid`: The GUID of a space where pipeline associated to toolchain deploys an app.
+* `PROD_ORG_NAME`: The GUID of an org where toolchain will be created. This org guid is also used as an org in pipeline integration to deploy an app.
+* `PROD_SPACE_NAME`: The GUID of a space where pipeline associated to toolchain deploys an app.
 * `autocreate`: true. If this param is not provided, then the creation will be ignored and it will just load the toolchain creation page.
 * `toolchainId`: In update case, the GUID of an existing toolchain
 * `redirect_uri`: The URL where the page should be redirected upon successful creation of a toolchain. A `toolchain_url` query parameter will be added to the `redirect_uri` parameter to allow further introspection of the toolchain. If not provided, it will redirect to created toolchain page.
