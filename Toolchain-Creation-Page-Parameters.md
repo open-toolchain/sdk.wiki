@@ -9,7 +9,7 @@ Parameters can be provided to the toolchain creation page in the query (`?reposi
 This following curl command returns the same Toolchain Setup page you will see if you navigate directly to [/devops/setup/deploy?repository=https://github.com/open-toolchain/simple-toolchain](https://console.bluemix.net/devops/setup/deploy?repository=https://github.com/open-toolchain/simple-toolchain).
 
     curl -X POST -H "Authorization: Bearer <IAM_TOKEN>" \
-      -d repository=https%3A%2F%2Fgithub.com%2Fopen-toolchain%2Fsimple-toolchain&branch=dedicated \
+      -d repository=https%3A%2F%2Fgithub.com%2Fopen-toolchain%2Fsimple-toolchain \
       https://console.bluemix.net/devops/setup/deploy
 
 The steps explaining how to find out the IAM token are explained [below](https://github.com/open-toolchain/sdk/wiki/Toolchain-Creation-page-parameters#below-are-the-detailed-steps-for-using-the-above-command)
@@ -17,19 +17,19 @@ The steps explaining how to find out the IAM token are explained [below](https:/
 #### Headless Toolchain Creation/Update using POST
 A toolchain can also be created directly through a POST request without going to toolchain creation page with the parameters autocreate, repository, orgGuid, spaceGuid and env_Id. In addition, an existing toolchain can be updated by passing the parameter toolchainId along with these parameters. By update, means adding services to an existing toolchain.
 
-The following curl command uses IAM token to create a toolchain in the organization "abc" and redirects to the created toolchain page (as if the user clicked **Create** on the toolchain creation page). `apiKey` param will be used by pipeline to deploy an app, if the toolchain template contains pipeline integration. It can also redirect to the URI mentioned in the redirect_uri query parameter.
+The following curl command uses IAM token to create a toolchain in US South (Dallas) the organization "abc" and redirects to the created toolchain page (as if the user clicked **Create** on the toolchain creation page). `apiKey` param will be used by pipeline to deploy an app, if the toolchain template contains pipeline integration. It can also redirect to the URI mentioned in the redirect_uri query parameter.
 
     curl -X POST -H "Authorization: Bearer <IAM_TOKEN>" \
       -d repository=https%3A%2F%2Fgithub.com%2Fopen-toolchain%2Ftest-headless-
       toolchain&orgGuid=abc&spaceGuid=abc&apiKey=5ggffg&env_Id=abc \
-      https://dev-console.stage1.bluemix.net/devops/setup/deploy
+      https://console.bluemix.net/devops/setup/deploy?env_id=ibm:yp:us-south
 
 The following curl command uses IAM token to add the services listed in the template repository to an existing toolchain with guid "123". 
 
     curl -X POST -H "Authorization: Bearer <IAM_TOKEN>" \
       -d repository=https%3A%2F%2Fgithub.com%2Fopen-toolchain%2Fheadless-
       toolchain&orgGuid=abc&spaceGuid=abc&env_Id=abc&toolchainId=123 \
-      https://dev-console.stage1.bluemix.net/devops/setup/deploy
+      https://console.bluemix.net/devops/setup/deploy?env_id=ibm:yp:us-south
 
 #### Below are the detailed steps for using the above command:
 
@@ -37,43 +37,43 @@ The following curl command uses IAM token to add the services listed in the temp
 
 2) On the terminal, Use this command to login to the IBM Cloud
      
-     bx login [-a API_ENDPOINT]
+     ibmcloud login [-a API_ENDPOINT]
      
-     Example: bx login -a api.stage1.ng.bluemix.net
+     Example: ibmcloud login -a api.stage1.ng.bluemix.net
 
 3) Login in to IBM Cloud with a user name of user_name. You need to provide your IBM Cloud password when it prompts. Select an account, in which you want to login 
 
 4) Target the cf api to get the org and space info
 
-      bx target --cf-api https://api.stage1.ng.bluemix.net
+      ibmcloud target --cf-api https://api.stage1.ng.bluemix.net
       
-      bx target -o <ORG_NAME> -s <SPACE_NAME>
+      ibmcloud target -o <ORG_NAME> -s <SPACE_NAME>
 
- Following curl command will create the toolchain using bearer token. `bx iam oauth-tokens` command gives us the 
+ Following curl command will create the toolchain using bearer token. `ibmcloud iam oauth-tokens` command gives us the 
  IAM_TOKEN
       
       curl -v -X POST -H "Authorization: Bearer <IAM_TOKEN>" -d "repository=<TEMPLATE_REPO>&env_id=
       <REGION_ID>&autocreate=true&orgGuid=<ORG_GUID>&spaceGuid=<SPACE_GUID>&apiKey=<API_KEY>" -k 
-      <IBM_Cloud_URL>/devops/setup/deploy
+      <IBM_Cloud_URL>/devops/setup/deploy?env_id=<REGION_ID>
 
 Example of creating toolchain inside an **org** from a template which has pipeline integration containing the cf deploy job:
 
       curl -v -X POST -H "Authorization: Bearer <IAM_TOKEN>" -d "repository=https://github.com/open- 
-      toolchain/test-headless-toolchain&env_id=ibm:ys1:us-south&autocreate=true&orgGuid=$(bx cf org $(bx target 
-      |grep org | sed 's/Org\:[ ]*//g') --guid)&spaceGuid=$(bx cf space $(bx target |grep Space | sed 's/Space\: 
-      [ ]*//g') --guid)&apiKey=<API_KEY>" -k https://console.bluemix.net/devops/setup/deploy
+      toolchain/test-headless-toolchain&env_id=ibm:yp:us-south&autocreate=true&orgGuid=$(ibmcloud cf org $(ibmcloud target 
+      |grep org | sed 's/Org\:[ ]*//g') --guid)&spaceGuid=$(ibmcloud cf space $(ibmcloud target |grep Space | sed 's/Space\: 
+      [ ]*//g') --guid)&apiKey=<API_KEY>" -k https://console.bluemix.net/devops/setup/deploy?env_id=ibm:yp:us-south
 
 Example of creating toolchain inside the **resource group** from a template which has pipeline integration containing the cf deploy job:
 
-curl -v -X POST -H "Authorization: Bearer <IAM_TOKEN>" -d "repository=https://github.com/open-toolchain/test-headless-toolchain&env_id=ibm:ys1:us-south&autocreate=true&orgGuid=$(bx cf org $(bx target |grep org | sed 's/Org\:[ ]*//g') --guid)&spaceGuid=$(bx cf space $(bx target |grep Space | sed 's/Space\:[ ]*//g') --guid)&apiKey=<API_KEY>&resourceGroupId=ABCD" -k https://console.bluemix.net/devops/setup/deploy
+curl -v -X POST -H "Authorization: Bearer <IAM_TOKEN>" -d "repository=https://github.com/open-toolchain/test-headless-toolchain&env_id=ibm:yp:us-south&autocreate=true&orgGuid=$(ibmcloud cf org $(ibmcloud target |grep org | sed 's/Org\:[ ]*//g') --guid)&spaceGuid=$(ibmcloud cf space $(ibmcloud target |grep Space | sed 's/Space\:[ ]*//g') --guid)&apiKey=<API_KEY>&resourceGroupId=ABCD" -k https://console.bluemix.net/devops/setup/deploy?env_id=ibm:yp:us-south
 
 #### Get toolchain json using GET
 
-curl -v -X GET -H "Authorization: Bearer IAM_TOKEN" -H "Accept: application/json" -k https://dev-console.stage1.bluemix.net/devops/toolchains/{toolchain_guid}
+curl -v -X GET -H "Authorization: Bearer IAM_TOKEN" -H "Accept: application/json" -k https://console.bluemix.net/devops/toolchains/{toolchain_guid}?env_id={env_id}
 
 Example:
 
-curl -v -X GET -H "Authorization: Bearer <IAM_TOKEN>" -H "Accept: application/json" -k https://dev-console.stage1.bluemix.net/devops/toolchains/91319b9c-2efa-4500-b40e-321678f1b06b
+curl -v -X GET -H "Authorization: Bearer <IAM_TOKEN>" -H "Accept: application/json" -k https://console.bluemix.net/devops/toolchains/91319b9c-2efa-4500-b40e-321678f1b06b?env_id=ibm:yp:us-south
 
 #### Note
 For the headless API to work, the organization, space, region and apikey should be {{mustache}} expressions for a [pipeline section](https://github.com/open-toolchain/test-headless-toolchain/blob/master/.bluemix/toolchain.yml#L46) within a toolchain template. These expressions will be resolved during the toolchain creation. More details related to template file format can be found [here](https://github.com/open-toolchain/sdk/wiki/Template-File-Format).
@@ -87,7 +87,7 @@ Template, application, Headless Creation and page display details are set using 
 ### Setting the template
 A few parameters provide the [Toolchain Template](Toolchain-Templates) that the page uses to render itself. If none of these parameters are provided, the page will not load (you will be redirected to a "welcome" page instead).
 * `repository`: URL of the Git repository containing the template. (For example: https://github.com/open-toolchain/simple-toolchain)
-* `repository_token`: If you are using a private GitHub or GitLab repository to host your template repo you will need to provide a personal access token ([GitHub](https://github.com/settings/tokens)) ([GitLab](https://docs.gitlab.com/ce/user/profile/personal_access_tokens.html)) as the **repository_token** parameter to the URL (For example: https://console.bluemix.net/devops/setup/deploy/?repository=https://github.mycompany.com/templates/toolchain-repo&repository_token=2DorBITGI-sofofs) 
+* `repository_token`: If you are using a private GitHub or GitLab repository to host your template repo you will need to provide a personal access token ([GitHub](https://github.com/settings/tokens)) ([GitLab](https://docs.gitlab.com/ce/user/profile/personal_access_tokens.html)) as the **repository_token** parameter to the URL (For example: https://console.bluemix.net/devops/setup/deploy/?env_id=ibm:yp:us-south&repository=https://github.mycompany.com/templates/toolchain-repo&repository_token=2DorBITGI-sofofs) 
 * `branch`: The Git branch name that the template will be read from. Optional. Defaults to `master`.
 * `zip_url`: URL of a compressed file containing the template. The `zip_url` parameter is mutually exclusive with the `repository` parameter.
 * `redirect_uri`: URL where the page should be redirected upon successful creation of a toolchain. A `toolchain_url` query parameter will be added to the `redirect_uri` parameter to allow further introspection of the toolchain.
