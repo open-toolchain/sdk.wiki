@@ -21,14 +21,14 @@ The following curl command uses IAM token to create a toolchain in US South (Dal
 
     curl -X POST -H "Authorization: Bearer <IAM_TOKEN>" \
       -d repository=https%3A%2F%2Fgithub.com%2Fopen-toolchain%2Ftest-headless-
-      toolchain&orgGuid=abc&spaceGuid=abc&apiKey=5ggffg&env_Id=abc \
+      toolchain&autocreate=true&orgGuid=abc&spaceGuid=abc&apiKey=5ggffg&env_Id=abc \
       https://console.bluemix.net/devops/setup/deploy?env_id=ibm:yp:us-south
 
 The following curl command uses IAM token to add the services listed in the template repository to an existing toolchain with guid "123". 
 
     curl -X POST -H "Authorization: Bearer <IAM_TOKEN>" \
       -d repository=https%3A%2F%2Fgithub.com%2Fopen-toolchain%2Fheadless-
-      toolchain&orgGuid=abc&spaceGuid=abc&env_Id=abc&toolchainId=123 \
+      toolchain&autocreate=true&orgGuid=abc&spaceGuid=abc&env_Id=abc&toolchainId=123 \
       https://console.bluemix.net/devops/setup/deploy?env_id=ibm:yp:us-south
 
 #### Below are the detailed steps for using the above command:
