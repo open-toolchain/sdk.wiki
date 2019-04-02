@@ -17,6 +17,8 @@ The yaml format is a single yaml document containing a pipeline specification. 
 
 ```
 ---
+defaultBaseImageVersion: latest
+properties: []
 stages:
 - name: Build Stage
   inputs:
@@ -37,6 +39,7 @@ stages:
   jobs:
   - name: Deploy
     type: deployer
+    curatedDockerImage: default
     target:
       region_id: ${CF_REGION_ID}
       organization: ${CF_ORGANIZATION}
@@ -92,6 +95,8 @@ For more information: https://console.bluemix.net/docs/services/ContinuousDelive
  
 ```
 ---
+defaultBaseImageVersion: '1.0' | '2.0' | 'latest' ; define pipeline base image version
+properties:  <sequence of pipeline config properties>
 stages:
  <sequence of stages>
 ```
@@ -117,7 +122,9 @@ job: <job name>       ; only for job inputs
 ### Trigger
 
 ```
-type: 'commit' | 'stage' ; for the build stage, type is commit and for the non build stage it is the previous stage 
+type: 'commit' | 'stage' ; for the build stage, type is commit and for the non build stage it is the previous stage
+event: 'pull_request' | 'git_commit' ; for the build stage, event is the stage can be triggered by pull request or commit, only used in commit type and null value means git_commit by default. 
+action: 'push' | 'merge' | 'commit' ; for the build stage, action is the github actions to trigger stage, only used in commit type and null value means commit by default
  [enabled: 'true' | 'false']   ; true is assumed if not specified
 
 ```
@@ -134,6 +141,7 @@ value: <property value>
 [name: <job name>] 
 type: 'builder' | 'deployer' | 'tester'
  fail_stage: 'true' | 'false' 
+[curatedDockerImage: <job image version>]
 [extension_id: <extension id>]          ; extension jobs only 
 [working_dir: <working dir path>]       ; builder and tester only 
 [artifact_dir: <artifact path>]         ; builder only 
