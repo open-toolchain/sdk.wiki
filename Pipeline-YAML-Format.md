@@ -122,9 +122,8 @@ job: <job name>       ; only for job inputs
 ### Trigger
 
 ```
-type: 'commit' | 'stage' ; for the build stage, type is commit and for the non build stage it is the previous stage
-event: 'pull_request' | 'git_commit' ; for the build stage, event is the stage can be triggered by pull request or commit, only used in commit type and null value means git_commit by default. 
-action: 'push' | 'merge' | 'commit' ; for the build stage, action is the github actions to trigger stage, only used in commit type and null value means commit by default
+type: 'commit' | 'stage'; for the build stage, the type is commit and for the non build stage it is the previous stage
+event: 'pull_request' | 'push' | pull_request_closed; for the build stage, the event is the stage can be triggered by pull request or commit or when the pull request gets closed, they can be used combine, only used in commit type 
  [enabled: 'true' | 'false']   ; true is assumed if not specified
 
 ```
