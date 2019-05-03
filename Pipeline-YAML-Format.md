@@ -123,8 +123,8 @@ job: <job name>       ; only for job inputs
 
 ```
 type: 'commit' | 'stage'; for the build stage, the type is commit and for the non build stage it is the previous stage
-[event: 'pull_request' | 'push' | 'pull_request_closed']; for the build stage, the event is the stage can be triggered by pull request or commit or when the pull request gets closed, they can be used combine, only used in commit type, push is assumed if not specified
- [enabled: 'true' | 'false']   ; true is assumed if not specified, false will set stage run manually
+[event: 'push' | 'pull_request' | 'pull_request_closed'] ; for the build stage in commit type, the event further determines whether it is a generic commit push, a pull request change or a pull request closed, they can be used combined, push is assumed if not specified
+ [enabled: 'true' | 'false'] ; true is assumed if not specified, false will set stage run manually
 
 ```
 
