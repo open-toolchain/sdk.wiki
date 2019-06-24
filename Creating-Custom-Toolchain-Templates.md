@@ -1,4 +1,4 @@
-# Creating Custom Toolchain Templates
+
 Improve your DevOps workflow by creating a custom toolchain template. You can get started quickly with an existing toolchain template, or create a toolchain template that includes only the tool integrations that you need. You can add or remove integrations from your toolchain at any time.
 
 You can create a [creating a deploy to IBM Cloud button](https://cloud.ibm.com/docs/services/ContinuousDelivery?topic=ContinuousDelivery-deploy-button) in several ways. After you create a custom toolchain template, you can share it by [creating a deploy to IBM Cloud button](https://cloud.ibm.com/docs/services/ContinuousDelivery?topic=ContinuousDelivery-deploy-button). For more information about the toolchain template SDK, see [Open Toolchain SDK](https://github.com/open-toolchain/sdk/wiki/). For a step-by-step tutorial, see the <a href="https://www.ibm.com/cloud/garage/tutorials/create-a-template-for-a-custom-toolchain" target="_blank">Garage Method Site</a>.
