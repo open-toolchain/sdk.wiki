@@ -33,7 +33,7 @@ After you clone the template, you have a basic GitHub repository that contains a
 * deploy.json
 * pipeline.yml
 
-<image of minimum files>
+![](https://github.com/open-toolchain/sdk/blob/master/images/min_files_for_a_toolchain.png)
 
 Each of these files is explained in the following sections. Each section contains configuration information that you can consult as your toolchain evolves. YAML is a data serialization language that is a strict superset of JSON, with the addition of syntactically significant newlines and indentation. However, YAML doesn’t allow literal tab characters.
 
