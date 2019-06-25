@@ -18,20 +18,22 @@ This template deploys a basic Hello World application from a single GitHub repos
 
 The microservices template deploys an online store that is composed of three microservices, each contained in their own GitHub repository. It also is a more complex toolchain that is preconfigured for:
 
-Continuous delivery
-Source control
-Blue-green deployments
-Functional testing
-Issue tracking
-Online editing
-Messaging
+* Continuous delivery
+* Source control
+* Blue-green deployments
+* Functional testing
+* Issue tracking
+* Online editing
+* Messaging
+
+
 Regardless of which template you choose, the process for customizing the toolchain that you create is generally the same.
 
-After you clone the template, you have a basic GitHub repository that contains a readme file and a .bluemix directory. The directory contains all of the configuration files that the toolchain requires to function. At a minimum, the .bluemix directory must contain the following files:
+After you clone the template, you have a basic GitHub repository that contains a readme file and a `.bluemix` directory. The directory contains all of the configuration files that the toolchain requires to function. At a minimum, the `.bluemix` directory must contain the following files:
 
-* toolchain.yml
-* deploy.json
-* pipeline.yml
+* `toolchain.yml`
+* `deploy.json`
+* `pipeline.yml`
 
 ![](https://github.com/open-toolchain/sdk/blob/master/images/min_files_for_a_toolchain.png)
 
@@ -52,56 +54,59 @@ When you work with YAML files, follow these guidelines:
 * All properties and lists must be indented with one or more spaces.
 * All keys and properties are case-sensitive.
 
-Pay careful attention to the YAML file's formatting to reduce your chance of encountering errors. To check for errors, use a simple validator such as this parser.
+<p class="important">Pay careful attention to the YAML file's formatting to reduce your chance of encountering errors. To check for errors, use a simple validator such as <a href="http://wiki.ess3.net/yaml/" target="_blank" class="external">this parser</a>.</p>
 
 ## Planning the services
 Each service subsection contains the following information:
 
-name - A user-generated string that is used to identify this service in the context of the current file. You can use this name to mark a service as required.
+* name - A user-generated string that is used to identify this service in the context of the current file. You can use this name to mark a service as required.
 
-service_id - A unique string that identifies the service. The service_id string comes directly from the service catalog.
+* service_id - A unique string that identifies the service. The service_id string comes directly from the service catalog.
 
-parameters - Zero or more configuration parameters for the service. These parameters vary between services. Users must consult the catalog to determine which parameters are required by a particular service.
+* parameters - Zero or more configuration parameters for the service. These parameters vary between services. Users must consult the catalog to determine which parameters are required by a particular service.
 
 ### Including text from other files
-All of the information for your toolchain can be stored in the toolchain.yml file. However, you might want to create separate files for each tool integration UI that uses $text. Using separate files can make maintaining your toolchains easier, and minimize the time that you spend editing configuration files. This example snippet from a toolchain.yml file shows how to use the contents of the pipeline.yml file as the value for content.
+All of the information for your toolchain can be stored in the toolchain.yml file. However, you might want to create separate files for each tool integration UI that uses `$text`. Using separate files can make maintaining your toolchains easier, and minimize the time that you spend editing configuration files. This example snippet from a `toolchain.yml` file shows how to use the contents of the `pipeline.yml` file as the value for content.
 
-  configuration:
-    content:
-      $text: pipeline.yml
+`  configuration:`
+    `content:`
+      `$text: pipeline.yml`
 
 ### Localizing your toolchain template
-You can localize your toolchain by externalizing your UI strings in the nls directory so that the strings in the toolchain are displayed in the user's preferred language. Your toolchain.yml file must include an $i18n reference.
-The following example shows an $i18n reference to a messages.yml file:
+You can localize your toolchain by externalizing your UI strings in the `nls` directory so that the strings in the toolchain are displayed in the user's preferred language. Your `toolchain.yml` file must include an `$i18n` reference.
 
-messages:
-  $i18n: messages.yml
-The English strings are in messages.yml and other languages use the languages code, such as messages_de.yml. You can find the list of language codes in Tags for Identifying Languages.
+The following example shows an $i18n reference to a `messages.yml` file:
 
-To reference the externalize string, use $ref to retrieve the string. For example,
+`messages:`
+  `$i18n: messages.yml`
 
-  template:
-    name:
-      $ref: "#/messages/template.name"
+The English strings are in `messages.yml` and other languages use the languages code, such as `messages_de.yml`. You can find the list of language codes in [Tags for identifying Languages](https://tools.ietf.org/html/rfc5646).
+
+To reference the externalize string, use `$ref` to retrieve the string. For example,
+
+`  template:`
+    `name:`
+      `$ref: "#/messages/template.name"`
+
 If you don't use externalized strings, you can use:
 
-  template:
-    name: my_template
-For more information about UI strings, see the Messages section of the Open Toolchain SDK.
+`  template:`
+    `name: my_template`
+
+For more information about UI strings, see the <a href="https://github.com/open-toolchain/sdk/wiki/Template-File-Format#messages-section" target="_blank" class="external">Messages section of the Open Toolchain SDK</a>.
 
 ## Configuring the toolchain file
-The toolchain.yml file is the heart of your toolchain. The specifics of your toolchain, including the repositories to pull in, the services to include, and the build details are all outlined in this file. To understand its contents, you can break down the file into several sections.
+The `toolchain.yml` file is the heart of your toolchain. The specifics of your toolchain, including the repositories to pull in, the services to include, and the build details are all outlined in this file. To understand its contents, you can break down the file into several sections.
 
 1. Introductory toolchain information:
 
 This section of the file provides simple details about your toolchain that the user can see on the toolchain creation page. Include a name for your toolchain, along with a description that explains the toolchain's purpose. You can also include an image, such as a logo or a visual depiction of your toolchain.
 
-In addition to providing introductory content for your toolchain, this section also includes a key that is named required that defines the tools that are part of the toolchain. The toolchain's creator configures these tools when they create the toolchain from your template. For each tool that can be configured on the toolchain creation page, add the tool's parent key as it is defined in the toolchain.yml file as a property of the required key.
+In addition to providing introductory content for your toolchain, this section also includes a key that is named `required` that defines the tools that are part of the toolchain. The toolchain's creator configures these tools when they create the toolchain from your template. For each tool that can be configured on the toolchain creation page, add the tool's parent key as it is defined in the `toolchain.yml` file as a property of the `required` key.
 
 This snippet shows an example of this section:
 
-
- ---
+<code tabindex="0">---
 template
   name: "Simple Toolchain"
   description: "This Hello World application uses Node.js and includes a toolchain that is preconfigured for continuous delivery, source control, issue tracking, and online editing.\n\nTo get started, click **Create**."
@@ -111,28 +116,83 @@ template
    - sample-build
    - sample-repo
   info:
-    git url: >-
+    git url: 
       [https://github.com/my-toolchain/simple-toolchain](https://github.com/open-toolchain/simple-toolchain)
-    git branch: >-
+    git branch: 
       [master](https://github.com/my-toolchain/simple-toolchain/tree/master)
+</code>
+
 In that example, the Git URL and Git branch are for a new toolchain template.
 
 2. Repository definitions:
 
-A toolchain can provide continuous delivery for any number of Git repositories such as GitHub, GitHub Enterprise, Git Repos and Issue Tracking, and GitLab. The repository definitions section of the toolchain.yml file is where each repository is defined.
+A toolchain can provide continuous delivery for any number of Git repositories such as GitHub, GitHub Enterprise, Git Repos and Issue Tracking, and GitLab. The repository definitions section of the `toolchain.yml` file is where each repository is defined.
 
 For each repository that is added to the toolchain, add a parent key that represents the name of your repository with the following properties:
 
-Table 1. Repo keys and property values
-Item	Key/Property	Value	Description
-repo-name	key		Repository name. This key matches the name (sample-repo)
-service_id	property	<githubpublic , githubprivate, hostedgit, gitlab>	Type of repository
-parameters:	key		
-repo_name	property		Pattern for repo-name. The example that follows uses the toolchain name as the repo name
-repo_url	property		URL of the repository
-type	property	<new , fork , clone , link>	How to create the new repository
-has_issues	property	<true , false>	Use Issues
-enable_traceability	properties	<true , false>	Determines whether to track the deployment of code changes by creating tags, labels and comments on commits, pull requests and referenced issues.
+<table>
+            <caption caption-side="top">Table 1. Repo keys and property values</caption>
+            <thead>
+              <tr class="doc-tr-even">
+                <th>Item</th>
+                <th>Key/Property</th>
+                <th>Value</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="doc-tr-odd">
+                <td>repo-name</td>
+                <td>key</td>
+                <td></td>
+                <td>Repository name. This key matches the name (sample-repo)</td>
+              </tr>
+              <tr class="doc-tr-even">
+                <td>service_id</td>
+                <td>property</td>
+                <td>&lt;<code>githubpublic</code> , <code>githubprivate</code>, <code>hostedgit</code>, <code>gitlab</code>&gt;</td>
+                <td>Type of repository</td>
+              </tr>
+              <tr class="doc-tr-odd">
+                <td>parameters:</td>
+                <td>key</td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr class="doc-tr-even">
+                <td>repo_name</td>
+                <td>property</td>
+                <td></td>
+                <td>Pattern for repo-name. The example that follows uses the toolchain name as the repo name</td>
+              </tr>
+              <tr class="doc-tr-odd">
+                <td>repo_url</td>
+                <td>property</td>
+                <td></td>
+                <td>URL of the repository</td>
+              </tr>
+              <tr class="doc-tr-even">
+                <td>type</td>
+                <td>property</td>
+                <td>&lt;<code>new</code> , <code>fork</code> , <code>clone</code> , <code>link</code>&gt;</td>
+                <td>How to create the new repository</td>
+              </tr>
+              <tr class="doc-tr-odd">
+                <td>has_issues</td>
+                <td>property</td>
+                <td>&lt;<code>true</code> , <code>false</code>&gt;</td>
+                <td>Use Issues</td>
+              </tr>
+              <tr class="doc-tr-even">
+                <td>enable_traceability</td>
+                <td>properties</td>
+                <td>&lt;<code>true</code> , <code>false</code>&gt;</td>
+                <td>Determines whether to track the deployment of code changes by creating tags, labels and comments on commits, pull requests and referenced issues.</td>
+              </tr>
+            </tbody>
+          </table>
+
+
 If you define multiple repositories and configure them as has_issues: true, a single instance of GitHub Issue tracker is added to the toolchain. The tracker follows issues for all repositories that are set to true.
 
 This snippet shows an example of this section:
