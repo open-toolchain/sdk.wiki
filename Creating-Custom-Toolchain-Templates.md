@@ -68,37 +68,45 @@ Each service subsection contains the following information:
 ### Including text from other files
 All of the information for your toolchain can be stored in the toolchain.yml file. However, you might want to create separate files for each tool integration UI that uses `$text`. Using separate files can make maintaining your toolchains easier, and minimize the time that you spend editing configuration files. This example snippet from a `toolchain.yml` file shows how to use the contents of the `pipeline.yml` file as the value for content.
 
-`  configuration:`
-    `content:`
-      `$text: pipeline.yml`
+```yaml
+  configuration:
+    content:
+      $text: pipeline.yml
+```
 
 ### Localizing your toolchain template
 You can localize your toolchain by externalizing your UI strings in the `nls` directory so that the strings in the toolchain are displayed in the user's preferred language. Your `toolchain.yml` file must include an `$i18n` reference.
 
 The following example shows an $i18n reference to a `messages.yml` file:
 
-`messages:`
-  `$i18n: messages.yml`
+```yaml
+    messages:
+      $i18n: messages.yml
+```
 
 The English strings are in `messages.yml` and other languages use the languages code, such as `messages_de.yml`. You can find the list of language codes in [Tags for identifying Languages](https://tools.ietf.org/html/rfc5646).
 
 To reference the externalize string, use `$ref` to retrieve the string. For example,
 
-`  template:`
-    `name:`
-      `$ref: "#/messages/template.name"`
+```yaml
+  template:
+    name:
+      $ref: "#/messages/template.name"
+```
 
 If you don't use externalized strings, you can use:
 
-`  template:`
-    `name: my_template`
+```yaml
+  template:
+    name: my_template
+```
 
 For more information about UI strings, see the <a href="https://github.com/open-toolchain/sdk/wiki/Template-File-Format#messages-section" target="_blank" class="external">Messages section of the Open Toolchain SDK</a>.
 
 ## Configuring the toolchain file
 The `toolchain.yml` file is the heart of your toolchain. The specifics of your toolchain, including the repositories to pull in, the services to include, and the build details are all outlined in this file. To understand its contents, you can break down the file into several sections.
 
-1. Introductory toolchain information:
+**1. Introductory toolchain information:**
 
 This section of the file provides simple details about your toolchain that the user can see on the toolchain creation page. Include a name for your toolchain, along with a description that explains the toolchain's purpose. You can also include an image, such as a logo or a visual depiction of your toolchain.
 
@@ -106,7 +114,8 @@ In addition to providing introductory content for your toolchain, this section a
 
 This snippet shows an example of this section:
 
-<code tabindex="0">---
+```yaml
+ ---
 template
   name: "Simple Toolchain"
   description: "This Hello World application uses Node.js and includes a toolchain that is preconfigured for continuous delivery, source control, issue tracking, and online editing.\n\nTo get started, click **Create**."
@@ -116,15 +125,16 @@ template
    - sample-build
    - sample-repo
   info:
-    git url: 
+    git url: >-
       [https://github.com/my-toolchain/simple-toolchain](https://github.com/open-toolchain/simple-toolchain)
-    git branch: 
+    git branch: >-
       [master](https://github.com/my-toolchain/simple-toolchain/tree/master)
-</code>
+
+```
 
 In that example, the Git URL and Git branch are for a new toolchain template.
 
-2. Repository definitions:
+**2. Repository definitions:**
 
 A toolchain can provide continuous delivery for any number of Git repositories such as GitHub, GitHub Enterprise, Git Repos and Issue Tracking, and GitLab. The repository definitions section of the `toolchain.yml` file is where each repository is defined.
 
@@ -193,11 +203,12 @@ For each repository that is added to the toolchain, add a parent key that repres
           </table>
 
 
+<strong>Tip:</strong>
 If you define multiple repositories and configure them as has_issues: true, a single instance of GitHub Issue tracker is added to the toolchain. The tracker follows issues for all repositories that are set to true.
 
 This snippet shows an example of this section:
 
-
+```yaml
  # Github repos
  services:
   sample-repo:
@@ -208,33 +219,118 @@ This snippet shows an example of this section:
       type: clone
       has_issues: true
       enable_traceability: true
-3. Pipeline information:
+```
+
+**3. Pipeline information:**
 
 You can continuously deliver your project with a pipeline. This section of the file defines the configuration details that are used to build and deploy the code in each of your GitHub and Git Repos and Issue Tracking repositories.
 
 To start, for each repository that is defined in your toolchain, add a parent key that represents a name of its pipeline. Consider deriving this key from the name of your GitHub or Git Repos and Issue Tracking repository. Add the following properties:
 
 Table 2. Pipeline keys and property values
-Item	Key/Property	Value	Description
-pipeline-name	key		Name for the pipeline (sample-build)
-service_id	property	<pipeline>	Name of the service to use
-parameters	key		
-name	property	<repo_name>	Same as the name defined in the repos section
-ui-pipeline	property	<true , false>	True if the applications that this pipeline deploys are shown in the View app menu on the toolchains page
-configuration	key		
-content	property	<$ref(pipeline.yml)>	File that defines your pipeline definition
-env	key		
-SAMPLE_REPO	key	<repo-name-key>	The same name as your repository parent key
-CF_APP_NAME	property	<'{{form.pipeline.parameters.prod-app-name}}'>	Name that is used by Cloud Foundry. Consider incorporating your repository parent key name into this property.
-PROD_SPACE_NAME	property	<'{{form.pipeline.parameters.prod-space}}'>	Name of IBM Cloud space to deploy to
-PROD_ORG_NAME	property	<'{{form.pipeline.parameters.prod-organization}}'>	Name of IBM Cloud organization to deploy to
-PROD_REGION_ID	property	<'{{form.pipeline.parameters.prod-region}}'>	Name of IBM Cloud region to deploy to
-execute	property	<true , false>	Start pipeline after creation
-More information about creating a pipeline.yml file can be found in a later section.
+
+<table>
+            <caption caption-side="top">Table 2. Pipeline keys and property values</caption>
+            <thead>
+              <tr class="doc-tr-even">
+                <th>Item</th>
+                <th>Key/Property</th>
+                <th>Value</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="doc-tr-odd">
+                <td>pipeline-name</td>
+                <td>key</td>
+                <td></td>
+                <td>Name for the pipeline (sample-build)</td>
+              </tr>
+              <tr class="doc-tr-even">
+                <td>service_id</td>
+                <td>property</td>
+                <td>&lt;<code>pipeline</code>&gt;</td>
+                <td>Name of the service to use</td>
+              </tr>
+              <tr class="doc-tr-odd">
+                <td>parameters</td>
+                <td>key</td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr class="doc-tr-even">
+                <td>name</td>
+                <td>property</td>
+                <td>&lt;<code>repo_name</code>&gt;</td>
+                <td>Same as the name defined in the repos section</td>
+              </tr>
+              <tr class="doc-tr-odd">
+                <td>ui-pipeline</td>
+                <td>property</td>
+                <td>&lt;<code>true</code> , <code>false</code>&gt;</td>
+                <td>True if the applications that this pipeline deploys are shown in the <strong>View app</strong> menu on the toolchains page</td>
+              </tr>
+              <tr class="doc-tr-even">
+                <td>configuration</td>
+                <td>key</td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr class="doc-tr-odd">
+                <td>content</td>
+                <td>property</td>
+                <td>&lt;<code>$ref(pipeline.yml)</code>&gt;</td>
+                <td>File that defines your pipeline definition</td>
+              </tr>
+              <tr class="doc-tr-even">
+                <td>env</td>
+                <td>key</td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr class="doc-tr-odd">
+                <td>SAMPLE_REPO</td>
+                <td>key</td>
+                <td>&lt;<code>repo-name-key</code>&gt;</td>
+                <td>The same name as your repository parent key</td>
+              </tr>
+              <tr class="doc-tr-even">
+                <td>CF_APP_NAME</td>
+                <td>property</td>
+                <td>&lt;<code>'{{form.pipeline.parameters.prod-app-name}}'</code>&gt;</td>
+                <td>Name that is used by Cloud Foundry. Consider incorporating your repository parent key name into this property.</td>
+              </tr>
+              <tr class="doc-tr-odd">
+                <td>PROD_SPACE_NAME</td>
+                <td>property</td>
+                <td>&lt;<code>'{{form.pipeline.parameters.prod-space}}'</code>&gt;</td>
+                <td>Name of IBM Cloud space to deploy to</td>
+              </tr>
+              <tr class="doc-tr-even">
+                <td>PROD_ORG_NAME</td>
+                <td>property</td>
+                <td>&lt;<code>'{{form.pipeline.parameters.prod-organization}}'</code>&gt;</td>
+                <td>Name of IBM Cloud organization to deploy to</td>
+              </tr>
+              <tr class="doc-tr-odd">
+                <td>PROD_REGION_ID</td>
+                <td>property</td>
+                <td>&lt;<code>'{{form.pipeline.parameters.prod-region}}'</code>&gt;</td>
+                <td>Name of IBM Cloud region to deploy to</td>
+              </tr>
+              <tr class="doc-tr-even">
+                <td>execute</td>
+                <td>property</td>
+                <td>&lt;<code>true</code> , <code>false</code>&gt;</td>
+                <td>Start pipeline after creation</td>
+              </tr>
+            </tbody>
+          </table>
+
+More information about creating a `pipeline.yml` file can be found in a later section.
 
 The following snippet shows an example of this section of the file:
-
-
+```yaml
  # Pipelines
   sample-build:
     service_id: pipeline
@@ -253,29 +349,85 @@ The following snippet shows an example of this section of the file:
           PROD_ORG_NAME: '{{form.pipeline.parameters.prod-organization}}'
           PROD_REGION_ID: '{{form.pipeline.parameters.prod-region}}'
        execute: true
-4. Deployment details:
+```
+
+**4. Deployment details:**
 
 As part of the continuous delivery process, you can configure a toolchain to deploy an application to any IBM Cloud region, organization, or space to which a user has access. You can specify the details about where to deploy your application on the toolchain creation page.
 
-This section of the toolchain.yml file defines the pipeline stages that are available to configure from the toolchain creation page.
+This section of the `toolchain.yml` file defines the pipeline stages that are available to configure from the toolchain creation page.
 
-The parent key deploy is used to identify the deployment configuration properties. The following properties comprise the rest of the section:
+The parent key `deploy` is used to identify the deployment configuration properties. The following properties comprise the rest of the section:
 
 Table 3. Deployment configuration property keys and values
-Item	Key/Property	Value	Description
-deploy	key		Name of the deployment section
-schema	property	<deploy.json>	File that defines the layout of the UI for configuring your deployment details
-service-category	property	<pipeline>	Service that uses the deployment configurations
-parameters	key		
-prod-region	property	<"{{region}}">	Defines the IBM Cloud region for the production stage
-prod-organization	property	<"{{organization}}">	Defines the IBM Cloud organization for the production stage
-prod-space	property	<prod>	Defines the IBM Cloud space for the production stage
-github-repo-name	property	<"{{repo-name-key.parameters.repo_name}}">	Variable to pass the GitHub repository name to the toolchain creation page
-For more information about creating a deploy.json file, see this section.
+
+<table>
+            <caption caption-side="top">Table 3. Deployment configuration property keys and values</caption>
+            <thead>
+              <tr class="doc-tr-even">
+                <th>Item</th>
+                <th>Key/Property</th>
+                <th>Value</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="doc-tr-odd">
+                <td>deploy</td>
+                <td>key</td>
+                <td></td>
+                <td>Name of the deployment section</td>
+              </tr>
+              <tr class="doc-tr-even">
+                <td>schema</td>
+                <td>property</td>
+                <td>&lt;<code>deploy.json</code>&gt;</td>
+                <td>File that defines the layout of the UI for configuring your deployment details</td>
+              </tr>
+              <tr class="doc-tr-odd">
+                <td>service-category</td>
+                <td>property</td>
+                <td>&lt;<code>pipeline</code>&gt;</td>
+                <td>Service that uses the deployment configurations</td>
+              </tr>
+              <tr class="doc-tr-even">
+                <td>parameters</td>
+                <td>key</td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr class="doc-tr-odd">
+                <td>prod-region</td>
+                <td>property</td>
+                <td>&lt;<code>"{{region}}"</code>&gt;</td>
+                <td>Defines the IBM Cloud region for the production stage</td>
+              </tr>
+              <tr class="doc-tr-even">
+                <td>prod-organization</td>
+                <td>property</td>
+                <td>&lt;<code>"{{organization}}"</code>&gt;</td>
+                <td>Defines the IBM Cloud organization for the production stage</td>
+              </tr>
+              <tr class="doc-tr-odd">
+                <td>prod-space</td>
+                <td>property</td>
+                <td>&lt;<code>prod</code>&gt;</td>
+                <td>Defines the IBM Cloud space for the production stage</td>
+              </tr>
+              <tr class="doc-tr-even">
+                <td>github-repo-name</td>
+                <td>property</td>
+                <td>&lt;<code>"{{repo-name-key.parameters.repo_name}}"</code>&gt;</td>
+                <td>Variable to pass the GitHub repository name to the toolchain creation page</td>
+              </tr>
+            </tbody>
+          </table>
+
+For more information about creating a `deploy.json` file, see this section.
 
 The following example defines a single stage that deploys to a production environment.
 
-
+```yaml
  ## Configuring a deployment stage
  deploy:
    schema: deploy.json
@@ -285,11 +437,13 @@ The following example defines a single stage that deploys to a production enviro
      prod-organization: "{{organization}}"
      prod-space: prod
      hello-world-name: "{{hello-world-repo.parameters.repo_name}}"
-You can use the code example, with a few modifications. To customize this section, set github-repo-name to be consistent with your repository's name. You must also update details in the deploy.json file.
+```
 
-To create a more complex pipeline that includes dev, QA, and Prod stages, you can substitue the following properties under the parameters key.
+You can use the code example, with a few modifications. To customize this section, set `github-repo-name` to be consistent with your repository's name. You must also update details in the deploy.json file.
 
+To create a more complex pipeline that includes dev, QA, and Prod stages, you can substitue the following properties under the `parameters` key.
 
+```yaml
    parameters:
      dev-region: "{{region}}"
      qa-region: "{{region}}"
@@ -300,15 +454,16 @@ To create a more complex pipeline that includes dev, QA, and Prod stages, you ca
      dev-space: dev
      qa-space: qa
      prod-space: prod
+```
 
 ## Configuring a pipeline
-The pipeline.yml file contains all of the configuration details for the stages of your pipeline. You can start with an existing pipeline.yml and customize it to meet your needs.
+The `pipeline.yml` file contains all of the configuration details for the stages of your pipeline. You can start with an existing pipeline.yml and customize it to meet your needs.
 
-If your toolchain contains more than one pipeline, provide unique names for each pipeline.yml file.
+If your toolchain contains more than one pipeline, provide unique names for each `pipeline.yml` file.
 
-The following example shows a pipeline.yml file:
+The following example shows a `pipeline.yml` file:
 
-
+```yaml
  ---
 stages:
 - name: BUILD
@@ -370,25 +525,28 @@ stages:
       export APP_URL=http://$(cf app $CF_APP_NAME | grep urls: | awk '{print $2}')
       # View logs
       #cf logs "${CF_APP}" --recent
+```
 
 ## Configuring the pipeline interface
 On the toolchain creation page, when Delivery Pipeline is selected from the Configurable Integrations section, the section expands to display the following items:
 
-The application's name.
-The region, organization, and space that your pipeline stages deploy to.
+* The application's name.
+* The region, organization, and space that your pipeline stages deploy to.
+
 You can configure those items for each tool.
 
-The layout of this section in the UI is defined by the deploy.json schema.
+The layout of this section in the UI is defined by the `deploy.json` schema.
 
 Within the schema, update the following properties to match the details of your application:
 
-Title
-Description
-LongDescription
-All instances of hello-world-name and the associated details
-The following snippet is an example of a deploy.json file:
+* Title
+* Description
+* LongDescription
+* All instances of `hello-world-name` and the associated details
 
+The following snippet is an example of a `deploy.json` file:
 
+```json
  {
     "$schema": "http://json-schema.org/draft-04/schema#",
     "messages": {
@@ -499,42 +657,49 @@ The following snippet is an example of a deploy.json file:
         }
     ]
 }
+```
 
 ## Other tool configurations
-After you configure the core components of your toolchain, you can include other tool integrations that add more functions to your toolchain. All additional tools require their own entry in the toolchain.yml file. Some tools also require that you add a separate YAML configuration file to the .bluemix directory.
+After you configure the core components of your toolchain, you can include other tool integrations that add more functions to your toolchain. All additional tools require their own entry in the `toolchain.yml` file. Some tools also require that you add a separate YAML configuration file to the `.bluemix` directory.
 
 Files needed to define a toolchain
 
-To see the list of available tool integrations, see Services available in a toolchain template. The following examples show how to format additions to a toolchain YAML file.
+To see the list of available tool integrations, see <a href="https://github.com/open-toolchain/sdk/wiki/services.md" target="_blank" class="external">Services available in a toolchain template</a>. The following examples show how to format additions to a toolchain YAML file.
+
 
 ### Slack
-toolchain.yml
-
+#### toolchain.yml
+```yaml
 messaging:
   service_id: slack
   $ref: slack.yml
-slack.yml
+```
 
+#### slack.yml
+```yaml
 ---YAML
 parameters:
   api_token: ""
   channel_name: ""
-
+```
 ### Sauce Labs
-toolchain.yml
-
+#### toolchain.yml
+```yaml
 test:
   service_id: saucelabs
   $ref: saucelabs.yml
-saucelabs.yml
-
+```
+#### saucelabs.yml
+```yaml
 ---
 parameters:
   username: ""
   key: ""
+```
 
 ### Eclipse Orion Web IDE
-toolchain.yml
-
+#### toolchain.yml
+```yaml
 webide:
   service_id: orion
+```
