@@ -37,7 +37,7 @@ form:
 ```
 # Toolchain format, section by section
 
-Use the following reference material to understand the content of each section of the toolchain file. You can find examples and learn what is required or optional. 
+Use the following reference material to understand the content of each section of the toolchain file. You can find examples and learn what is required or optional. Also not that all property values can be dynamically computed at runtime which enables you to create highly adaptive templates - ref [Dynamic Templating](Dynamic-Templating).
 
 ## Top level sections
 
