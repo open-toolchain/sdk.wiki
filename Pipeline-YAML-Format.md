@@ -151,6 +151,7 @@ type: 'builder' | 'deployer' | 'tester'
 [coverage_directory: <path to directory>]   ; builder and tester only, some extensions may have support [coverage_file_pattern: <pattern>]         ; builder and tester only, some extensions may have support
 [target: <target>]                  ; deployer and extension jobs only
  *[<extension property name> : <value>]    ; extension jobs only
+* [docker_image]                          ; build_type is customimage only, will define the name of the custom docker image
 ```
 
 ### Target
