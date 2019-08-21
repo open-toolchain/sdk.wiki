@@ -1,4 +1,3 @@
-# Open Toolchain Templates SDK
 
 The Open Toolchain Developer Documentation aims to provides the developer with everything they need to customize and extend the toolchain platform. It's organized around two main areas:
 
