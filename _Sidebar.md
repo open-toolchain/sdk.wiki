@@ -1,4 +1,4 @@
-[Home](Open-Toolchain-Templates-SDK)
+[SDK](Open-Toolchain-Templates-SDK)
 ***
 ### Getting Started
   * [Toolchain Templates](Toolchain-Templates)
