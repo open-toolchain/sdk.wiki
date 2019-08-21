@@ -1,4 +1,4 @@
-[Home](Open Toolchain)
+[Home](Open-Toolchain-Templates-SDK)
 ***
 ### Getting Started
   * [Toolchain Templates](Toolchain-Templates)
@@ -9,6 +9,5 @@
   * [Toolchain Creation page params](Toolchain-Creation-page-parameters)
   * [Debug Template Issues](Debug-Toolchain-Template-Issues)
   * [Services List](services.md)
-
 
 
