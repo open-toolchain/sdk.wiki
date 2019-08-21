@@ -1,4 +1,4 @@
-[Home](Home)
+[Home](Open Toolchain)
 ***
 ### Getting Started
   * [Toolchain Templates](Toolchain-Templates)
