@@ -770,6 +770,16 @@ description: Type the phone number of the user to contact when an alert is poste
 ## <a name=pipeline></a>Delivery Pipeline
 
 The Delivery Pipeline is part of the IBM&reg; IBM Cloud&reg; Continuous Delivery service.  It automates continuous deployment.
+See also the [Pipeline YAML Format](Pipeline-YAML-Format)
+where the pipeline file is specified like so:
+```
+    service_id: pipeline
+    ui-pipeline: true
+    parameters:
+      configuration:
+        content:
+          $text: pipeline.yml
+```
 
 ### id:  
 
