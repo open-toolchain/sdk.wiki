@@ -19,8 +19,10 @@ The yaml format is a single yaml document containing a pipeline specification. 
 ---
 defaultBaseImageVersion: latest
 properties: []
+private_worker: ${PRIVATE_WORKER}
 stages:
 - name: Build Stage
+  worker: ${PRIVATE_WORKER}
   inputs:
   - type: git
     branch: ${BRANCH}
@@ -52,7 +54,7 @@ stages:
       # cf logs "${CF_APP}" --recent
 ```
 
-The above yaml contains the references to environment variables (enclosed with ${}) which are defined as a part of configuration in the Pipeline service definition of toolchain yml . For the above pipeline yml, the env. variables BRANCH, REPO, CF_APP, CF_SPACE, CF_ORGANIZATION, CF_REGION_ID are defined in the `env` property of pipeline service as shown below:  
+The above yaml contains the references to environment variables (enclosed with ${}) which are defined as a part of configuration in the Pipeline service definition of toolchain yml . For the above pipeline yml, the env. variables PRIVATE_WORKER, BRANCH, REPO, CF_APP, CF_SPACE, CF_ORGANIZATION, CF_REGION_ID are defined in the `env` property of pipeline service as shown below:  
 
 ```
 services:
@@ -69,6 +71,7 @@ services:
     parameters:
       services:
         - repo
+        - private_worker
       name: '{{toolchain.name}}'
       ui-pipeline: true
       configuration:
@@ -77,6 +80,7 @@ services:
         env:
           REPO: repo
           BRANCH: '{{branch}}'
+          PRIVATE_WORKER: '{{services.private-worker.parameters.name}}'
           CF_APP: '{{form.pipeline.parameters.app-name}}'
           CF_SPACE: '{{space}}'
           CF_ORGANIZATION: '{{organization}}'
@@ -97,6 +101,7 @@ For more information: https://console.bluemix.net/docs/services/ContinuousDelive
 ---
 defaultBaseImageVersion: '1.0' | '2.0' | 'latest' ; define pipeline base image version
 properties:  <sequence of pipeline config properties>
+private_worker: <private worker service name>
 stages:
  <sequence of stages>
 ```
@@ -104,6 +109,7 @@ stages:
 ### Stage
 ```
 name: <name> 
+[worker: <private_worker name>]
 [inputs:   <sequence of inputs>] 
 [triggers:   <sequence of triggers>]
  [properties:   <sequence of properties>]
