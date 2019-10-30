@@ -128,9 +128,9 @@ job: <job name>       ; only for job inputs
 ### Trigger
 
 ```
-type: 'git' | 'stage'; for the build stage, the type is commit and for the non build stage it is the previous stage
-[events: 'push' | 'pull_request' | 'pull_request_closed'] ; for the build stage in commit type, the event further determines whether it is a generic commit push, a pull request change or a pull request closed, they can be used combined, push is assumed if not specified
- [enabled: 'true' | 'false'] ; true is assumed if not specified, false will set stage run manually
+type: 'commit' | 'git' | 'stage'  ; 'commit' will trigger when a git push event occurs, 'stage' will trigger when the preceding stage completes,  'git' triggers when a matching 'event' occurs
+[events: 'push' | 'pull_request' | 'pull_request_closed']  ; for the 'git' type, the event further determines whether to trigger on a commit push, a pull request change, or a pull request closed. They can be combined as a space separated list. For example 'push pull_request' will trigger for either a 'push' or 'pull_request'.
+ [enabled: 'true' | 'false']  ; true is assumed if not specified, false will set stage run manually
 
 ```
 
