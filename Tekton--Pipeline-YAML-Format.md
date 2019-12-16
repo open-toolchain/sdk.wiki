@@ -1,0 +1,101 @@
+## YAML Format 
+
+The yaml format is a single yaml document containing a tekton pipeline specification. Here is the tekton.yaml to build and deploy nodejs application to IBM Cloud
+
+```
+---
+private_worker: ${PRIVATE_WORKER}
+inputs:
+- type: git
+  branch: master
+  service: ${SAMPLE_REPO}
+triggers:
+- type: git
+  name: Trigger
+  service: ${SAMPLE_REPO}
+  branch: master
+  events: {"push":true,"pull_request":true,"pull_request_closed":false}
+  eventListener: listener
+properties:
+- name: DOCKER_ROOT
+  value: .
+  type: text
+- name: DOCKER_FILE
+  value: Dockerfile
+  type: text 
+- name: SOME_BOOL_PROP
+  value: 123456
+  type: SECURE
+```
+
+The above yaml contains the references to environment variables (enclosed with ${}) which are defined as a part of configuration in the Pipeline service definition of toolchain yml . For the above pipeline yml, the env. variables PRIVATE_WORKER, BRANCH, REPO, CF_APP, CF_SPACE, CF_ORGANIZATION, CF_REGION_ID are defined in the `env` property of pipeline service as shown below:  
+
+```
+  sample-build:
+    service_id: pipeline
+    parameters:
+      services:
+        - sample-repo
+        - sample-private-worker
+      name: '{{services.sample-repo.parameters.repo_name}}'
+      type: tekton
+      ui-pipeline: true
+      configuration:
+        content:
+          $text: tekton.yml
+        env:
+          SAMPLE_REPO: sample-repo
+          CF_APP_NAME: '{{form.pipeline.parameters.prod-app-name}}'
+          PROD_SPACE_NAME: '{{form.pipeline.parameters.prod-space}}'
+          PROD_ORG_NAME: '{{form.pipeline.parameters.prod-organization}}'
+          PROD_REGION_ID: '{{form.pipeline.parameters.prod-region}}'
+          API_KEY: '{{form.pipeline.parameters.api-key}}'
+          PRIVATE_WORKER: '{{services.sample-private-worker.parameters.name}}'
+        execute: true
+```
+
+Before creating the pipeline, the env. variables are resolved and substituted values will be used in the configuration. Further, these variables are available during job execution and can be referenced in scripts.
+
+In the above snippet, the "SAMPLE_REPO" environment variable references the repository service, which defines where we want to host the repos either Github or GRIT. The tekton pipeline service definition also contains the other parameters required to add tekton pipeline to the toolchain.
+
+For more information: https://console.bluemix.net/docs/services/ContinuousDelivery/pipeline_deploy_var.html#deliverypipeline_environment
+
+## Syntax
+
+### Private Worker
+
+```
+private_worker: <private worker service name>
+
+```
+
+### Pipline
+```
+[inputs:   <sequence of inputs>] 
+[triggers:   <sequence of triggers>]
+ [properties:   <sequence of properties>]
+```
+### Input
+```
+type: 'git' 
+[branch: <branch name>]   ; only for git inputs 
+[service: <repo>] ; GIT/GRIT repo service. referenced through environment variable
+```
+### Trigger
+
+```
+type: 'git' | 'manual' | 'timer'  ; 
+[name: <trigger name>] ; define the name of the trigger
+[branch: <branch name>]   ; only for git triggers 
+[service: <repo>] ; GIT/GRIT repo service. referenced through environment variable
+[events: 'push' | 'pull_request' | 'pull_request_closed']  ; for the 'git' type, the event further determines whether to trigger on a commit push, a pull request change, or a pull request closed. They can be combined as a space separated list. For example 'push pull_request' will trigger for either a 'push' or 'pull_request'.
+[eventListener: <event listener>];
+
+```
+
+### Property
+```
+name: <property name> 
+value: <property value>
+ [type: 'text' | 'secure' | 'text_area' | 'file']  ; text is assumed if not specified
+```
