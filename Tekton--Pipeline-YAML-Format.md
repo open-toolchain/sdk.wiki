@@ -1,3 +1,6 @@
+## Basic
+The name of the yaml file is tekton.yml and it must be located in a folder called .bluemix: .bluemix tekton.yml
+
 ## YAML Format 
 
 The yaml format is a single yaml document containing a tekton pipeline specification. Here is the tekton.yaml to build and deploy nodejs application to IBM Cloud
