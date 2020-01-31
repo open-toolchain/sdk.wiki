@@ -72,7 +72,7 @@ private_worker: <private worker service name>
 
 ```
 
-### Pipline
+### Pipeline
 ```
 [inputs:   <sequence of inputs>] 
 [triggers:   <sequence of triggers>]
