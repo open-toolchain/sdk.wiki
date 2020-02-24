@@ -359,7 +359,7 @@ form:
         prod-app-name: "{{sample-repo.parameters.repo_name}}"
 ```
 
-For more information about how to extend the UI, see the [Custom UI Example](customuiexample.md).
+For more information about how to extend the UI, see [Template Custom UI](Template-Custom-UI).
 
 
 [1]: https://daringfireball.net/projects/markdown/syntax
