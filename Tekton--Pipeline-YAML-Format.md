@@ -100,5 +100,5 @@ type: 'git' | 'manual' | 'timer'  ;
 ```
 name: <property name> 
 value: <property value>
- [type: 'text'/'TEXT' | 'SECURE' | 'TEXTAREA']  ; text is assumed if not specified
+ [type: 'text'/'TEXT' | 'secure'/'SECURE' | 'textarea'/'TEXTAREA']  ; text is assumed if not specified
 ```
