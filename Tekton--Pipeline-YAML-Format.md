@@ -81,16 +81,16 @@ private_worker: <private worker service name>
 ### Input
 ```
 type: 'git' 
-[branch: <branch name>]   ; only for git inputs 
-[service: <repo>] ; GIT/GRIT repo service. referenced through environment variable
+[branch: <branch name> | tag: <tag id>]   ; only for git inputs 
+[service: <repo>] ; GIT/GRIT repo service. referenced through environment variable.It also can be a url link
 ```
 ### Trigger
 
 ```
 type: 'git' | 'manual' | 'timer'  ; 
 [name: <trigger name>] ; define the name of the trigger
-[branch: <branch name>]   ; only for git triggers 
-[service: <repo>] ; GIT/GRIT repo service. referenced through environment variable
+[branch: <branch name> | tag: <tag id>]   ; only for git triggers 
+[service: <repo>] ; GIT/GRIT repo service. referenced through environment variable. It also can be a url link
 [events: 'push' | 'pull_request' | 'pull_request_closed']  ; for the 'git' type, the event further determines whether to trigger on a commit push, a pull request change, or a pull request closed. They can be combined as a space separated list. For example 'push pull_request' will trigger for either a 'push' or 'pull_request'.
 [eventListener: <event listener>];
 
