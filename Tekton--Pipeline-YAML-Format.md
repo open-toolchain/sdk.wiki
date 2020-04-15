@@ -61,6 +61,9 @@ Before creating the pipeline, the env. variables are resolved and substituted va
 
 In the above snippet, the "SAMPLE_REPO" environment variable references the repository service, which defines where we want to host the repos either Github or GRIT. The tekton pipeline service definition also contains the other parameters required to add tekton pipeline to the toolchain.
 
+Here is an example template:
+https://github.com/open-toolchain/simple-tekton-toolchain
+
 For more information: https://console.bluemix.net/docs/services/ContinuousDelivery/pipeline_deploy_var.html#deliverypipeline_environment
 
 ## Syntax
