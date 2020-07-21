@@ -90,12 +90,17 @@ type: 'git'
 ### Trigger
 
 ```
-type: 'git' | 'manual' | 'timer'  ; 
+type: 'git' | 'manual' | 'timer' | 'generic' ; 
 [name: <trigger name>] ; define the name of the trigger
-[branch: <branch name> | tag: <tag id>]   ; only for git triggers 
-[service: <repo>] ; GIT/GRIT repo service. referenced through environment variable. It also can be a url link
-[events: 'push' | 'pull_request' | 'pull_request_closed']  ; for the 'git' type, the event further determines whether to trigger on a commit push, a pull request change, or a pull request closed. They can be combined as a space separated list. For example 'push pull_request' will trigger for either a 'push' or 'pull_request'.
 [eventListener: <event listener>];
+[properties: <property>]; same format as below 
+**only for 'git' type** 
+[branch: <branch name> | tag: <tag id>]   ; **only for 'git' type** 
+[service: <repo>] ; **only for 'git' type** , GIT/GRIT repo service. referenced through environment variable. It also can be a url link
+[events: 'push' | 'pull_request' | 'pull_request_closed']  ; **only for the 'git' type**, the event further determines whether to trigger on a commit push, a pull request change, or a pull request closed. They can be combined as a space separated list. For example 'push pull_request' will trigger for either a 'push' or 'pull_request'.
+
+**only for 'generic' type** 
+[secret] ; defines value, type, source, algorithm, keyName
 
 ```
 
