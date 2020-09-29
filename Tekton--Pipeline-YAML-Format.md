@@ -54,12 +54,14 @@ The above yaml contains the references to environment variables (enclosed with $
           PROD_REGION_ID: '{{form.pipeline.parameters.prod-region}}'
           API_KEY: '{{form.pipeline.parameters.api-key}}'
           PRIVATE_WORKER: '{{services.sample-private-worker.parameters.name}}'
-        execute: true
+        execute: manual trigger name
 ```
 
 Before creating the pipeline, the env. variables are resolved and substituted values will be used in the configuration. Further, these variables are available during job execution and can be referenced in scripts.
 
 In the above snippet, the "SAMPLE_REPO" environment variable references the repository service, which defines where we want to host the repos either Github or GRIT. The tekton pipeline service definition also contains the other parameters required to add tekton pipeline to the toolchain.
+
+To auto execute a manual trigger after pipeline initialization, provide a manual trigger name in the `execute` field
 
 Here is an example template:
 https://github.com/open-toolchain/simple-tekton-toolchain
