@@ -29,6 +29,10 @@ properties:
 - name: SOME_BOOL_PROP
   value: 123456
   type: SECURE
+settings: 
+  localRunEnabled: true
+  slackEnabled: true
+  partialCloneEnabled: false
 ```
 
 The above yaml contains the references to environment variables (enclosed with ${}) which are defined as a part of configuration in the Pipeline service definition of toolchain yml . For the above pipeline yml, the env. variables PRIVATE_WORKER, BRANCH, REPO, CF_APP, CF_SPACE, CF_ORGANIZATION, CF_REGION_ID are defined in the `env` property of pipeline service as shown below:  
@@ -111,4 +115,11 @@ type: 'git' | 'manual' | 'timer' | 'generic' ;
 name: <property name> 
 value: <property value>
  [type: 'text'/'TEXT' | 'secure'/'SECURE' | 'textarea'/'TEXTAREA']  ; text is assumed if not specified
+```
+
+### Settings
+```
+ [localRunEnabled: true/false ] ; false by default if not provided
+[slackEnabled: true/false ] ; false by default if not provided
+[partialCloneEnabled: true/false ] ; false by default if not provided
 ```
