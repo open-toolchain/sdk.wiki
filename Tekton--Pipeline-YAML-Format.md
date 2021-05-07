@@ -19,6 +19,25 @@ triggers:
   branch: master
   events: {"push":true,"pull_request":true,"pull_request_closed":false}
   eventListener: listener
+- type: manual
+  name: Manual Trigger
+  eventListener: listener
+  concurrency:
+    maxConcurrentRuns: 3
+- type: timer
+  name: Timmer Trigger
+  eventListener: listener
+  concurrency:
+    maxConcurrentRuns: 2
+- type: generic
+  name: Generic Trigger
+  eventListener: listener
+  private_worker: ${PRIVATE_WORKER}
+  secret: 
+    value: secret value
+    type: tokenMatches
+    source: payload
+    keyName: taken
 properties:
 - name: DOCKER_ROOT
   value: .
@@ -29,6 +48,12 @@ properties:
 - name: SOME_BOOL_PROP
   value: 123456
   type: SECURE
+- name: webide
+  value: webide
+  type: INTEGRATION
+- name: repo
+  value: ${GIT_REPO}
+  type: INTEGRATION
 settings: 
   localRunEnabled: true
   slackEnabled: true
