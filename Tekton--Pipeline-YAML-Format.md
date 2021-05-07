@@ -27,6 +27,8 @@ triggers:
 - type: timer
   name: Timmer Trigger
   eventListener: listener
+  cron: "0 0 * * *"
+  timezone: "UTC"
   is_public_worker: true
   concurrency:
     maxConcurrentRuns: 2
