@@ -77,7 +77,7 @@ For more information: https://console.bluemix.net/docs/services/ContinuousDelive
 ### Private Worker
 
 ```
-private_worker: <private worker service name>
+private_worker: <private worker service name> ; define the private worker for this pipeline, optional
 
 ```
 
@@ -97,6 +97,7 @@ type: 'git'
 
 ```
 type: 'git' | 'manual' | 'timer' | 'generic' ; 
+[private_worker: <private worker service name>] ; define if use private worker for this trigger, optional
 [name: <trigger name>] ; define the name of the trigger
 [eventListener: <event listener>];
 [properties: <property>]; same format as below 
