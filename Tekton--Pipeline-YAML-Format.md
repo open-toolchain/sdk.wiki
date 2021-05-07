@@ -27,6 +27,7 @@ triggers:
 - type: timer
   name: Timmer Trigger
   eventListener: listener
+  is_public_worker: true
   concurrency:
     maxConcurrentRuns: 2
 - type: generic
@@ -123,6 +124,7 @@ type: 'git'
 ```
 type: 'git' | 'manual' | 'timer' | 'generic' ; 
 [private_worker: <private worker service name>] ; define if use private worker for this trigger, optional
+[is_public_worker: <true>] ; define if use public worker, only accept true
 [name: <trigger name>] ; define the name of the trigger
 [eventListener: <event listener>];
 [properties: <property>]; same format as below 
