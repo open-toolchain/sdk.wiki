@@ -1,1 +1,3 @@
+This document describes how to create a guided setup experience for your toolchain template. In the guided experience you are guided through the toolchain setup process with a series of steps that are presented in a logical order. A navigator on the left side of the page indicates where you are in the setup process and allows you to navigate. The configuration options for the current step are displayed in the main area of the page.
+
 ![](https://github.com/open-toolchain/sdk/blob/master/images/guided_experience.png)
