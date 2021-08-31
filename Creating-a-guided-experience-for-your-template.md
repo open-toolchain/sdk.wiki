@@ -1,1 +1,1 @@
-# Creating a guided experience for your template
+![](https://github.com/open-toolchain/sdk/blob/master/images/guided_experience.png)
