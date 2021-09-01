@@ -33,4 +33,4 @@ welcome:
 
 **version -** Currently the only supported version is 1.  
 **messages -** Holds the localisation strings for the guided experience and follows the same convention as in standard template definitions.  
-**welcome -** Allows specification of a **_description_** and a legal acceptance checkbox that are displayed on the welcome page. If _**git_accept**_ is omitted then the checkbox is not displayed. Markdown can be used for both the description and legal checkbox label. 
+**welcome -** Allows specification of a _description_ and a legal acceptance checkbox that are displayed on the welcome page. If _git_accept_ is omitted then the checkbox is not displayed. Markdown can be used for both the description and legal checkbox label. 
