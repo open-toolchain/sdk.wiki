@@ -10,5 +10,27 @@ To begin you must increase the version to 3 and add a **wizard** object as a chi
 
 The wizard object defines the structure of the guided experience. It can be defined inline however it is recommended to use a separate file as this definition can become quite large. The example above uses **wizard.yml** to hold the definition.
 
-## Wizard.yml
+## Guided Experience Definition
 
+The following details the required structure of a guided experience definition file.
+
+### Version, Messages and Welcome
+```
+---
+version: '1'
+
+messages:
+  $i18n: locales.yml
+
+welcome:
+  description:
+    $ref: "#/messages/wizard.welcome.description"
+  git_accept:
+    label:
+      $ref: "#/messages/wizard.welcome.git.accept.label"
+
+```
+
+**version -** Currently the only supported version is 1.  
+**messages -** Holds the localisation strings for the guided experience and follows the same convention as in standard template definitions.  
+**welcome -** Allows specification of a **_description_** and a legal acceptance checkbox that are displayed on the welcome page. If _**git_accept**_ is omitted then the checkbox is not displayed. Markdown can be used for both the description and legal checkbox label. 
