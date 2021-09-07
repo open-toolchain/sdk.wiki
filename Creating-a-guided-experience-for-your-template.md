@@ -46,13 +46,11 @@ Next comes the array of objects defining the steps that follow the Welcome step.
 | name | A programmatic label to identify the step |
 | label | |
 | title | |
-| form | |
-| image_url | |
-| advanced_form | |
-| indent_level | |
-| visible | |
-| conditions | |
-| form | |
-| form | |
+| form | The form markup used to render the main content of the step. This can be a form or service defined in **_toolchain.yml_** or a form from the _**form**_ section of this definition file (see below). |
+| image_url | The image that is rendered beside the step title. If this is omitted the image from the form is used. |
+| advanced_form | Allows an alternative, more advanced, rendering for this step. Setting this option allows the user to switch between basic and advanced modes using an **Advanced Options** toggle at the top of the step content. The intention is that the minimum set of required fields should be presented in basic mode, whereas all options should be presented in advanced mode.
+| indent_level | Indents the step label in the navigator on the left side of the page. The allows grouping of related steps under a common parent. |
+| visible | A boolean to show or hide the step. A _**condition**_ object can also be used here to show or hide the step when the parameters in other steps are changed at runtime by user input. The **_condition_** object is described below. |
+| conditions | An array of _**conditions**_ and corresponding **_actions_** which react to parameter changes by the user at runtime. _**Conditions**_ and _**actions**_ are described in more detail below. |
 
 
