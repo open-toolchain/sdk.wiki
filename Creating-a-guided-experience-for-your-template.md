@@ -51,6 +51,6 @@ Next comes the array of objects defining the steps that follow the Welcome step.
 | advanced_form | Allows an alternative, more advanced, rendering for this step. Setting this option allows the user to switch between basic and advanced modes using an **Advanced Options** toggle at the top of the step content. The intention is that the minimum set of required fields should be presented in basic mode, whereas all options should be presented in advanced mode.
 | indent_level | Indents the step label in the navigator on the left side of the page. The allows grouping of related steps under a common parent. |
 | visible | A boolean to show or hide the step. A _**condition**_ object can also be used here to show or hide the step when the parameters in other steps are changed at runtime by user input. The **_condition_** object is described below. |
-| conditions | An array of _**conditions**_ and corresponding **_actions_** which react to parameter changes by the user at runtime. _**Conditions**_ and _**actions**_ are described in more detail below. |
+| conditions | An array of _**conditions**_ and corresponding **_actions_** which react to parameter changes by the user at runtime. ![](https://github.com/open-toolchain/sdk/blob/master/images/guided_conditions.png)  <br /> _**Conditions**_ and _**actions**_ are described in more detail below.|
 
 
