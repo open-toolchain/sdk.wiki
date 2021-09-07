@@ -12,7 +12,7 @@ The wizard object defines the structure of the guided experience. It can be defi
 
 ## Guided Experience Definition
 
-The following details the required structure of a guided experience definition file.
+The following outlines the required structure of a guided experience definition file.
 
 ### Version, Messages and Welcome
 ```
@@ -30,7 +30,29 @@ welcome:
       $ref: "#/messages/wizard.welcome.git.accept.label"
 
 ```
+| Object | Description |
+| :----- | :---------- |
+| version | Currently the only supported version is 1 |  
+| messages | Holds the localisation strings for the guided experience and follows the same convention as in standard template definitions |
+| welcome | Allows specification of a _description_ and a legal acceptance checkbox that are displayed on the Welcome step. If _git_accept_ is omitted then the checkbox is not displayed. Markdown can be used for both the description and legal checkbox label |
 
-**version -** Currently the only supported version is 1.  
-**messages -** Holds the localisation strings for the guided experience and follows the same convention as in standard template definitions.  
-**welcome -** Allows specification of a _description_ and a legal acceptance checkbox that are displayed on the welcome page. If _git_accept_ is omitted then the checkbox is not displayed. Markdown can be used for both the description and legal checkbox label. 
+### Steps
+Next comes the array of objects defining the steps that follow the Welcome step. The order of this array dictates the ordering presented to the user.  
+
+![](https://github.com/open-toolchain/sdk/blob/master/images/guided_steps.png)
+
+| Property | Description |
+| :------------ | :----------- |
+| name | A programmatic label to identify the step |
+| label | |
+| title | |
+| form | |
+| image_url | |
+| advanced_form | |
+| indent_level | |
+| visible | |
+| conditions | |
+| form | |
+| form | |
+
+
