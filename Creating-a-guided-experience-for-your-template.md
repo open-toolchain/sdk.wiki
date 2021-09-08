@@ -59,6 +59,38 @@ The `form` section of the guided experience configuration allows you to specify 
 
 ![](https://github.com/open-toolchain/sdk/blob/master/images/guided_form.png)
 
-### Conditions
+### Condition Object
+
+This is an example of a `condition` object used in the `visible` property of a step.
+
+```
+    visible:
+      condition:
+        any:
+          - form: wizard_vault
+            parameter: key-protect
+            value: true
+```
+
+The root of the `condition` object must contain a single `operator` which can be `any`, `all` or `none`. Below this is an array defining the `parameters` to be evaluated using the `operator`, and further nested `operators` if required. Each `parameter` definition must contain the name of the form parameter to be evaluated and the `value` to compare it against. Optionally you can define the `form` that holds this `parameter`, if this is omitted then the current step `form` is assumed.  
+  
+In the above example `visible` will evaluate to `true` if the `key-protect` parameter from the `wizard_vault` form is equal to the value `true`.
+  
+Here's a more complicated example involving `operator` nesting.
+```
+    visible:
+      condition:
+        and:
+          - form: wizard_vault
+            parameter: key-protect
+            value: true
+          - all:
+            - form: feature_flags
+              parameter: kp-mode
+              value: enabled
+            - form: feature_flags
+              parameter: allow-secrets
+              value: enabled
+```
 
 ### Actions
