@@ -4,11 +4,11 @@ This document outlines how to create a guided setup experience for your toolchai
 
 ## Toolchain.yml
 
-To begin you must increase the version to 3 and add a **wizard** object as a child of **template**. 
+To begin you must increase the version to 3 and add a `wizard` object as a child of `template`. 
 
 ![](https://github.com/open-toolchain/sdk/blob/master/images/guided_toolchain.png)
 
-The wizard object defines the structure of the guided experience. It can be defined inline, however it is recommended to use a separate file as this definition can become quite large. The example above uses **wizard.yml** to hold the definition.
+The wizard object defines the structure of the guided experience. It can be defined inline, however it is recommended to use a separate file as this definition can become quite large. The example above uses `wizard.yml` to hold the definition.
 
 ## Guided Experience Definition
 
@@ -48,9 +48,17 @@ Next comes the array of objects defining the steps that follow the Welcome step.
 | title | |
 | form | The form markup used to render the main content of the step. This can be a form or service defined in `toolchain.yml` or a form from the `form` section of this definition file (see below). |
 | image_url | The image that is rendered beside the step title. If this is omitted the image from the form is used. |
-| advanced_form | Allows an alternative, more advanced, rendering for this step. Setting this option allows the user to switch between basic and advanced modes using an `Advanced Options` toggle at the top of the step content. The intention is that the minimum set of required fields should be presented in basic mode, whereas all options should be presented in advanced mode.
+| advanced_form | Allows an alternative, more advanced, rendering form for this step. Setting this option allows the user to switch between basic and advanced modes using an `Advanced Options` toggle at the top of the step content. The intention is that the minimum set of required fields should be presented in basic mode, whereas all options should be presented in advanced mode.
 | indent_level | Indents the step label in the navigator on the left side of the page. The allows grouping of related steps under a common parent. |
 | visible | A boolean to show or hide the step. A `condition` object can also be used here to show or hide the step when the parameters in other steps are changed at runtime by user input. The `condition` object is described below. |
-| conditions | An array of `conditions` and corresponding `actions` which react to parameter changes by the user at runtime.<br /><br />![](https://github.com/open-toolchain/sdk/blob/master/images/guided_conditions.png)  <br /><br /> `Conditions` and `actions` are described in more detail below.|
+| conditions | An array of objects, each containing a `condition` and an array of `actions` which are executed sequentially when the `condition` is met. This allows the step to react to parameter changes by the user at runtime.<br /><br />![](https://github.com/open-toolchain/sdk/blob/master/images/guided_conditions.png)  <br /><br /> `Conditions` and `actions` are described in more detail below.|
 
+### Form
 
+The `form` section of the guided experience configuration allows you to specify the layout for steps that do not get their rendering layout from a form or service in `toolchain.yml`.
+
+![](https://github.com/open-toolchain/sdk/blob/master/images/guided_form.png)
+
+### Conditions
+
+### Actions
