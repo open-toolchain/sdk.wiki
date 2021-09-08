@@ -8,7 +8,7 @@ To begin you must increase the version to 3 and add a **wizard** object as a chi
 
 ![](https://github.com/open-toolchain/sdk/blob/master/images/guided_toolchain.png)
 
-The wizard object defines the structure of the guided experience. It can be defined inline however it is recommended to use a separate file as this definition can become quite large. The example above uses **wizard.yml** to hold the definition.
+The wizard object defines the structure of the guided experience. It can be defined inline, however it is recommended to use a separate file as this definition can become quite large. The example above uses **wizard.yml** to hold the definition.
 
 ## Guided Experience Definition
 
@@ -32,9 +32,9 @@ welcome:
 ```
 | Object | Description |
 | :----- | :---------- |
-| version | Currently the only supported version is 1 |  
-| messages | Holds the localisation strings for the guided experience and follows the same convention as in standard template definitions |
-| welcome | Allows specification of a _description_ and a legal acceptance checkbox that are displayed on the Welcome step. If _git_accept_ is omitted then the checkbox is not displayed. Markdown can be used for both the description and legal checkbox label |
+| version | Currently the only supported version is 1. |  
+| messages | Holds the localisation strings for the guided experience and follows the same convention as in standard template definitions. |
+| welcome | Allows specification of a `description` and a legal acceptance checkbox that are displayed on the Welcome step. If `git_accept` is omitted then the checkbox is not displayed. Markdown can be used for both the description and legal checkbox label. |
 
 ### Steps
 Next comes the array of objects defining the steps that follow the Welcome step. The order of this array dictates the ordering presented to the user.  
@@ -43,14 +43,14 @@ Next comes the array of objects defining the steps that follow the Welcome step.
 
 | Property | Description |
 | :------------ | :----------- |
-| name | A programmatic label to identify the step |
+| name | A programmatic label to identify the step. This must be unique. |
 | label | |
 | title | |
-| form | The form markup used to render the main content of the step. This can be a form or service defined in **_toolchain.yml_** or a form from the _**form**_ section of this definition file (see below). |
+| form | The form markup used to render the main content of the step. This can be a form or service defined in `toolchain.yml` or a form from the `form` section of this definition file (see below). |
 | image_url | The image that is rendered beside the step title. If this is omitted the image from the form is used. |
-| advanced_form | Allows an alternative, more advanced, rendering for this step. Setting this option allows the user to switch between basic and advanced modes using an **Advanced Options** toggle at the top of the step content. The intention is that the minimum set of required fields should be presented in basic mode, whereas all options should be presented in advanced mode.
+| advanced_form | Allows an alternative, more advanced, rendering for this step. Setting this option allows the user to switch between basic and advanced modes using an `Advanced Options` toggle at the top of the step content. The intention is that the minimum set of required fields should be presented in basic mode, whereas all options should be presented in advanced mode.
 | indent_level | Indents the step label in the navigator on the left side of the page. The allows grouping of related steps under a common parent. |
-| visible | A boolean to show or hide the step. A _**condition**_ object can also be used here to show or hide the step when the parameters in other steps are changed at runtime by user input. The **_condition_** object is described below. |
-| conditions | An array of _**conditions**_ and corresponding **_actions_** which react to parameter changes by the user at runtime.<br />![](https://github.com/open-toolchain/sdk/blob/master/images/guided_conditions.png)  <br /> _**Conditions**_ and _**actions**_ are described in more detail below.|
+| visible | A boolean to show or hide the step. A `condition` object can also be used here to show or hide the step when the parameters in other steps are changed at runtime by user input. The `condition` object is described below. |
+| conditions | An array of `conditions` and corresponding `actions` which react to parameter changes by the user at runtime.<br /><br />![](https://github.com/open-toolchain/sdk/blob/master/images/guided_conditions.png)  <br /><br /> `Conditions` and `actions` are described in more detail below.|
 
 
