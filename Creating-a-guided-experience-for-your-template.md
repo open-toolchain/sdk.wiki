@@ -80,7 +80,7 @@ Here's a more complicated example involving `operator` nesting.
 ```
     visible:
       condition:
-        and:
+        any:
           - form: wizard_vault
             parameter: key-protect
             value: true
@@ -92,5 +92,26 @@ Here's a more complicated example involving `operator` nesting.
               parameter: allow-secrets
               value: enabled
 ```
+In this example `visible` will evaluate to `true` if the `key-protect` parameter from the `wizard_vault` form is equal to the value `true` OR the parameter `kp-mode` from the `feature_flags` form is equal to `enabled` AND the parameter `allow-secrets` from the `feature_flags` form is equal to `enabled`.
 
-### Actions
+### Action Object
+
+Here's an example of an `actions` array containing a single `action`.
+
+```
+        actions:
+          - type: create-service
+            service_id: secretsmanager
+            service_label: sm-vault
+            parameters:
+              name: sm-compliance-secrets
+```
+There are five supported `action` types -  
+1. create-service
+1. delete-service
+1. update-service
+1. update-service-parameters
+1. show-controls
+1. hide-controls 
+
+`Service` actions also require a 
