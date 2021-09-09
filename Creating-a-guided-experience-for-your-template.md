@@ -136,7 +136,7 @@ The `update-service` action can be used to change the type of an existing servic
 | parameters| Optional service specific parameters for the modified service. |
 | keep_parameters | Optional array of parameter names that will persisted for the service being modified. If this is omitted then all parameters will be lost from the original service. |
 
-**3. update-service-paramaters**  
+**4. update-service-paramaters**  
 The `update-service-paramaters` action can be used to update the parameters of an existing service.
 | Property | Description |
 | :------- | :---------- |
@@ -144,5 +144,31 @@ The `update-service-paramaters` action can be used to update the parameters of a
 | service_id | The type of the service being modified. |
 | parameters| The parameters to be updated. |
 
+**5. show-controls**  
+The `show-controls` action can be used to show controls in guided experience steps. Here's an example of a `show-controls` action to show the control with the id `cos-warning` on the `wizard_evidence` form.
+```
+        actions:
+          - type: show-controls
+            controls:
+              - form: wizard_evidence
+                ids: [cos-warning]
+```
+To show and hide controls using this mechanism the form metadata defining the controls must be modified to include a `control-id`.
+```
+    {
+      "type": "notification",
+      "display": {
+        "style": "warning",
+        "title": "Example warning",
+        "showInAdvancedMode": true,
+        "advancedModePosition": "bottom",
+        "controlId": "cos-warning"
+      },
+      "visible": false
+    }
+```
+| Property | Description |
+| :------- | :---------- |
+| controls | An array of control objects denoting which controls to show. Each control object must contain a `form` property and an array of `ids` targeting the controls to show. |
 
 `Control` actions can be used to show and hide individual controls in a step
