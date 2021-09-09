@@ -101,12 +101,12 @@ Here's an example of an `actions` array containing a single `action`.
 ```
         actions:
           - type: create-service
-            service_id: secretsmanager
             service_label: sm-vault
+            service_id: secretsmanager
             parameters:
               name: sm-compliance-secrets
 ```
-There are five supported `action` types -  
+There are six supported `action` types -  
 1. create-service
 1. delete-service
 1. update-service
@@ -114,4 +114,35 @@ There are five supported `action` types -
 1. show-controls
 1. hide-controls 
 
-`Service` actions also require a 
+**1. create-service**
+| Property | Description |
+| :------- | :---------- |
+| service_label | A unique toolchain binding name for the new service. |
+| service_id | The type of service to create, for example `keyprotect`. |
+| parameters | Optional service specific parameters for the new service. | 
+
+**2. delete-service**
+| Property | Description |
+| :------- | :---------- |
+| service_label | The unique toolchain binding name of the service being deleted. |
+| service_id | The type of service to delete, for example `keyprotect`. |
+
+**3. update-service**  
+The `update-service` action can be used to change the type of an existing service.
+| Property | Description |
+| :------- | :---------- |
+| service_label | The unique toolchain binding name of the original service being modified. |
+| service_id | The new type for the service. |
+| parameters| Optional service specific parameters for the modified service. |
+| keep_parameters | Optional array of parameter names that will persisted for the service being modified. If this is omitted then all parameters will be lost from the original service. |
+
+**3. update-service-paramaters**  
+The `update-service-paramaters` action can be used to update the parameters of an existing service.
+| Property | Description |
+| :------- | :---------- |
+| service_label | The unique toolchain binding name of the original service being modified. |
+| service_id | The type of the service being modified. |
+| parameters| The parameters to be updated. |
+
+
+`Control` actions can be used to show and hide individual controls in a step
