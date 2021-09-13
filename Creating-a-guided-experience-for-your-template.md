@@ -39,7 +39,24 @@ welcome:
 ### Steps
 Next comes the array of objects defining the steps that follow the Welcome step. The order of this array dictates the ordering presented to the user.  
 
-![](https://github.com/open-toolchain/sdk/blob/master/images/guided_steps.png)
+```
+steps:
+  - name: app
+    title:
+      $ref: "#/messages/wizard.step.app.title"
+    form: wizard_app
+    advanced_form: app-repo
+  - name: inv
+    title:
+      $ref: "#/messages/wizard.step.inv.title"
+    form: wizard_inventory
+    advanced_form: inventory-repo
+  - name: issues
+    title:
+      $ref: "#/messages/wizard.step.issues.title"
+    form: wizard_issues
+    advanced_form: issues-repo
+```
 
 | Property | Description |
 | :------------ | :----------- |
@@ -55,9 +72,26 @@ Next comes the array of objects defining the steps that follow the Welcome step.
 
 ### Form
 
-The `form` section of the guided experience configuration allows you to specify the layout for steps that do not get their rendering layout from a form or service in `toolchain.yml`.
+The `form` section of the guided experience configuration allows you to specify the layout for steps that do not get their rendering layout from a form or service in `toolchain.yml`.  
 
-![](https://github.com/open-toolchain/sdk/blob/master/images/guided_form.png)
+```
+form:
+  wizard_vault:
+    parameters:
+      key-protect: false
+      secrets-manager: true
+      hashicorp-vault: false
+    schema:
+      $ref: wizard_vault.json
+
+  wizard_app:
+    schema:
+      $ref: wizard_app.json
+
+  wizard_inventory:
+    schema:
+      $ref: wizard_inventory.json
+```
 
 ### Condition Object
 
