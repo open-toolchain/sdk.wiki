@@ -199,7 +199,7 @@ To show and hide controls using this mechanism the form metadata defining the co
 **6. hide-controls**  
 The `hide-controls` action is identical to `show-controls` except that it hides the specified controls.
 
-## Customising Step Content
+## Customising step content
 Generally the main area for a step follows the same format as used in standard template definitions. However there are some additions to enhance the rendering for the guided experience.
 
 ### showInAdvancedMode / advancedModePosition
@@ -220,6 +220,8 @@ Typically advanced mode step content comes from a pre-existing service or form a
       }
     }
 ```
-The above defines a notification message which is displayed in basic mode and advanced mode, at the `bottom` of the step.
+The above defines a notification control which is displayed in both basic mode and advanced mode. It will appear at the `bottom` of the step in advanced mode.
+
+### mirrorAdvancedEnum
 
 
