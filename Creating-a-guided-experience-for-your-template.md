@@ -237,4 +237,4 @@ Take an example where an advanced mode form uses a validator to present the user
             }
           }
 ```
-Above is the basic mode form definition for a dropdown control which mirrors a dropdown in advanced mode. The mirrored advanced mode control also uses the key `repo_url` to reference the underlying service parameter. 
+Above is the basic mode form definition for a dropdown control which mirrors a dropdown in advanced mode. Both the advanced and basic mode control use the key `repo_url` to reference the underlying service parameter and render the options to the user.
