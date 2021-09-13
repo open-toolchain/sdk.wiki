@@ -200,10 +200,10 @@ To show and hide controls using this mechanism the form metadata defining the co
 The `hide-controls` action is identical to `show-controls` except that it hides the specified controls.
 
 ## Customising step content
-Generally the main area for a step follows the same format as used in standard template definitions. However there are some additions to enhance the rendering for the guided experience.
+Generally, the main area for a step follows the same format as used in standard template definitions. However there are some additions to enhance rendering in the guided experience.
 
 ### showInAdvancedMode / advancedModePosition
-Typically advanced mode step content comes from a pre-existing service or form and is non customisable. However it is possible to show controls from the basic mode definition in advanced mode also. To do this set `display.showInAdvancedMode` to `true` and set the position of the control using `display.advancedModePosition`, which supports two options, `top` and `bottom`. The following is an extract from a basic mode form definition.
+Typically, advanced mode step content comes from a pre-existing service or form and is non customisable. However it is possible to show controls from the basic mode definition in advanced mode also. To do this set `display.showInAdvancedMode` to `true` and set the position of the control using `display.advancedModePosition`, which supports two options, `top` and `bottom`. The following is an extract from a basic mode form definition.
 ```
     {
       "type": "notification",
