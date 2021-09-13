@@ -213,7 +213,7 @@ Typically advanced mode step content comes from a pre-existing service or form a
           "$ref": "#/messages/wizard.evidence.cos.notification.title"
         },
         "subtitle": {
-          "$ref": "#/messages/wizard.evidence.cos.notification.sutitle"
+          "$ref": "#/messages/wizard.evidence.cos.notification.subtitle"
         },
         "showInAdvancedMode": true,
         "advancedModePosition": "bottom"
