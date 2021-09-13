@@ -223,7 +223,7 @@ Typically advanced mode step content comes from a pre-existing service or form a
 The above defines a notification control which is displayed in both basic mode and advanced mode. It will appear at the `bottom` of the step in advanced mode.
 
 ### mirrorAdvancedEnum
-Take an example where an advanced mode form uses a validator to present the user a number of options in a dropdown control. If you wish to present the same dropdown in basic mode you can use the `display.mirrorAdvancedEnum` property to present the same dropdown options as in advanced mode. Any changes to the advanced mode options made by the validator or user input will be mirrored in basic mode.
+Take an example where an advanced mode form uses a validator to present a number of options in a dropdown control to the user. If you wish to present the same dropdown in basic mode you can use the `display.mirrorAdvancedEnum` property to present the same dropdown options as in advanced mode. Any changes to the advanced mode control by the validator or user input will be mirrored in basic mode.
 
 ```
           {
@@ -237,4 +237,4 @@ Take an example where an advanced mode form uses a validator to present the user
             }
           }
 ```
-Above is the basic mode form definition for a dropdown control which mirrors a dropdown in advanced mode. Both the advanced and basic mode control use the key `repo_url` to reference the underlying service parameter and render the options to the user.
+Above is the basic mode form definition for a dropdown control which mirrors a dropdown in advanced mode. Both the advanced and basic mode controls use the key `repo_url` to reference the underlying service parameter and render the options to the user.
