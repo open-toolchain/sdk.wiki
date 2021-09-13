@@ -44,13 +44,11 @@ Next comes the array of objects defining the steps that follow the Welcome step.
 | Property | Description |
 | :------------ | :----------- |
 | name | A programmatic label to identify the step. This must be unique. |
-| label | |
-| title | |
-| form | The form markup used to render the main content of the step. This can be a form or service defined in `toolchain.yml` or a form from the `form` section of this definition file (see below). |
+| label | The label that appears in the navigator for the step. |
+| title | The title that appears at the top of the main area of the step. |
 | image_url | The image that is rendered beside the step title. If this is omitted the image from the form is used. |
-| advanced_form | Allows an alternative, more advanced, rendering form for this step. Setting this option allows the user to switch between basic and advanced modes using an `Advanced Options` toggle at the top of the step content.  
-
-The intention is that the minimum set of required fields should be presented in basic mode, whereas all options should be presented in advanced mode.
+| form | The form markup used to render the main content of the step. This can be a form or service defined in `toolchain.yml` or a form from the `form` section of this definition file (see below). |
+| advanced_form | Allows an alternative, more advanced, rendering form for this step. Setting this option allows the user to switch between basic and advanced modes using an `Advanced Options` toggle at the top of the step content.<br /><br />![](https://github.com/open-toolchain/sdk/blob/master/images/guided_advanced.png)  <br /><br /> The intention is that the minimum set of required fields should be presented in basic mode, whereas all options should be presented in advanced mode.
 | indent_level | Indents the step label in the navigator on the left side of the page. The allows grouping of related steps under a common parent. This is an Integer property with 1 being the lowest indent value.
 | visible | A boolean or `condition` to show or hide the step. A `condition` object can be used here to show or hide the step when the parameters in other steps are changed at runtime by user input. The `condition` object is described later in this document. |
 | conditions | An array of objects, each containing a `condition` and an array of `actions` which are executed sequentially when the `condition` is met. This allows the step to react to parameter changes by the user at runtime.<br /><br />![](https://github.com/open-toolchain/sdk/blob/master/images/guided_conditions.png)  <br /><br /> `Conditions` and `actions` are described in more detail later in this document.|
@@ -165,5 +163,5 @@ To show and hide controls using this mechanism the form metadata defining the co
 | controls | An array of control objects denoting which controls to show. Each control object must contain a `form` property and an array of `ids` targeting the controls to show. |
 
 **6. hide-controls**  
-The `hide-controls` action is identical to `show-controls` except it hides the specified controls.
+The `hide-controls` action is identical to `show-controls` except that it hides the specified controls.
 
