@@ -93,7 +93,7 @@ form:
       $ref: wizard_inventory.json
 ```
 
-### Condition Object
+### Conditions
 
 This is an example of a `condition` object used in the `visible` property of a step.
 
@@ -128,7 +128,7 @@ Here's a more complicated example involving `operator` nesting.
 ```
 In this example `visible` will evaluate to `true` if the `key-protect` parameter from the `wizard_vault` form is equal to the value `true` OR the parameter `kp-mode` from the `feature_flags` form is equal to `enabled` AND the parameter `allow-secrets` from the `feature_flags` form is equal to `enabled`.
 
-### Action Object
+### Actions
 
 Here's an example of an `actions` array containing a single `action`.
 
