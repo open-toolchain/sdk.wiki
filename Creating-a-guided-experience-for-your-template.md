@@ -72,7 +72,8 @@ steps:
 
 **The summary step**  
 It is highly recommended that the final step should be some form of `summary` step indicating to the user that they have successfully completed the configuration process. This step is treated as a special case, it is automatically given a `Create` button and the content is overridden with a warning if there are any configuration errors in the preceding steps.  
-![](https://github.com/open-toolchain/sdk/blob/master/images/guided_summary.png)
+![](https://github.com/open-toolchain/sdk/blob/master/images/guided_summary.png)  
+Clicking the `Create` button in this state will take the user to the first step with a configuration error.
 
 ### Form
 
