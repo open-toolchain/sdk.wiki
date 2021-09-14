@@ -66,7 +66,7 @@ steps:
 | image_url | The image that is rendered beside the step title. If this is omitted the image from the form is used. |
 | form | The form markup used to render the main content of the step. This can be a form or service defined in `toolchain.yml` or a form from the [form](#form) section of this definition file. |
 | advanced_form | Allows an alternative, more advanced, rendering form for this step. Setting this option allows the user to switch between basic and advanced modes using an `Advanced Options` toggle at the top of the step content.<br /><br />![](https://github.com/open-toolchain/sdk/blob/master/images/guided_advanced.png)  <br /><br /> The intention is that the minimum set of required fields should be presented in basic mode, whereas all options should be presented in advanced mode.
-| indent_level | Indents the step label in the navigator on the left side of the page. The allows grouping of related steps under a common parent. This is an Integer property with 1 being the lowest indent value.
+| indent_level | Indents the step label in the navigator on the left side of the page. This allows grouping of related steps under a common parent. This is an Integer property with 1 being the lowest indent value.
 | visible | A boolean or `condition` to show or hide the step. A `condition` object can be used here to show or hide the step when the parameters in other steps are changed at runtime by user input. The [condition](#conditions) object is described later in this document. |
 | conditions | An array of objects, each containing a `condition` and an array of `actions` which are executed sequentially when the `condition` evaluates to `true`. This allows the step to react to parameter changes by the user at runtime.<br /><br />![](https://github.com/open-toolchain/sdk/blob/master/images/guided_conditions.png)  <br /><br /> [Conditions](#conditions) and [actions](#actions) are described in more detail later in this document.|
 
@@ -161,8 +161,8 @@ The `update-service` action can be used to change the type of an existing servic
 | :------- | :---------- |
 | service_label | The unique toolchain binding name of the original service being modified. |
 | service_id | The new type for the service. |
-| parameters| Optional service specific parameters for the modified service. |
-| keep_parameters | Optional array of parameter names that will persisted for the service being modified. If this is omitted then all parameters will be lost from the original service. |
+| parameters| Optional service specific parameters to be modified in the updated service. |
+| keep_parameters | Optional array of parameter names that will be persisted for the service being modified. If this is omitted then all parameter values will be discarded from the original service. Note that the parameters specified in the `parameters` property will overwrite parameter values for the modified service, even if the same parameter is specified in `keep_parameters`.
 
 **4. update-service-paramaters**  
 The `update-service-paramaters` action can be used to update the parameters of an existing service.
@@ -181,7 +181,7 @@ The `show-controls` action can be used to show controls in guided experience ste
               - form: wizard_evidence
                 ids: [cos-warning]
 ```
-To show and hide controls using this mechanism the form metadata defining the controls must include a `controlId`.
+To show and hide controls using this mechanism the form metadata defining the controls must include a `controlId`. This is the id that should be included in the `ids` field of the `show-controls` action.
 ```
     {
       "type": "notification",
