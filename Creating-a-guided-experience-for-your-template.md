@@ -2,6 +2,8 @@ This document outlines how to create a guided setup experience for your toolchai
 
 ![](https://github.com/open-toolchain/sdk/blob/master/images/guided_experience.png)
 
+The guided experience is simply an overlay on top of the classic toolchain setup rendering, and as such it utilises the artefacts of the classic definition, such as `toolchain.yml`. It is possible to revert to the classic rendering by setting the `ENABLE_SETUP_WIZARD` url param to `false`.
+
 ## Toolchain.yml
 
 To begin you must increase the version to 3 and add a `wizard` object as a child of `template`. 
@@ -14,7 +16,7 @@ The wizard object defines the structure of the guided experience. It can be defi
 
 The following outlines the required structure of a guided experience definition file.
 
-### Version, Messages and Welcome
+### Version, messages, welcome and exclude
 ```
 ---
 version: '1'
@@ -29,12 +31,17 @@ welcome:
     label:
       $ref: "#/messages/wizard.welcome.git.accept.label"
 
+exclude:
+  service_labels:
+    - kp-vault
+    - hc-vault
 ```
 | Property | Description |
 | :----- | :---------- |
 | version | Currently the only supported version is 1. |  
 | messages | Holds the localisation strings for the guided experience and follows the same convention as in standard template definitions. |
 | welcome | Allows specification of a `description` and a legal acceptance checkbox that are displayed on the Welcome step. If `git_accept` is omitted then the checkbox is not displayed. Markdown can be used for both the description and legal checkbox label. |
+| exclude | Sometimes a classic toolchain definition in `toolchain.yml` may contain services that are not utilised in the guided experience. This results in unwanted integrations when the toolchain is created. Use the `exclude.service_labels` option to stop these unwanted services being loaded. |
 
 ### Steps
 Next comes the array of objects defining the steps that follow the Welcome step. The order of this array dictates the ordering presented to the user.  
