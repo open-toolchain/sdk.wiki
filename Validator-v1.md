@@ -9,7 +9,7 @@ There are two validator phases that are triggered by separate api calls originat
 2.	**_Validate_**: This phase validates the user entered information and returns any errors for display on the form.
 
 
-## Using the validator
+## Adding the validator to your schema
 To use validator-v1 the following must be added to the `form` section in your schema file. An example schema file using validator-v1 can be found [here](https://github.com/open-toolchain/secure-kube-toolchain/blob/master/.bluemix/deploy.json).
 ```
     "form": [{
@@ -36,8 +36,16 @@ A `validator` object should be added to each property (in the properties object)
         }
 ```
 
+## The validator object
 | Property | Description |
 | :------- | :---------- |
 | v-type | The type of the property to be populated/validated. |
 | params | List of other properties that must be fulfilled before this property can be evaluated. In the example above `dev-cluster-name` cannot be evaluated until `dev-resource-group` and `dev-region` have been fulfilled. Also the fulfilled `params` are used as inputs to the `dev-cluster-name` population/validation process which results in a filtered `dev-cluster-name` list being presented to end users. |
 | validate | Should the validate process be executed for this property. It should be set to `false` if the user is allowed to enter a new value that does not appear in the populated list. If omitted this property defaults to `true`. |
+
+## v-type
+The section lists the various v-types and the params that each one requires in order to function correctly.
+
+| v-type | Description | Params |
+| :- | :- | :- |
+| api-key | Api key used for accessing IBM cloud services. | None |
