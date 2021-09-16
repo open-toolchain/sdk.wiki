@@ -44,8 +44,18 @@ A `validator` object should be added to each property (in the properties object)
 | validate | Should the validate process be executed for this property. It should be set to `false` if the user is allowed to enter a new value that does not appear in the populated list. If omitted this property defaults to `true`. |
 
 ## v-type
-The section lists the various v-types and the params that each one requires in order to function correctly.
+The section lists the various v-types and the `params` that each one requires in order to function correctly.
 
 | v-type | Description | Params |
 | :- | :- | :- |
-| api-key | Api key used for accessing IBM cloud services. | None |
+| api-key | IBM cloud API key or an API key bound to a Service ID. Used for accessing IBM cloud services. Some `v-types` can optionally accept `api-key` as a `param`. For these types if `api-key` is not specified then the artefacts related to the logged-in users account are retrieved. | None |
+| service-id-api-key | Specifically an API key bound to a Service ID. Used for accessing IBM cloud services. | None |
+| resource-group | User resource groups. | api-key(optional) |
+| k8s-region | Kubernetes region. | api-key(optional) |
+| cf-region | Cloud Foundry region. | api-key(optional) |
+| cr-region | Container Registry region. | api-key(optional) |
+| kp-region | Key Protect region. | api-key(optional) |
+| sm-region | Secrets Manager region. | api-key(optional) |
+| appconfig-region | AppConfig region. | api-key(optional) |
+| vsi-region | | |
+| tc-region | Toolchain region. | api-key(optional) |
