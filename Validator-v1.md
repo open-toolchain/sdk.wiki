@@ -48,8 +48,8 @@ The section lists the various v-types and the `params` that each one requires in
 
 | v-type | Description | Params |
 | :- | :- | :- |
-| api-key | IBM cloud API key or an API key bound to a Service ID. Used for accessing IBM cloud services. Some `v-types` can optionally accept `api-key` as a `param`. For these types if `api-key` is not specified then the artefacts related to the logged-in users account are retrieved. | None |
-| service-id-api-key | Specifically an API key bound to a Service ID. Used for accessing IBM cloud services. | None |
+| api-key | IBM cloud API key or an API key bound to an IAM Service ID. Used for accessing IBM cloud services. Some `v-types` can optionally accept `api-key` as a `param`. For these types if `api-key` is not specified then the artefacts related to the logged-in users account are retrieved. | None |
+| service-id-api-key | Specifically an API key bound to an IAM Service ID. Used for accessing IBM cloud services. | None |
 | resource-group | User resource groups. | api-key(optional) |
 | k8s-region | Kubernetes region. | api-key(optional) |
 | cf-region | Cloud Foundry region. | api-key(optional) |
@@ -57,5 +57,5 @@ The section lists the various v-types and the `params` that each one requires in
 | kp-region | Key Protect region. | api-key(optional) |
 | sm-region | Secrets Manager region. | api-key(optional) |
 | appconfig-region | AppConfig region. | api-key(optional) |
-| vsi-region | | |
+| vsi-region | Virtual Server Instance region. | api-key(optional) |
 | tc-region | Toolchain region. | api-key(optional) |
