@@ -49,13 +49,17 @@ The section lists the various v-types and the `params` that each one requires in
 | v-type | Description | Params |
 | :- | :- | :- |
 | api-key | IBM cloud API key or an API key bound to an IAM Service ID. Used for accessing IBM cloud services. Some `v-types` can optionally accept `api-key` as a `param`. For these types if `api-key` is not specified then the artefacts related to the logged-in users account are retrieved. | None |
-| service-id-api-key | Specifically an API key bound to an IAM Service ID. Used for accessing IBM cloud services. | None |
-| resource-group | User resource groups. | api-key(optional) |
-| k8s-region | Kubernetes region. | api-key(optional) |
-| cf-region | Cloud Foundry region. | api-key(optional) |
-| cr-region | Container Registry region. | api-key(optional) |
-| kp-region | Key Protect region. | api-key(optional) |
-| sm-region | Secrets Manager region. | api-key(optional) |
-| appconfig-region | AppConfig region. | api-key(optional) |
-| vsi-region | Virtual Server Instance region. | api-key(optional) |
-| tc-region | Toolchain region. | api-key(optional) |
+| service&#8209;id&#8209;api&#8209;key | Specifically an API key bound to an IAM Service ID. Used for accessing IBM cloud services. | None |
+| resource-group | User resource groups. | *api&#8209;key |
+| k8s-region | Kubernetes region. | *api-key |
+| k8s-cluster-name | Kubernetes cluster name. | [k8s-region, cf-region, cr-region, kp-region, sm-region, resource-group] |
+| cf-region | Cloud Foundry region. | *api-key |
+| cr-region | Container Registry region. | *api-key |
+| kp-region | Key Protect region. | *api-key |
+| sm-region | Secrets Manager region. | *api-key |
+| appconfig-region | AppConfig region. | *api-key |
+| vsi-region | Virtual Server Instance region. | *api-key |
+| tc-region | Toolchain region. | *api-key |
+
+`*` = optional  
+`[a,b,c]` = any combination of `a`, `b` or `c` but a `param` definition should only contain one `region` type. 
