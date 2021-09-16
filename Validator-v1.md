@@ -54,12 +54,20 @@ The section lists the various v-types and the `params` that each one requires in
 | k8s-region | Kubernetes region. | *api-key |
 | k8s-cluster-name | Kubernetes cluster name. | [k8s-region, cf-region, cr-region, kp-region, sm-region, resource-group] |
 | cf-region | Cloud Foundry region. | *api-key |
+| cf-org | Cloud Foundry organisation | [k8s-region, cf-region, cr-region, kp-region, sm-region] |
+| cf-space | Cloud Foundry space | cf-org |
 | cr-region | Container Registry region. | *api-key |
+| k8s&#8209;registry&#8209;namespace | Container registry namespace. | [k8s-region, cf-region, cr-region, kp-region, sm-region] |
 | kp-region | Key Protect region. | *api-key |
+| kp-instance | Key Protect instance | [k8s-region, cf-region, cr-region, kp-region, sm-region], resource-group |
 | sm-region | Secrets Manager region. | *api-key |
+| sm-instance | Secrets Manager instance | [k8s-region, cf-region, cr-region, kp-region, sm-region], resource-group |
 | appconfig-region | AppConfig region. | *api-key |
+| appconfig-instance | AppConfig instance.| appconfig-region, resource-group |
 | vsi-region | Virtual Server Instance region. | *api-key |
+| vsi-instance | Virtual Server Instance | vsi-region |
 | tc-region | Toolchain region. | *api-key |
+| tc-instance | Toolchain instance | *api-key, *tc-region, *resource-group
 
 `*` = optional  
 `[a,b,c]` = any combination of `a`, `b` or `c` but a `param` definition should only contain one `region` type. 
