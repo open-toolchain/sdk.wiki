@@ -1,4 +1,4 @@
-This validator provides template authors with the ability to structure templates that allow users to select numerous IBM services and artefacts for their toolchains. Validator-v1 is used extensively in IBMs curated templates and these provide good reference material for authors. Validator-v1 employs a hierarchical structure of property types (`v-type`) which is being extended regularly as more complex templates emerge.
+This validator provides authors with the ability to structure templates that allow users to select numerous IBM services and artefacts for their toolchains. Validator-v1 is used extensively in IBMs curated templates and these provide good reference material for authors. Validator-v1 employs a hierarchical structure of property types (`v-type`) which is being extended regularly as more complex templates emerge.
 
 ## Phases
 
