@@ -171,6 +171,11 @@ The following is an excerpt from the Key Protect integration definition which us
 ``` 
 The `properties` section defines the different property types that are required to configure the Key Protect integration and the relationship between then. The `form` section defines what controls are used to render each property and the general layout of the page.  
   
-You can see from the property objects that `region` and `resource-group` are input params to `instance-name` and when the user changes either input param the `instance-name` dropdown will be filtered accordingly. Also `resource-group`, `region`, `instance-name` and `name` are input params to the `integration-status` property, meaning that the status will not be evaluated until all these input params are present. Also, note that `integration-status` is hidden in the `setup` and `create` phases, meaning that `integration-status` will only be displayed when the configuration page for an existing integration is opened.
+You can see from the property objects that `region` and `resource-group` are input params to `instance-name` and when the user changes either input param the `instance-name` dropdown will be filtered accordingly. Also `resource-group`, `region`, `instance-name` and `name` are input params to the `integration-status` property, meaning that the status will not be evaluated until all these input params are present. Also, note that `integration-status` is hidden in the `setup` and `create` phases, meaning that `integration-status` will only be displayed when the configure page for an existing integration is opened.  
+  
+The above configurations yields the following form:
+![](https://github.com/open-toolchain/sdk/blob/master/images/validator-v1-keyprotect.png)
+
+
 
   
