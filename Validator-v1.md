@@ -67,7 +67,105 @@ The section lists the various v-types and the `params` that each one requires in
 | vsi-region | Virtual Server Instance region. | *api-key |
 | vsi-instance | Virtual Server Instance | vsi-region |
 | tc-region | Toolchain region. | *api-key |
-| tc-instance | Toolchain instance | *api-key, *tc-region, *resource-group
+| tc-instance | Toolchain instance | *api-key, *tc-region, *resource-group |
+| integration-name | Placeholder for the integration name which can act as an input param to other `v-types`. | None |
+| intergation-status | The status of a Key Protect or Secrets Manager service instance. | resource-group, [kp-region, sm-region], [kp-instance, sm-instance], integration-name |
+| private-worker-queue-id | A private worker queue identifier. | service-id-api-key |
 
 `*` = optional  
 `[a,b,c]` = any combination of `a`, `b` or `c` but a `param` definition should only contain one `region` type. 
+
+## Example
+
+The following is an excerpt from the Key Protect integration definition which uses `validator-v1`:
+```
+            "parameters": {
+                "$schema": "http://json-schema.org/draft-04/schema#",
+                "properties": {
+                    "name": {
+                        "description": "Enter a name for this tool integration. This name is displayed on your toolchain.",
+                        "title": "Name",
+                        "type": "string",
+                        "validator": {
+                            "v-type": "integration-name"
+                        }
+                    },
+                    "region": {
+                        "description": "Region",
+                        "title": "Region",
+                        "type": "string",
+                        "validator": {
+                            "v-type": "kp-region"
+                        }
+                    },
+                    "resource-group": {
+                        "description": "Resource group",
+                        "title": "Resource group",
+                        "type": "string",
+                        "validator": {
+                            "v-type": "resource-group"
+                        }
+                    },
+                    "instance-name": {
+                        "description": "Service name",
+                        "title": "Service name",
+                        "type": "string",
+                        "pattern": "\\S",
+                        "validator": {
+                            "v-type": "kp-instance",
+                            "params": ["resource-group", "region"]
+                        }
+                    },
+                    "integration-status": {
+                        "type": "string",
+                        "validator": {
+                            "v-type": "integration-status",
+                            "params": ["resource-group", "region", "instance-name", "name"]
+                        }
+                    }
+                },
+                "required": ["name", "region", "resource-group", "instance-name"],
+                "form": [{
+                        "type": "validator",
+                        "url": "/devops/validator/validator-v1.html"
+                    },
+                    {
+                        "type": "status",
+                        "key": "integration-status"
+                    },
+                    "name",
+                    {
+                        "type": "table",
+                        "columnCount": 3,
+                        "widths": ["50%", "3%", "47%"],
+                        "items": [{
+                            "type": "label",
+                            "title": "Region"
+                        }, {
+                            "type": "label",
+                            "title": ""
+                        }, {
+                            "type": "label",
+                            "title": "Resource group"
+                        }, {
+                            "type": "select",
+                            "key": "region"
+                        }, {
+                            "type": "label",
+                            "title": ""
+                        }, {
+                            "type": "select",
+                            "key": "resource-group"
+                        }]
+                    }, {
+                        "type": "select",
+                        "key": "instance-name",
+                        "readonly": false
+                    }
+                ],
+                "hidden": {
+                    "setup": ["integration-status"],
+                    "create": ["integration-status"]
+                }
+            }
+``` 
