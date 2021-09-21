@@ -69,7 +69,7 @@ The section lists the various v-types and the input `params` that each one requi
 | tc-region | Toolchain region. | *api-key |
 | tc-instance | Toolchain instance | *api-key, *tc-region, *resource-group |
 | integration-name | Placeholder for the integration name which can act as an input param to other `v-types`. | None |
-| intergation-status | The status of a Key Protect or Secrets Manager service instance. | resource-group, [kp-region, sm-region], [kp-instance, sm-instance], integration-name |
+| intergation-status | The status of a Key Protect or Secrets Manager service instance. Should only be rendered with the `status` control. | resource-group, [kp-region, sm-region], [kp-instance, sm-instance], integration-name |
 | private-worker-queue-id | A private worker queue identifier. | service-id-api-key |
 
 `*` = optional  
