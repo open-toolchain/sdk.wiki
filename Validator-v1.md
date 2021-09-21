@@ -44,7 +44,7 @@ A `validator` object should be added to each property (in the properties object)
 | validate | Should the validate process be executed for this property. It should be set to `false` if the user is allowed to enter a new value that does not appear in the populated list. If omitted this property defaults to `true`. |
 
 ## v-type
-The section lists the various v-types and the `params` that each one requires in order to function correctly.
+The section lists the various v-types and the input `params` that each one requires.
 
 | v-type | Description | Params |
 | :- | :- | :- |
@@ -169,3 +169,8 @@ The following is an excerpt from the Key Protect integration definition which us
                 }
             }
 ``` 
+The `properties` section defines the different property types that are required to configure the Key Protect integration and the relationship between then. The `form` section defines what controls are used to render each property and the general layout of the page.  
+  
+You can see from the property objects that `region` and `resource-group` are input params to `instance-name` and when the user changes either input param the `instance-name` dropdown will be filtered accordingly. Also `resource-group`, `region`, `instance-name` and `name` are input params to the `integration-status` property, meaning that the status will not be evaluated until all these input params are present. Also, note that `integration-status` is hidden in the `setup` and `create` phases, meaning that `integration-status` will only be displayed when the configuration page for an existing integration is opened.
+
+  
