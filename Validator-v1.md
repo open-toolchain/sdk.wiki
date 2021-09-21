@@ -54,22 +54,22 @@ The section lists the various v-types and the input `params` that each one requi
 | k8s-region | Kubernetes region. | *api-key |
 | k8s-cluster-name | Kubernetes cluster name. | [k8s-region, cf-region, cr-region, kp-region, sm-region, resource-group] |
 | cf-region | Cloud Foundry region. | *api-key |
-| cf-org | Cloud Foundry organisation | [k8s-region, cf-region, cr-region, kp-region, sm-region] |
-| cf-space | Cloud Foundry space | cf-org |
+| cf-org | Cloud Foundry organisation. | [k8s-region, cf-region, cr-region, kp-region, sm-region] |
+| cf-space | Cloud Foundry space. | cf-org |
 | cr-region | Container Registry region. | *api-key |
 | k8s&#8209;registry&#8209;namespace | Container registry namespace. | [k8s-region, cf-region, cr-region, kp-region, sm-region] |
 | kp-region | Key Protect region. | *api-key |
-| kp-instance | Key Protect instance | [k8s-region, cf-region, cr-region, kp-region, sm-region], resource-group |
+| kp-instance | Key Protect service instance. | [k8s-region, cf-region, cr-region, kp-region, sm-region], resource-group |
 | sm-region | Secrets Manager region. | *api-key |
-| sm-instance | Secrets Manager instance | [k8s-region, cf-region, cr-region, kp-region, sm-region], resource-group |
+| sm-instance | Secrets Manager service instance. | [k8s-region, cf-region, cr-region, kp-region, sm-region], resource-group |
 | appconfig-region | AppConfig region. | *api-key |
 | appconfig-instance | AppConfig instance.| appconfig-region, resource-group |
 | vsi-region | Virtual Server Instance region. | *api-key |
-| vsi-instance | Virtual Server Instance | vsi-region |
+| vsi-instance | Virtual Server Instance. | vsi-region |
 | tc-region | Toolchain region. | *api-key |
-| tc-instance | Toolchain instance | *api-key, *tc-region, *resource-group |
+| tc-instance | Toolchain service instance. | *api-key, *tc-region, *resource-group |
 | integration-name | Placeholder for the integration name which can act as an input param to other `v-types`. | None |
-| intergation-status | The status of a Key Protect or Secrets Manager service instance. Should only be rendered with the `status` control. | resource-group, [kp-region, sm-region], [kp-instance, sm-instance], integration-name |
+| intergation-status | The status of a Key Protect or Secrets Manager service instance. Should only be used with the `status` control. | resource-group, [kp-region, sm-region], [kp-instance, sm-instance], integration-name |
 | private-worker-queue-id | A private worker queue identifier. | service-id-api-key |
 
 `*` = optional  
