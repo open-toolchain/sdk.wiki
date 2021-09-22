@@ -64,13 +64,18 @@ The section lists the various v-types and the input `params` that each one requi
 | sm-instance | Secrets Manager service instance. | [k8s-region, cf-region, cr-region, kp-region, sm-region], resource-group |
 | appconfig-region | AppConfig region. | *api-key |
 | appconfig-instance | AppConfig instance.| appconfig-region, resource-group |
-| vsi-region | Virtual Server Instance region. | *api-key |
-| vsi-instance | Virtual Server Instance. | vsi-region |
+| vpc-region | Virtual Private Cloud region. | *api-key |
+| vpc-name | Virtual Private Cloud name. | vpc-region |
+| vpc-instance-group | Virtual Private Cloud instance group. | vpc-name |
+| vsi-instance | Virtual Server Instance. | vpc-name |
+| alb-instance | Application Load Balancer instance. | vpc-region |
+| alb-pool | Application Load Balancer pool. | alb-instance |
 | tc-region | Toolchain region. | *api-key |
 | tc-instance | Toolchain service instance. | *api-key, *tc-region, *resource-group |
 | integration-name | Placeholder for the integration name which can act as an input param to other `v-types`. | None |
 | intergation-status | The status of a Key Protect or Secrets Manager service instance. Should only be used with the `status` control. | resource-group, [kp-region, sm-region], [kp-instance, sm-instance], integration-name |
 | private-worker-queue-id | A private worker queue identifier. | service-id-api-key |
+| gpg-private-key | Used to validate a GPG key. | None |
 
 `*` = optional  
 `[a,b,c]` = any combination of `a`, `b` or `c` but a `param` definition should only contain one `region` type. 
