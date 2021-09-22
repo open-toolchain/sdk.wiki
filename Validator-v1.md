@@ -77,7 +77,7 @@ The section lists the various v-types and the input `params` that each one requi
 | private-worker-queue-id | A private worker queue identifier. | service-id-api-key |
 | gpg-private-key | Used to validate a GPG key. | None |
 
-`*` = optional  
+`*a` = `a` is optional.  
 `[a,b,c]` = any combination of `a`, `b` or `c` but a `param` definition should only contain one `region` type. 
 
 ## Example
