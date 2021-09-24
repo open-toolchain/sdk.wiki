@@ -109,7 +109,7 @@ You'll create a "Develop a Kubernetes app" toolchain. For this task, you need yo
 
 Start the toolchain configuration by clicking **Create toolchain** button.
 
-[![Create toolchain](images/create_toolchain_button.png "Create toolchain")](https://cloud.ibm.com/devops/setup/deploy?repository=https://github.ibm.com/open-toolchain/secure-app-toolchain&env_id=ibm:yp:us-south){: external}
+[![Create toolchain](https://github.com/open-toolchain/sdk/blob/master/images/deplpyment_strategies/create_toolchain_button.png "Create toolchain")](https://cloud.ibm.com/devops/setup/deploy?repository=https://github.ibm.com/open-toolchain/secure-app-toolchain&env_id=ibm:yp:us-south)
 
 ## Set up the toolchain name and region
 {: #cd-ci-toolchain-name-region}
