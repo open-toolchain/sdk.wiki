@@ -243,6 +243,7 @@ In this strategy, the deployment happens without any downtime by incrementally u
 Rollback requires redeploying the previous release, which may not be immediate.
 
 The app url can be found under `perform deployment` step of the CD pipeline.
+
 ![app url rolling](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/app_url_rolling.png)
 
 ### [Exploring Blue-Green deployment](https://github.com/open-toolchain/sdk/wiki/Understanding-the-deployment-strategies#blue-green-deployment)
@@ -250,12 +251,12 @@ The app url can be found under `perform deployment` step of the CD pipeline.
 In this deployment strategy, you can leverage two permanent production environments (blue and green) with only one receiving traffic at any time. Deploy the new release to the idle environment, then switch all traffic to it with no downtime.
 For rapid rollback, simply switch all traffic back to the other environment that remained unchanged.
 
-The CD pipeline offers three triggers for the rolling deployment.
-You can start a CD pipeline in either of the following ways:
-* Trigger the CD pipeline manually.
-* Automatically after every `Merge` action in Inventory Repository. After the merge, you must manually trigger the run of CD Pipeline. A GRIT trigger is set up to trigger automatic CD Pipeline, but is disabled by default and can be enabled after the first promotion.
+The CD pipeline offers three triggers for the blue-green deployment.
 
-The third trigger is provided for a switch between blue and green deployment for an automated and faster rollback.
+* You can start a CD pipeline in either of the following ways:
+  * Trigger the CD pipeline manually.
+  * Automatically after every `Merge` action in Inventory Repository. After the merge, you must manually trigger the run of CD Pipeline. A GRIT trigger is set up to trigger automatic CD Pipeline, but is disabled by default and can be enabled after the first promotion.
+* The third trigger is provided for a switch between blue and green deployment for an automated and faster rollback.
 
 ![CD Pipeline triggers for rolling deployment](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/cd_pipeline_triggers_blue-green.png)
 
