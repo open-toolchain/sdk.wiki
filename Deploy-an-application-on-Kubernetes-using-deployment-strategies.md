@@ -56,7 +56,7 @@ You'll create a "Develop a Kubernetes app" toolchain. For this task, you need yo
 
 Start the toolchain configuration by clicking **Create toolchain** button.
 
-[![Create toolchain](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/create_toolchain_button.png "Create toolchain")](https://cloud.ibm.com/devops/setup/deploy?repository=https://github.ibm.com/open-toolchain/secure-app-toolchain&env_id=ibm:yp:us-south)
+[![Create toolchain](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/setup/create_toolchain_button.png "Create toolchain")](https://cloud.ibm.com/devops/setup/deploy?repository=https://github.ibm.com/open-toolchain/secure-app-toolchain&env_id=ibm:yp:us-south)
 
 ## Set up the toolchain name and region
 
@@ -64,14 +64,14 @@ Review the default information for the toolchain settings. The toolchain's name 
 
 **Note**: The toolchain region can differ from cluster and registry region.
 
-![Kubernetes secure app toolchain name and region](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/ds_kub_setup_name_region.png)
+![Kubernetes secure app toolchain name and region](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/setup/name_region.png)
 
 ## Select the Deployment Strategy
 
 The toolchain creates Continuous Deployment Pipeline to deploy the application docker image on IBM Kubernetes Services. Select from one of the deployment strategies Rolling or Blue-Green or  Canary. Based on your selection you will have to provide adidtional details to the deployment target step.
 Following example shows Rolling deployment strategy as an example.
 
-![Kubernetes secure app select deployment strategies](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/ds_kub_setup_ds-selection_rolling.png)
+![Kubernetes secure app select deployment strategies](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/setup/ds-selection_rolling.png)
 
 ## Set up tool integrations
 
@@ -88,16 +88,16 @@ The toolchain template provides [a sample NodeJS](https://us-south.git.cloud.ibm
 
 By default, the application repository template will be cloned to your Git Repo and Issue Tracking organization. To change the organization, enable **Advanced options**, and edit the **Repository owner** field.
 
-![Kubernetes secure app repository](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/ds_kub_setup_app_repo.png)
+![Kubernetes secure app repository](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/setup/app_repo.png)
 
 ### Inventory
 
 The inventory repository records details of artifacts that are built by the CI toolchains.
-You can choose to either create a new inventory repository, which will be a clone of the [inventory repository template](https://us-south.git.cloud.ibm.com/open-toolchain/compliance-inventory){:external}, or use an existing inventory repository that you are sharing between toolchains.
+You can choose to either create a new inventory repository, which will be a clone of the [inventory repository template](https://us-south.git.cloud.ibm.com/open-toolchain/compliance-inventory), or use an existing inventory repository that you are sharing between toolchains.
 
 By default, the inventory repository template will be cloned to your Git Repo and Issue Tracking organization. To change the organization, enable **Advanced options**, and edit the **Repository owner** field.
 
-![Kubernetes secure app inventory repository](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/ds_kub_setup_inventory_repo.png)
+![Kubernetes secure app inventory repository](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/setup/inventory_repo.png)
 
 ## Secrets
 
@@ -107,12 +107,12 @@ With {{site.data.keyword.cloud_notm}}, you can choose from various secrets manag
 
 This tutorial uses IBM Secrets Manager as the vault for secrets.
 
-![Kubernetes secure app Secretes options](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/ds_kub_setup_secrets.png)
+![Kubernetes secure app Secretes options](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/setup/secrets.png)
 
 
 Use [IBM Secrets Manager](/docs/secrets-manager?topic=secrets-manager-getting-started) to securely store and apply secrets like API keys, Image Signature, or HashiCorp credentials that are part of your toolchain.
 
-![Kubernetes secure app Secretes options](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/ds_kub_setup_sm.png)
+![Kubernetes secure app Secretes options](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/setup/secret-manager.png)
 
 Refer the details for [IBM Key Protect](docs/devsecops?topic=devsecops-cd-devsecops-tekton-ci-compliance#cd-devsecops-key-protect-ci) or [HashiCorp](/docs/devsecops?topic=devsecops-cd-devsecops-tekton-ci-compliance#cd-devsecops-vault-ci) vault for managing your secrets in case you plan to use either of them instead of Secrets Manager
 
@@ -139,7 +139,7 @@ Using the API key that is either created, retrieved from a vault, or manually en
 The deployment is carried out as per the deployment strategy you have selected earlier in **Select Deployment Strategy** step of the guided setup.
 The snapshot below shows the details if you would have selected **Rolling** or **Blue-Green**
 
-![Kubernetes secure app deployment target details for Rolling or Blue-Green](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/ds_kub_setup_dep_target_rolling_bluegreen.png)
+![Kubernetes secure app deployment target details for Rolling or Blue-Green](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/setup/dep_target_rolling_bluegreen.png)
 
 In case you chose **Canary** in **Select Deployment Strategy** step of the guided setup, there are additional details needed in the **Deployment Target** step of the guided setup.
 
@@ -150,7 +150,7 @@ Defines how much amount of traffic needs to be redirected to new release of Cana
 * **Canary step interval:**
 Defines interval time between each Canary test to move to the new release of Canary deployment.
 
-![Kubernetes secure app deployment target details for Canary](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/ds_kub_setup_dep_target_canary.png)
+![Kubernetes secure app deployment target details for Canary](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/setup/dep_target_canary.png)
 
 ## Optional tools
 
@@ -163,7 +163,7 @@ No additional configuration is needed to use this tool.
 
 [IBM Cloud DevOps Insights](/docs/ContinuousDelivery?topic=ContinuousDelivery-di_working) is included in the created toolchain. You do not need to provide any configuration steps for DevOps Insights, the CI pipeline will automatically use the insights instance included in the toolchain.  DevOps Insights aggregates code, test, build, and deployment data to provide visibility into the velocity and quality of all your teams and releases.
 
-![Kubernetes secure app Optional tools](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/ds_kub_setup_optional.png)
+![Kubernetes secure app Optional tools](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/setup/optional.png)
 
 
 ## Create the toolchain
@@ -173,7 +173,7 @@ On the Summary page, click **Create**, and wait for the toolchain to be created.
 **TIP**: The individual toolchain integrations can be configured also after the pipeline is created.
 
 
-![Kubernetes secure app toolchain Summary](https://github.com/open-toolchain/sdk/blob/master/deployment_strategies/images/deployment_strategies/ds_kub_setup_summary.png)
+![Kubernetes secure app toolchain Summary](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/setup/summary.png)
 
 ## Raising a pull request
 
