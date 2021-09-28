@@ -103,7 +103,7 @@ By default, the inventory repository template will be cloned to your Git Repo an
 
 Several tools in this toolchain require secrets to access privileged resources. An IBM Cloud API key is an example of such a secret. All secrets should be stored securely in a secrets vault and then referenced as required by the toolchain.
 
-With IBM Cloud, you can choose from various secrets management and data protection offerings that help you to protect your sensitive data and centralize your secret. The Secrets step allows you to specify which secret vault integrations are added to your toolchain. Use the provided toggles to add or remove the vault integrations that you require as explained in [Managing IBM Cloud secrets](https://cloud.ibm.com/docs/secrets-manager?topic=secrets-manager-manage-secrets-ibm-cloud). This documentation gives you information on prerequisites and how to use a list of prescribed secret names that are otherwise known as hints. By using hints in a template, a toolchain can be automatically populated with preconfigured secrets without any need to manually select them from various vault integrations that are attached to the toolchain.
+With IBM Cloud, you can choose from various secrets management and data protection offerings that help you to protect your sensitive data and centralize your secret. The Secrets step allows you to specify which secret vault integrations are added to your toolchain. Use the provided toggles to add or remove the vault integrations that you require as explained in [Managing IBM Cloud secrets](https://cloud.ibm.com/docs/secrets-manager?topic=secrets-manager-manage-secrets-ibm-cloud). This documentation gives you information on prerequisites and how to use a list of prescribed secret names that are otherwise known as hints. By using hints in a template, a toolchain can be automatically populated with preconfigured secrets without any need to manually select them from various vault integrations that are attached to the toolchain.
 
 This tutorial uses IBM Secrets Manager as the vault for secrets.
 
@@ -175,10 +175,56 @@ On the Summary page, click **Create**, and wait for the toolchain to be created.
 
 ![Kubernetes secure app toolchain Summary](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/setup/summary.png)
 
-## Raising a pull request
+## Exploring the toolchain
+The created toolchain will look like this:
 
+![toolchain created](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/toolchain_created.png)
 
-## Continuous Integration pipeline
+It contains three pipelines:
+
+    **PR**: triggers when a new PR is submitted in the app repository
+    **CI**: manually run or triggers when a PR is merged to master in the app repository
+    **CD**: manually run or triggers when a commit is pushed to the master branch in the inventory repository
+
+The triggers for CD pipeine may differ based on the deployment strategy selected.
+
+### Run the PR and CI Pipeline
+{: #devsecops-ci-toolchain-pr-pipeline-run}
+
+To start the PR pipeline, you should create a merge request in your application repository. To achieve this, do the following:
+1. On the CI toolchain page, click the application repository tile. By default it gets created with a name compliance-app-<timestamp>
+1. Create a branch from master
+1. Update some code like in app or readme file and Save changes.
+1. Submit merge request.
+1. Back on the toolchain page, click the `pr-pipeline` tile. Observe: the PR pipeline has been initiated.
+
+The corresponding Merge Request in your application repository will be in "Pending" state until all the stages of PR Pipeline finish successfully.
+
+After the PR Pipeline run is successful, you can click it to explore numerous steps completed.
+
+![PR pipeline successful](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/pr_pipeline_success.png)
+
+1. Navigate back to the merge request.
+1. Merge the request so that your changes are copied to the master branch of your application repository: the CI pipeline is automatically triggered.
+1. On the CI toolchain page, click the `ci-pipeline` tile.
+1. Observe: a pipeline-run is running. Wait for the pipeline-run to complete.
+
+After the CI Pipeline run is successful, you can click it to explore the completed steps.
+
+![CI pipeline successful](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/ci_pipeline_success.png)
+
+In the secure app development world, shift left is a practice referred to preventing and finding issues like defects, security vulnerabilities and performing compliance checks early in the software delivery process.
+
+* Checks that can be run on the code/repository itself and do not need the built image, should be run as early as possible to prevent non-compliant code from being merged to master branch of repository. Evidence is not collected from the PR pipeline, its goal is to shift compliance checks, as far left as possible.
+* All checks are done every pipeline run, even if a previous check fails, the pipeline progresses to the next one. To evaluate if you have any failures in your run, you need to check the final step of your pipeline, which has a pipeline evaluator.
+
+Results from of unit tests run, vlenrability scans, app images built are stored in the inventory repository, that was provided during toolchain setup.
+
+These reulsts are also published to the DevOps Insights instance inside the toolchain. You can navigate to it by clicking the DevOps Insights toolcard in the toolchain. You can review the collected evidence on the Quality Dashboard page.
+
+![Toolchain CI results](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/ci_test_results_DOI.png)
+
+**Note**: To evaluate if you have any failures in your pipeline run, you need to check the final step of your pipeline, which has a pipeline evaluator.
 
 
 ## Exploring the deployment strategies
@@ -204,5 +250,4 @@ Get help fast directly from the IBM Cloud Continuous Delivery development teams 
 For more support options, see [Getting help and support for Continuous Delivery](https://cloud.ibm.com/docs/ContinuousDelivery?topic=ContinuousDelivery-cd_support).
 
 ## Next steps
-
 
