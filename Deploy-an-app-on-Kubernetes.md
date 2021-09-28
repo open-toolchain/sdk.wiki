@@ -1,19 +1,9 @@
-<! --
-# Deploy an app on Kubernetes
-{: #tutorial-cd-kubernetes}
-{: toc-content-type="tutorial"}
-{: toc-services="apps, openshift, containers, ContinuousDelivery"}
-{: toc-completion-time="30m"}
--->
-
 Use this tutorial to understand creation of an open toolchain using different deployment strategies, how they are implemented in IBM Cloud Continuous Delivery service and how to develop and deploy a simple web app using them. This tutorial talks about deployment strategies with Kubernetes as the deployment target. The toolchain implements standard DevOps practices like code scanning, acceptance tests, git repo, CI and CD capabilities.
 After you create the cluster and the toolchain, you change your app's code and push the change to the Git Repos and Issue Tracking repository (repo). When you push changes to your repo, the Tekton-based delivery pipeline automatically builds and deploys the code.
 
-{: shortdesc}
-
 
 ## Overview
-{: #cd-tutorial-overview}
+
 [Tekton](https://www.ibm.com/cloud/blog/tekton-a-modern-approach-to-continuous-delivery) is an open-source, vendor-neutral, Kubernetes-native framework that you can use to build, test, and deploy apps. Tekton provides a set of shared components for building [continuous integration](https://www.ibm.com/garage/method/practices/code/practice_continuous_integration/) and [continuous delivery](https://www.ibm.com/garage/method/practices/deliver/practice_continuous_delivery/) (CICD) systems. As an open-source project, Tekton is managed by the [Continuous Delivery Foundation](https://cd.foundation/) (CDF). The goal is to modernize continuous delivery by providing industry specifications for pipelines, workflows, and other building blocks. With Tekton, you can build, test, and deploy across cloud providers or on-premises systems by abstracting the underlying implementation details. Tekton pipelines are built into [IBM Cloud Continuous Delivery](https://www.ibm.com/cloud/blog/announcements/build-and-deliver-using-tekton-enabled-pipelines).
 Read more about the [IBM Cloud Kubernetes Service](https://www.ibm.com/garage/method/practices/run/tool_ibm_container).
 
@@ -25,10 +15,9 @@ Standard plan gives you ability to access your app via DNS name, whereas in the 
 Please refer to [Understanding the deployment strategies](https://github.com/open-toolchain/sdk/wiki/Understanding-the-deployment-strategies) to know more about the deployment strategies currently implemented with IBM Cloud.
 
 ## Before you begin
-{: #cd-tutorial-prereqs}
 
 To set up the prerequisites for your toolchains, follow these steps:
-1. Set up an [{{site.data.keyword.cloud_notm}} account](https://{DomainName}/registration){: external}. Depending on your {{site.data.keyword.cloud_notm}} account type, access to certain resources might be limited. Depending on your account plan limits, certain capabilities that are required by some of the deployment staretgies might not be available. For more information, see [Setting up your {{site.data.keyword.cloud_notm}} account](/docs/account?topic=account-account-getting-started) and [Upgrading your account](/docs/account?topic=account-upgrading-account).
+1. Set up an [{{site.data.keyword.cloud_notm}} account](https://{DomainName}/registration). Depending on your {{site.data.keyword.cloud_notm}} account type, access to certain resources might be limited. Depending on your account plan limits, certain capabilities that are required by some of the deployment staretgies might not be available. For more information, see [Setting up your {{site.data.keyword.cloud_notm}} account](/docs/account?topic=account-account-getting-started) and [Upgrading your account](/docs/account?topic=account-upgrading-account).
 1. You need a [Kubernetes cluster](/docs/containers?topic=containers-getting-started#vpc-gen2-gs) and an API key. You can create them by using either the UI or the CLI. The cluster might take some time to provision. As the cluster is created, it progresses through these stages: Deploying, Pending, and Ready. [Learn more](/docs/containers?topic=containers-clusters). Rolling and Blue/green deployments can be tried on a lite plan but for Canary, you must create a Kubernetes cluster with standard plan.
 1. You will need an instance of [Continuous Delivery](/docs/ContinuousDelivery?topic=ContinuousDelivery-getting-started) service.
 1. **Optional**. Store all of the secrets in a secrets management vault and manage them centrally from a single location. [Managing IBM Cloud secrets](/docs/secrets-manager?topic=secrets-manager-manage-secrets-ibm-cloud) can help you to choose from various secrets management and data protection offerings. If you don't already have an instance of the secrets management vault provider of your choice, create one.
@@ -58,13 +47,10 @@ Some steps include an **Advanced Options** toggle. These steps by default presen
 
 After all the steps are successfully completed, you create the toolchain by clicking **Create** on the Summary step.
 
-You can always go back to previous or explore the next steps in the guided installer. The toolchain installer retains all the configuration settings from the successive steps.
-{: tip}
+**TIP**: You can always go back to previous or explore the next steps in the guided installer. The toolchain installer retains all the configuration settings from the successive steps.
 
 
 ## Start the toolchain setup
-{: #cd-ci-toolchain-create-options}
-{: step}
 
 You'll create a "Develop a Kubernetes app" toolchain. For this task, you need your API key and Kubernetes cluster name.
 
@@ -73,19 +59,14 @@ Start the toolchain configuration by clicking **Create toolchain** button.
 [![Create toolchain](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/create_toolchain_button.png "Create toolchain")](https://cloud.ibm.com/devops/setup/deploy?repository=https://github.ibm.com/open-toolchain/secure-app-toolchain&env_id=ibm:yp:us-south)
 
 ## Set up the toolchain name and region
-{: #cd-ci-toolchain-name-region}
-{: step}
 
 Review the default information for the toolchain settings. The toolchain's name identifies it in {{site.data.keyword.cloud_notm}}. Make sure that the toolchain's name is unique within your toolchains for the same region and resource group in {{site.data.keyword.cloud_notm}}.
 
-The toolchain region can differ from cluster and registry region.
-{: note}
+**Note**: The toolchain region can differ from cluster and registry region.
 
 ![Kubernetes secure app toolchain name and region](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/ds_kub_setup_name_region.png)
 
 ## Select the Deployment Strategy
-{: #cd-ci-toolchain-select-strategy}
-{: step}
 
 The toolchain creates Continuous Deployment Pipeline to deploy the application docker image on IBM Kubernetes Services. Select from one of the deployment strategies Rolling or Blue-Green or  Canary. Based on your selection you will have to provide adidtional details to the deployment target step.
 Following example shows Rolling deployment strategy as an example.
@@ -93,13 +74,10 @@ Following example shows Rolling deployment strategy as an example.
 ![Kubernetes secure app select deployment strategies](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/ds_kub_setup_ds-selection_rolling.png)
 
 ## Set up tool integrations
-{: #cd-ci-toolchain-tool-integrations}
-{: step}
 
 Multiple repositories must be configured during the guided setup, as described in the next sections.
 
 ### Application
-{: #cd-ci-tool-integration-application}
 
 The Application step that refers to the application source code repository is shown in the following image. The recommended options are displayed by default, but you can click the **Advanced Options** toggle to see all of the configuration options available for the underlying Git integration. The default behavior of the toolchain is to `Use default sample` that clones the sample application as IBM hosted GRIT Repository.
 You can change the name of the application repository.
@@ -113,7 +91,6 @@ By default, the application repository template will be cloned to your Git Repo 
 ![Kubernetes secure app repository](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/ds_kub_setup_app_repo.png)
 
 ### Inventory
-{: #cd-ci-tool-integration-inventory}
 
 The inventory repository records details of artifacts that are built by the CI toolchains.
 You can choose to either create a new inventory repository, which will be a clone of the [inventory repository template](https://us-south.git.cloud.ibm.com/open-toolchain/compliance-inventory){:external}, or use an existing inventory repository that you are sharing between toolchains.
@@ -123,8 +100,6 @@ By default, the inventory repository template will be cloned to your Git Repo an
 ![Kubernetes secure app inventory repository](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/ds_kub_setup_inventory_repo.png)
 
 ## Secrets
-{: #cd-ci-tool-integration-secrets}
-{: step}
 
 Several tools in this toolchain require secrets to access privileged resources. An {{site.data.keyword.cloud_notm}} API key is an example of such a secret. All secrets should be stored securely in a secrets vault and then referenced as required by the toolchain.
 
@@ -142,8 +117,6 @@ Use [IBM Secrets Manager](/docs/secrets-manager?topic=secrets-manager-getting-st
 Refer the details for [IBM Key Protect](docs/devsecops?topic=devsecops-cd-devsecops-tekton-ci-compliance#cd-devsecops-key-protect-ci) or [HashiCorp](/docs/devsecops?topic=devsecops-cd-devsecops-tekton-ci-compliance#cd-devsecops-vault-ci) vault for managing your secrets in case you plan to use either of them instead of Secrets Manager
 
 ## Deployment Target
-{: #cd-ci-deployment-target}
-{: step}
 
 Configure the target Kubernetes cluster where the application will be deployed. Once the application passes the build, test and scan phase the pipeline deploys the built application image to target Kubernetes cluster. This deployment is then ready for acceptance test or integration test.
 
@@ -160,8 +133,8 @@ Using the API key that is either created, retrieved from a vault, or manually en
   * A new key can be created from here by clicking the **New +**.
   * Generate a new api-key if you don’t have one or copy an existing key to the field.
 
-The newly generated API key can be immediately saved to an existing secret vault of your choice.
-{: tip}
+**TIP**: The newly generated API key can be immediately saved to an existing secret vault of your choice.
+
 
 The deployment is carried out as per the deployment strategy you have selected earlier in **Select Deployment Strategy** step of the guided setup.
 The snapshot below shows the details if you would have selected **Rolling** or **Blue-Green**
@@ -180,8 +153,6 @@ Defines interval time between each Canary test to move to the new release of Can
 ![Kubernetes secure app deployment target details for Canary](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/ds_kub_setup_dep_target_canary.png)
 
 ## Optional tools
-{: #cd-ci-optional tools}
-{: step}
 
 **Orion WebIDE**
 
@@ -196,53 +167,39 @@ No additional configuration is needed to use this tool.
 
 
 ## Create the toolchain
-{: #cd-ci-toolchain-summary}
-{: step}
 
 On the Summary page, click **Create**, and wait for the toolchain to be created.
 
-The individual toolchain integrations can be configured also after the pipeline is created.
-{: tip}
+**TIP**: The individual toolchain integrations can be configured also after the pipeline is created.
+
 
 ![Kubernetes secure app toolchain Summary](https://github.com/open-toolchain/sdk/blob/master/deployment_strategies/images/deployment_strategies/ds_kub_setup_summary.png)
 
 ## Raising a pull request
-{: #cd-ci-pull-request}
-{: step}
 
 
 ## Continuous Integration pipeline
-{: #cd-ci-ci-pipeline}
-{: step}
 
 
 ## Exploring the deployment strategies
-{: #cd-ci-exploring_deployment}
-{: step}
 
 ### Exploring the Rolling deployment
-{: #cd-ci-exploring_rolling}
 
 ### Exploring Blue-Green deployment
-{: #cd-ci-blue-green}
 
 
 ### Exploring Canary release
-{: #cd-ci-canary}
-
 
 
 ## Related content
-{: #cd-related-content}
 
 * [Getting started with clusters](/docs/containers?topic=containers-getting-started)
-* [Getting started with toolchains](https://cloud.ibm.com/devops/getting-started){: external}
+* [Getting started with toolchains](https://cloud.ibm.com/devops/getting-started)
 * [Getting started with Continuous Delivery](/docs/ContinuousDelivery?topic=ContinuousDelivery-getting-started)
 
 ## Looking for help?
-{: #cd-tutorial-help}
 
-Get help fast directly from the {{site.data.keyword.cloud_notm}} {{site.data.keyword.contdelivery_short}} development teams by joining us on [Slack](https://ic-devops-slack-invite.us-south.devops.cloud.ibm.com/){: external}.
+Get help fast directly from the {{site.data.keyword.cloud_notm}} {{site.data.keyword.contdelivery_short}} development teams by joining us on [Slack](https://ic-devops-slack-invite.us-south.devops.cloud.ibm.com/).
 
 For more support options, see [Getting help and support for {{site.data.keyword.contdelivery_short}}](/docs/ContinuousDelivery?topic=ContinuousDelivery-cd_support).
 
