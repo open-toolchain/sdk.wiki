@@ -204,5 +204,5 @@ Get help fast directly from the {{site.data.keyword.cloud_notm}} {{site.data.key
 For more support options, see [Getting help and support for {{site.data.keyword.contdelivery_short}}](/docs/ContinuousDelivery?topic=ContinuousDelivery-cd_support).
 
 ## Next steps
-{: #tutorial-cd-devsecops-next}
+
 
