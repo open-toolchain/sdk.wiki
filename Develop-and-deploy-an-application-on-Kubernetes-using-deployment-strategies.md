@@ -17,7 +17,7 @@ Please refer to [Understanding the deployment strategies](https://github.com/ope
 ## Before you begin
 
 To set up the prerequisites for your toolchains, follow these steps:
-1. Set up an [IBM Cloud account](https://cloud.ibm.com/registration). Depending on your IBM Cloud account type, access to certain resources might be limited. Depending on your account plan limits, certain capabilities that are required by some of the deployment staretgies might not be available. For more information, see [Setting up your IBM Cloud account](https://cloud.ibm.com/docs/account?topic=account-account-getting-started) and [Upgrading your account](https://cloud.ibm.com/docs/account?topic=account-upgrading-account).
+1. Set up an [IBM Cloud account](https://cloud.ibm.com/registration). Depending on your IBM Cloud account type, access to certain resources might be limited. Depending on your account plan limits, certain capabilities that are required by some of the deployment strategies might not be available. For more information, see [Setting up your IBM Cloud account](https://cloud.ibm.com/docs/account?topic=account-account-getting-started) and [Upgrading your account](https://cloud.ibm.com/docs/account?topic=account-upgrading-account).
 1. You need a [Kubernetes cluster](https://cloud.ibm.com/docs/containers?topic=containers-getting-started#vpc-gen2-gs) and an API key. You can create them by using either the UI or the CLI. The cluster might take some time to provision. As the cluster is created, it progresses through these stages: Deploying, Pending, and Ready. [Learn more](https://cloud.ibm.com/docs/containers?topic=containers-clusters). Rolling and Blue/green deployments can be tried on a lite plan but for Canary, you must create a Kubernetes cluster with standard plan.
 1. You will need an instance of [Continuous Delivery](https://cloud.ibm.com/docs/ContinuousDelivery?topic=ContinuousDelivery-getting-started) service.
 1. **Optional**. Store all of the secrets in a secrets management vault and manage them centrally from a single location. [Managing IBM Cloud secrets](https://cloud.ibm.com/docs/secrets-manager?topic=secrets-manager-manage-secrets-ibm-cloud) can help you to choose from various secrets management and data protection offerings. If you don't already have an instance of the secrets management vault provider of your choice, create one.
@@ -187,7 +187,7 @@ It contains three pipelines:
 
 * **Pull Request (PR) Pipeline:** This pipeline is triggered when a merge or pull request is created in the Application Source Code Repository. Typically, this request is manually created by the application source code developer to merge changes from their development branch to the master branch or any other branch. The PR Pipeline runs the Unit Test and Static Scans on the Application Source Code.
 * **Continuous Integration (CI) Pipeline:** This pipeline is triggered when a change is merged to the master branch of the Application Source Code repository. The CI Pipeline runs the Unit Test, Code Coverage, Static Scans on the Application Source Code, CIS check, and Bill Of Materials (BOM) check. The CI Pipeline also generates the binary build artifact and uploads them to the IBM Container Registry as configured in the toolchain. And the CI Pipeline generates the metadata of the build artifacts and stores it in the Inventory repository. 
-* **Continuous Deployment (CD) Pipeline:** The CD Pipeline is responsible for deployment of the build artifacts to the deployment environment. The pipeline verifies the successful deployment of the application by running the health check. This pipeline must be manually triggered after successful completion of CI PIpeline. Depending on the deployment strategy selected, more triggers are added to the CD Pipeline.
+* **Continuous Deployment (CD) Pipeline:** The CD Pipeline is responsible for deployment of the build artifacts to the deployment environment. The pipeline verifies the successful deployment of the application by running the health check. This pipeline must be manually triggered after successful completion of CI Pipeline. Depending on the deployment strategy selected, more triggers are added to the CD Pipeline.
 
 
 ### Run the PR and CI Pipeline
@@ -220,20 +220,44 @@ In the secure app development world, shift left is a practice referred to preven
 * Checks that can be run on the code/repository itself and do not need the built image, should be run as early as possible to prevent non-compliant code from being merged to master branch of repository. Evidence is not collected from the PR pipeline, its goal is to shift compliance checks, as far left as possible.
 * All checks are done every pipeline run, even if a previous check fails, the pipeline progresses to the next one. To evaluate if you have any failures in your run, you need to check the final step of your pipeline, which has a pipeline evaluator.
 
-Results from of unit tests run, vlenrability scans, app images built are stored in the inventory repository, that was provided during toolchain setup.
-
-These reulsts are also published to the DevOps Insights instance inside the toolchain. You can navigate to it by clicking the DevOps Insights toolcard in the toolchain. You can review the collected evidence on the Quality Dashboard page.
+Results from of unit tests run, vulnerability scans are published to the DevOps Insights instance inside the toolchain. You can navigate to it by clicking the DevOps Insights toolcard in the toolchain. You can review the collected evidence on the Quality Dashboard page.
 
 ![Toolchain CI results](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/ci_test_results_DOI.png)
 
 **Note**: To evaluate if you have any failures in your pipeline run, you need to check the final step of your pipeline, which has a pipeline evaluator.
 
+### Exploring the CD pipeline
 
-## Exploring the deployment strategies
+The PR and CI Pipeline are common across all the deployment strategies. The CD Pipeline design and implementation changes based on the deployment strategy selected earlier.
 
-### Exploring the Rolling deployment
+### [Exploring the Rolling deployment](https://github.com/open-toolchain/sdk/wiki/Understanding-the-deployment-strategies#rolling-update)
 
-### Exploring Blue-Green deployment
+The CD pipeline offers two triggers for the rolling deployment.
+You can start a CD pipeline in either of the following ways:
+* Trigger the CD pipeline manually.
+* Automatically after every `Merge` action in Inventory Repository. After the merge, you must manually trigger the run of CD Pipeline. A GRIT trigger is set up to trigger automatic CD Pipeline, but is disabled by default and can be enabled after the first promotion.
+
+![CD Pipeline triggers for rolling deployment](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/cd_pipeline_triggers_rolling.png)
+
+In this strategy, the deployment happens without any downtime by incrementally updating all production instances with new version of the software.
+Rollback requires redeploying the previous release, which may not be immediate.
+
+The app url can be found under `perform deployment` step of the CD pipeline.
+![app url rolling](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/app_url_rolling.png)
+
+### [Exploring Blue-Green deployment](https://github.com/open-toolchain/sdk/wiki/Understanding-the-deployment-strategies#blue-green-deployment)
+
+In this deployment strategy, you can leverage two permanent production environments (blue and green) with only one receiving traffic at any time. Deploy the new release to the idle environment, then switch all traffic to it with no downtime.
+For rapid rollback, simply switch all traffic back to the other environment that remained unchanged.
+
+The CD pipeline offers three triggers for the rolling deployment.
+You can start a CD pipeline in either of the following ways:
+* Trigger the CD pipeline manually.
+* Automatically after every `Merge` action in Inventory Repository. After the merge, you must manually trigger the run of CD Pipeline. A GRIT trigger is set up to trigger automatic CD Pipeline, but is disabled by default and can be enabled after the first promotion.
+
+The third trigger is provided for a switch between blue and green deployment for an automated and faster rollback.
+
+![CD Pipeline triggers for rolling deployment](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/cd_pipeline_triggers_blue-green.png)
 
 
 ### Exploring Canary release
@@ -252,5 +276,4 @@ Get help fast directly from the IBM Cloud Continuous Delivery development teams 
 For more support options, see [Getting help and support for Continuous Delivery](https://cloud.ibm.com/docs/ContinuousDelivery?topic=ContinuousDelivery-cd_support).
 
 ## Next steps
-
 
