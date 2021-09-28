@@ -37,13 +37,13 @@ Any of the methods in this tutorial takes you to the guided setup experience. Yo
 
 A progress indicator shows the steps to complete the configuration. You can use the progress indicator to navigate to a previous step with a mouse click. The configuration options for the current step are displayed in the main area of the page.
 
-![Guided setup to create the toolchain](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/ds_kub_setup_welcome.png)
+![Guided setup to create the toolchain](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/setup/welcome.png)
 
 To advance to the next step, click **Continue**. You can advance to the next step only when the configuration for the current step is complete and valid. You can navigate to the previous step by clicking **Back**.
 
 Some steps include an **Advanced Options** toggle. These steps by default present you with the minimum recommended configuration needed. However, advanced users that need finer grained control can click the **Advanced Options** toggle to reveal all options for the underlying integration.
 
-![Setup Advanced options toggle](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/ds_kub_setup_advacned_options.png)
+![Setup Advanced options toggle](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/setup/advacned_options.png)
 
 After all the steps are successfully completed, you create the toolchain by clicking **Create** on the Summary step.
 
@@ -180,13 +180,15 @@ The created toolchain will look like this:
 
 ![toolchain created](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/toolchain_created.png)
 
+
+### Understanding the pipelines
+
 It contains three pipelines:
 
-    **PR**: triggers when a new PR is submitted in the app repository
-    **CI**: manually run or triggers when a PR is merged to master in the app repository
-    **CD**: manually run or triggers when a commit is pushed to the master branch in the inventory repository
+* **Pull Request (PR) Pipeline:** This pipeline is triggered when a merge or pull request is created in the Application Source Code Repository. Typically, this request is manually created by the application source code developer to merge changes from their development branch to the master branch or any other branch. The PR Pipeline runs the Unit Test and Static Scans on the Application Source Code.
+* **Continuous Integration (CI) Pipeline:** This pipeline is triggered when a change is merged to the master branch of the Application Source Code repository. The CI Pipeline runs the Unit Test, Code Coverage, Static Scans on the Application Source Code, CIS check, and Bill Of Materials (BOM) check. The CI Pipeline also generates the binary build artifact and uploads them to the IBM Container Registry as configured in the toolchain. And the CI Pipeline generates the metadata of the build artifacts and stores it in the Inventory repository. 
+* **Continuous Deployment (CD) Pipeline:** The CD Pipeline is responsible for deployment of the build artifacts to the deployment environment. The pipeline verifies the successful deployment of the application by running the health check. This pipeline must be manually triggered after successful completion of CI PIpeline. Depending on the deployment strategy selected, more triggers are added to the CD Pipeline.
 
-The triggers for CD pipeine may differ based on the deployment strategy selected.
 
 ### Run the PR and CI Pipeline
 {: #devsecops-ci-toolchain-pr-pipeline-run}
@@ -250,4 +252,5 @@ Get help fast directly from the IBM Cloud Continuous Delivery development teams 
 For more support options, see [Getting help and support for Continuous Delivery](https://cloud.ibm.com/docs/ContinuousDelivery?topic=ContinuousDelivery-cd_support).
 
 ## Next steps
+
 
