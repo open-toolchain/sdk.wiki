@@ -26,7 +26,7 @@ This strategy is also simple to understand, fast and has low runtime resource re
 
 In this deployment strategy, two separate, permanent production environments (blue and green) are created, with only one receiving traffic at any time. The new release is always deployed to the "idle" environment, and then traffic is switched over to it afterwards, with no downtime. Rolling back is fast since all that is required is switching the traffic back to the other (unchanged) environment.
 
-Because there are two full production environments, the resource requirements of this strategy are higher, but it enables powerful developers flows, like being able to test new application versions in the production environment before allowing customer traffic, in addition to making rollback very fast.
+Because there are two full production environments, the resource requirements of this strategy are higher, but it enables powerful developer flows, like being able to test new application versions in the production environment before allowing customer traffic, in addition to making rollback very fast.
 
 ### Canary
 
