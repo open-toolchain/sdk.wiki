@@ -186,7 +186,7 @@ The created toolchain will look like this:
 It contains three pipelines:
 
 * **Pull Request (PR) Pipeline:** This pipeline is triggered when a merge or pull request is created in the Application Source Code Repository. Typically, this request is manually created by the application source code developer to merge changes from their development branch to the master branch or any other branch. The PR Pipeline runs the Unit Test and Static Scans on the Application Source Code.
-* **Continuous Integration (CI) Pipeline:** This pipeline is triggered when a change is merged to the master branch of the Application Source Code repository. The CI Pipeline runs the Unit Test, Code Coverage, Static Scans on the Application Source Code, CIS check, and Bill Of Materials (BOM) check. The CI Pipeline also generates the binary build artifact and uploads them to the IBM Container Registry as configured in the toolchain. And the CI Pipeline generates the metadata of the build artifacts and stores it in the Inventory repository. 
+* **Continuous Integration (CI) Pipeline:** This pipeline is triggered when a change is merged to the master branch of the Application Source Code repository. The CI Pipeline runs the Unit Test, Code Coverage, Static Scans on the Application Source Code, CIS check, and Bill Of Materials (BOM) check. The CI Pipeline also generates the binary build artifact and uploads them to the IBM Container Registry as configured in the toolchain. And the CI Pipeline generates the metadata of the build artifacts and stores it in the Inventory repository. 
 * **Continuous Deployment (CD) Pipeline:** The CD Pipeline is responsible for deployment of the build artifacts to the deployment environment. The pipeline verifies the successful deployment of the application by running the health check. This pipeline must be manually triggered after successful completion of CI Pipeline. Depending on the deployment strategy selected, more triggers are added to the CD Pipeline.
 
 
@@ -194,7 +194,7 @@ It contains three pipelines:
 {: #devsecops-ci-toolchain-pr-pipeline-run}
 
 To start the PR pipeline, you should create a merge request in your application repository. To achieve this, do the following:
-1. On the CI toolchain page, click the application repository tile. By default it gets created with a name compliance-app-<timestamp>
+1. On the toolchain page, click the application repository tile. By default it gets created with a name compliance-app-<timestamp>
 1. Create a branch from master
 1. Update some code like in app or readme file and Save changes.
 1. Submit merge request.
@@ -249,7 +249,7 @@ You can start a CD pipeline in either of the following ways:
 In this strategy, the deployment happens without any downtime by incrementally updating all production instances with new version of the software.
 Rollback requires redeploying the previous release, which may not be immediate.
 
-The app url can be found under `perform deployment` step of the CD pipeline.
+once the CD ppeline run is successful, the app url can be found under `perform deployment` step of the CD pipeline.
 
 ![app url rolling](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/app_url_rolling.png)
 
@@ -262,10 +262,49 @@ The CD pipeline offers three triggers for the blue-green deployment.
 
 * You can start a CD pipeline in either of the following ways:
   * Trigger the CD pipeline manually.
-  * Automatically after every `Merge` action in Inventory Repository. After the merge, you must manually trigger the run of CD Pipeline. A GRIT trigger is set up to trigger automatic CD Pipeline, but is disabled by default and can be enabled after the first promotion.
+  * Automatically after every `Merge` action in Inventory Repository.
 * The third trigger is provided for a switch between blue and green deployment for an automated and faster rollback.
 
 ![CD Pipeline triggers for rolling deployment](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/cd_pipeline_triggers_blue-green.png)
+
+This tutorial shows how the blue-green deployment startegy works using the sample app.
+
+a. Run the manual trigger from the CD pipeline to deploy the first version of the app.
+
+![CD pipeline manual trigger](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/execute_manual_trigger.png)
+
+b. Wait till the CD Pipeline run is completed and successful.
+
+![CD pipeline manual run](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/cd_manual_run_successful.png)
+
+c. Once, the CD Pipeline run is successful, the app url can be found under `release` step of CD pipeline
+
+![app url blue-green](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/app_url.png)
+
+d. Check the app is runnig.
+![app running blue-green](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/application_running.png)
+
+e. Now, update the app code and commit your changes. For sample app, we will update the welcome message displayed on the app. This can be done by navigating to the sample app repo tile on the toolchain page and updating the welcome message in `utils.js`
+
+![updating the app code](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/app_message_update.png)
+
+f. Observe that it will initiate the CI pipeline. Wait till CI pipeline is successfully completed.
+
+g. Once the CI pipeline is completed, run the manual trigger from CD pipeline as explained earlier and wait till the CD Pipeline run is completed and successful.
+
+h. Check the app url again to notice the updated app has been deployed.
+
+![updated app deployed blue-green](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/updated_app_running.png)
+
+i. Both the app versions are now running simultaneously. All the network traffic is currently flowing to the updated app. To test the rollback, run the `switch-blue-green` trigger from the CD pipeline and wait for it to get completed and successful.
+
+![run CD switch trigger](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/execute_switch_trigger.png)
+
+j. Check the same app url again to find that you can see the old version of app again.
+
+![automated rollback blue-green](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/application_running.png)
+
+g. You can run the switch trigger multiple times to keep alternative between the old and new versions of the app.
 
 
 #### Exploring the Canary release
