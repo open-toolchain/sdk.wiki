@@ -230,7 +230,14 @@ Results from of unit tests run, vulnerability scans are published to the DevOps 
 
 The PR and CI Pipeline are common across all the deployment strategies. The CD Pipeline design and implementation changes based on the deployment strategy selected earlier.
 
-### [Exploring the Rolling deployment](https://github.com/open-toolchain/sdk/wiki/Understanding-the-deployment-strategies#rolling-update)
+Please click on the explore link below for the deployment strategy you have selected in the setup step and would like to know more on how it works:
+
+1. [Exploring the Rolling deployment](https://github.com/open-toolchain/sdk/wiki/Develop-and-deploy-an-application-on-Kubernetes-using-deployment-strategies#exploring-the-rolling-deployment)
+1. [Exploring the Blue-Green deployment](https://github.com/open-toolchain/sdk/wiki/Develop-and-deploy-an-application-on-Kubernetes-using-deployment-strategies#exploring-blue-green-deployment)
+1. [Exploring the Canary release](https://github.com/open-toolchain/sdk/wiki/Develop-and-deploy-an-application-on-Kubernetes-using-deployment-strategies#exploring-canary-release)
+
+
+#### [Exploring the Rolling deployment](https://github.com/open-toolchain/sdk/wiki/Understanding-the-deployment-strategies#rolling-update)
 
 The CD pipeline offers two triggers for the rolling deployment.
 You can start a CD pipeline in either of the following ways:
@@ -246,7 +253,7 @@ The app url can be found under `perform deployment` step of the CD pipeline.
 
 ![app url rolling](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/app_url_rolling.png)
 
-### [Exploring Blue-Green deployment](https://github.com/open-toolchain/sdk/wiki/Understanding-the-deployment-strategies#blue-green-deployment)
+#### [Exploring the Blue-Green deployment](https://github.com/open-toolchain/sdk/wiki/Understanding-the-deployment-strategies#blue-green-deployment)
 
 In this deployment strategy, you can leverage two permanent production environments (blue and green) with only one receiving traffic at any time. Deploy the new release to the idle environment, then switch all traffic to it with no downtime.
 For rapid rollback, simply switch all traffic back to the other environment that remained unchanged.
@@ -261,7 +268,7 @@ The CD pipeline offers three triggers for the blue-green deployment.
 ![CD Pipeline triggers for rolling deployment](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/cd_pipeline_triggers_blue-green.png)
 
 
-### Exploring Canary release
+#### Exploring the Canary release
 
 
 ## Related content
