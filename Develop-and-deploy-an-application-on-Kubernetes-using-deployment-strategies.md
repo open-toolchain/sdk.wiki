@@ -265,7 +265,7 @@ The CD pipeline offers three triggers for the blue-green deployment.
   * Automatically after every `Merge` action in Inventory Repository.
 * The third trigger is provided for a switch between blue and green deployment for an automated and faster rollback.
 
-![CD Pipeline triggers for rolling deployment](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/cd_pipeline_triggers_blue-green.png)
+![CD Pipeline triggers for rolling deployment](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/blue-green/cd_pipeline_triggers.png)
 
 This tutorial shows how the blue-green deployment startegy works using the sample app.
 
