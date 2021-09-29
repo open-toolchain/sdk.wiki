@@ -1,40 +1,36 @@
 <!-- Please refer to the [deployment strategies](/docs/ContinuousDelivery?topic=ContinuousDelivery-ds_definition) documentation to understand the definitions and more details about them. -->
 <!-- original git url: https://github.ibm.com/cloud-docs/ContinuousDelivery/blob/source/deployment_strategies_definition.md -->
 
-A deployment strategy is a way to change or update an application in a production environment in a controlled manner. There is more than one reason why this topic assumes importance. Some of the most prominent reasons are:
+A deployment strategy is a way to change or update an application in a production environment in a controlled manner. This can be important for many reasons, including:
 
-* Avoid a downtime of an application
-* Conduct specific tests like a new functionality or for specific users or both, 
-* Limit issues in production to a limited users in case there happens to be an issue.
-* In case there are any issues found, gain control over rapid rollback to the previous version.
+* Avoiding application downtime
+* Enabling new functionality to be tested in production without impacting customers
+* Limiting the impact of issues in production to a subset of users
+* Enabling rapid rollback to the previous version, if issues are found
 
-Let's understand the various types of deployment strategies:
+There are many possible deployment strategies. In general, they depend on running multiple instances of the application, and managing how the various instances are updated. These common ones can be pre-configured in IBM Cloud Continuous Delivery: 
 
 ### Basic
 
-This deployment strategy deploys a new release, stopping and updating all running instances at once, thus causing downtime.
+This very simple deployment strategy deploys the new release by stopping and updating all running instances at once, thus causing downtime. For rollback, the old version must be redeployed, which has additional downtime.
 
-For rollback, the old version must be redeployed.
-
-This strategy is simple, fast and cheap. At the same time, it is the riskiest and causes down time. Thus, not recommended for critical applications that need to be highly available.
+This strategy is simple to understand, fast and has low runtime resource requirements. At the same time, it is the riskiest and causes down time. Thus, it is not recommended for critical applications that need to be highly available.
 
 ### Rolling Update
 
-Deploy a new release with no downtime by incrementally updating all its instances in a rapid manner.
-Rollback requires redeploying the previous release, which may not be immediate.
+This deployment strategy is quite similar the Basic one, except that each running instance is taken down and updated individually. This avoids downtime, but rollback still requires redeploying the previous release, which takes time that may be problematic if the new version of the application in production is broken.
 
-### Blue-Green Deployment
+This strategy is also simple to understand, fast and has low runtime resource requirements.
 
-In this deployment strategy, you can leverage two permanent production environments (blue and green) with only one receiving traffic at any time. Deploy the new release to the idle environment, then switch all traffic to it with no downtime.
-For rapid rollback, simply switch all traffic back to the other environment that remained unchanged.
+### Blue-Green
 
-This deployment strategy is fast, easily understood and easy to rollback as we simply flip the traffic to old deployment.
+In this deployment strategy, two separate, permanent production environments (blue and green) are created, with only one receiving traffic at any time. The new release is always deployed to the "idle" environment, and then traffic is switched over to it afterwards, with no downtime. Rolling back is fast since all that is required is switching the traffic back to the other (unchanged) environment.
 
-### Canary Release
+Because there are two full production environments, the resource requirements of this strategy are higher, but it enables powerful developers flows, like being able to test new application versions in the production environment before allowing customer traffic, in addition to making rollback very fast.
 
-Deploy a new release in parallel with the original production environment, with no downtime, then incrementally route more traffic to it until it replaces the original one which can be torn down. We can control the amount of traffic and the time interval of the update to the new release.
+### Canary
 
-For rapid rollback during progressive rollout, all traffic can be routed back to the original production environment.
+The Canary deployment strategy deploys a new release in parallel with the original production environment (similar to Blue-Green), with no downtime. In this case, the amount of traffic that is sent to both the updated and original instances is managed, so that the new version can be experienced by a controlled subset of the users while deployment is proceeding. Over time, the traffic being sent to the new version is increased until all traffic is being sent there, at which point the old production environment can be stopped. For rapid rollback while deployment is in progress, all traffic can be routed back to the original production environment.
 
-In this approach the risk of introducing any issues to the production is reduced by slowly directing the traffic. This method is also the slowest to transition from old to a new release of the software being deployed. Canary deployments allow organizations to test two different versions of the software side by side in production.
+Because two production environments are required only while deployment is happening, the overall resource usage is lower than for Blue-Green. This method is also the slowest to transition from old to a new release of the software being deployed. Canary deployments allow organizations to test two different versions of the software side by side in production.
 
