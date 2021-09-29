@@ -19,8 +19,8 @@ Please refer to [Understanding the deployment strategies](https://github.com/ope
 To set up the prerequisites for your toolchains, follow these steps:
 1. Set up an [IBM Cloud account](https://cloud.ibm.com/registration). Depending on your IBM Cloud account type, access to certain resources might be limited. Depending on your account plan limits, certain capabilities that are required by some of the deployment strategies might not be available. For more information, see [Setting up your IBM Cloud account](https://cloud.ibm.com/docs/account?topic=account-account-getting-started) and [Upgrading your account](https://cloud.ibm.com/docs/account?topic=account-upgrading-account).
 1. You need a [Kubernetes cluster](https://cloud.ibm.com/docs/containers?topic=containers-getting-started#vpc-gen2-gs) and an API key. You can create them by using either the UI or the CLI. The cluster might take some time to provision. As the cluster is created, it progresses through these stages: Deploying, Pending, and Ready. [Learn more](https://cloud.ibm.com/docs/containers?topic=containers-clusters). Rolling and Blue/green deployments can be tried on a lite plan but for Canary, you must create a Kubernetes cluster with standard plan.
-1. You will need an instance of [Continuous Delivery](https://cloud.ibm.com/docs/ContinuousDelivery?topic=ContinuousDelivery-getting-started) service.
-1. **Optional**. Store all of the secrets in a secrets management vault and manage them centrally from a single location. [Managing IBM Cloud secrets](https://cloud.ibm.com/docs/secrets-manager?topic=secrets-manager-manage-secrets-ibm-cloud) can help you to choose from various secrets management and data protection offerings. If you don't already have an instance of the secrets management vault provider of your choice, create one.
+1. You will need an instance of the [Continuous Delivery](https://cloud.ibm.com/docs/ContinuousDelivery?topic=ContinuousDelivery-getting-started) service.
+1. **Optional**. Store your secrets in a secrets management vault and manage them centrally from a single location. [Managing IBM Cloud secrets](https://cloud.ibm.com/docs/secrets-manager?topic=secrets-manager-manage-secrets-ibm-cloud) can help you to choose from various secrets management and data protection offerings. If you don't already have an instance of the secrets management vault provider of your choice, create one.
 1. **Optional**. Create a namespace by using the container registry command line. In a command-line window, enter the command:
 *ibmcloud cr namespace-add <my namespace>*
 Alternatively, you can create a namespace on the [Container Registry](https://cloud.ibm.com/registry/namespaces) page. For more information, see [IBM Cloud Container Registry](https://cloud.ibm.com/docs/Registry?topic=Registry-getting-started#getting-started) service.
@@ -29,11 +29,9 @@ Alternatively, you can create a namespace on the [Container Registry](https://cl
 
 The target cluster is configured during toolchain setup (by using an IBM Cloud API key and cluster name). You can later change these settings by altering the Delivery Pipeline configuration. Any code merged to the target Git repository branch is automatically built, validated, and deployed into the Kubernetes cluster.
 
-
 ## Guided setup for the toolchain
 
-Any of the methods in this tutorial takes you to the guided setup experience. You are guided through the toolchain setup process in a logical order, and you are presented with the recommended configuration options that are needed to create your toolchain.
-
+Any of the methods in this tutorial take you to the guided setup experience. You are guided through the toolchain setup process in a logical order, and you are presented with the recommended configuration options that are needed to create your toolchain.
 
 A progress indicator shows the steps to complete the configuration. You can use the progress indicator to navigate to a previous step with a mouse click. The configuration options for the current step are displayed in the main area of the page.
 
@@ -41,14 +39,13 @@ A progress indicator shows the steps to complete the configuration. You can use 
 
 To advance to the next step, click **Continue**. You can advance to the next step only when the configuration for the current step is complete and valid. You can navigate to the previous step by clicking **Back**.
 
-Some steps include an **Advanced Options** toggle. These steps by default present you with the minimum recommended configuration needed. However, advanced users that need finer grained control can click the **Advanced Options** toggle to reveal all options for the underlying integration.
+Some steps include an **Advanced Options** toggle. These steps, by default, present you with the minimum recommended configuration needed. However, advanced users that need finer grained control can click the **Advanced Options** toggle to reveal all options for the underlying integration.
 
 ![Setup Advanced options toggle](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/setup/advacned_options.png)
 
 After all the steps are successfully completed, you create the toolchain by clicking **Create** on the Summary step.
 
 **TIP**: You can always go back to previous or explore the next steps in the guided installer. The toolchain installer retains all the configuration settings from the successive steps.
-
 
 ## Start the toolchain setup
 
@@ -62,25 +59,25 @@ Start the toolchain configuration by clicking **Create toolchain** button.
 
 Review the default information for the toolchain settings. The toolchain's name identifies it in IBM Cloud. Make sure that the toolchain's name is unique within your toolchains for the same region and resource group in IBM Cloud.
 
-**Note**: The toolchain region can differ from cluster and registry region.
+**Note**: The toolchain region can differ from the cluster and registry region.
 
 ![Kubernetes secure app toolchain name and region](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/setup/name_region.png)
 
 ## Select the Deployment Strategy
 
-The toolchain creates Continuous Deployment Pipeline to deploy the application docker image on IBM Kubernetes Services. Select from one of the deployment strategies Rolling or Blue-Green or  Canary. Based on your selection you will have to provide additional details to the deployment target step.
-Following example shows Rolling deployment strategy as an example.
+The toolchain creates a Continuous Deployment Pipeline to deploy the application docker image on IBM Kubernetes Services. Select from one of the deployment strategies "Rolling", "Blue-Green" or "Canary". Based on your selection you will have to provide additional details to the deployment target step.
+
+The following example shows the Rolling deployment strategy as an example.
 
 ![Kubernetes secure app select deployment strategies](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/setup/ds-selection_rolling.png)
 
 ## Set up tool integrations
 
-Multiple repositories must be configured during the guided setup, as described in the next sections.
+Multiple repositories must be configured during the guided setup, as described in the following sections.
 
 ### Application
 
-The Application step that refers to the application source code repository is shown in the following image. The recommended options are displayed by default, but you can click the **Advanced Options** toggle to see all of the configuration options available for the underlying Git integration. The default behavior of the toolchain is to `Use default sample` that clones the sample application as IBM hosted GRIT Repository.
-You can change the name of the application repository.
+The Application step configures the application source code repository, as shown in the following image. The recommended options are displayed by default, but you can click the **Advanced Options** toggle to see all of the configuration options available for the underlying Git integration. The default behavior of the toolchain is to `Use default sample`, which creates an IBM hosted GRIT Repository that contains a simple, sample application. You can change the name of the application repository.
 
 The region of the repository remains the same as the region of the toolchain.
 
@@ -92,7 +89,7 @@ By default, the application repository template will be cloned to your Git Repo 
 
 ### Inventory
 
-The inventory repository records details of artifacts that are built by the CI toolchains.
+The inventory repository records details of artifacts that are built by the CI pipeline.
 You can choose to either create a new inventory repository, which will be a clone of the [inventory repository template](https://us-south.git.cloud.ibm.com/open-toolchain/compliance-inventory), or use an existing inventory repository that you are sharing between toolchains.
 
 By default, the inventory repository template will be cloned to your Git Repo and Issue Tracking organization. To change the organization, enable **Advanced options**, and edit the **Repository owner** field.
