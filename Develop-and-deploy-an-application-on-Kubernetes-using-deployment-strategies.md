@@ -1,17 +1,17 @@
-Use this tutorial to understand creation of an open toolchain using different deployment strategies, how they are implemented in IBM Cloud Continuous Delivery service and how to develop and deploy a simple web app using them. This tutorial talks about deployment strategies with Kubernetes as the deployment target. The toolchain implements standard DevOps practices like code scanning, acceptance tests, git repo, CI and CD capabilities.
-After you create the cluster and the toolchain, you change your app's code and push the change to the Git Repos and Issue Tracking repository (repo). When you push changes to your repo, the Tekton-based delivery pipeline automatically builds and deploys the code.
+Use this tutorial to understand how to create an open toolchain that supports different deployment strategies, how they are implemented in IBM Cloud Continuous Delivery service, and how to develop and deploy a simple, Kubernetes based web app using them. The toolchain implements standard DevOps practices like code scanning, acceptance tests, git repo, CI and CD capabilities.
+After you create the cluster and toolchain, changing your app's code and pushing the change to the Git Repos and Issue Tracking repository (repo), causes the Tekton-based delivery pipeline to automatically build and deploy the code.
 
 
 ## Overview
 
-[Tekton](https://www.ibm.com/cloud/blog/tekton-a-modern-approach-to-continuous-delivery) is an open-source, vendor-neutral, Kubernetes-native framework that you can use to build, test, and deploy apps. Tekton provides a set of shared components for building [continuous integration](https://www.ibm.com/garage/method/practices/code/practice_continuous_integration/) and [continuous delivery](https://www.ibm.com/garage/method/practices/deliver/practice_continuous_delivery/) (CICD) systems. As an open-source project, Tekton is managed by the [Continuous Delivery Foundation](https://cd.foundation/) (CDF). The goal is to modernize continuous delivery by providing industry specifications for pipelines, workflows, and other building blocks. With Tekton, you can build, test, and deploy across cloud providers or on-premises systems by abstracting the underlying implementation details. Tekton pipelines are built into [IBM Cloud Continuous Delivery](https://www.ibm.com/cloud/blog/announcements/build-and-deliver-using-tekton-enabled-pipelines).
+[Tekton](https://www.ibm.com/cloud/blog/tekton-a-modern-approach-to-continuous-delivery) is an open-source, vendor-neutral, Kubernetes-native framework that you can use to build, test, and deploy apps. Tekton provides a set of shared components for building [continuous integration](https://www.ibm.com/garage/method/practices/code/practice_continuous_integration/) and [continuous delivery](https://www.ibm.com/garage/method/practices/deliver/practice_continuous_delivery/) (CICD) systems. As an open-source project, Tekton is managed by the [Continuous Delivery Foundation](https://cd.foundation/) (CDF), which has the goal of modernizing continuous delivery by providing industry specifications for pipelines, workflows, and other building blocks. With Tekton, you can build, test, and deploy across cloud providers or on-premise systems by abstracting the underlying implementation details.
+
 Read more about the [IBM Cloud Kubernetes Service](https://www.ibm.com/garage/method/practices/run/tool_ibm_container).
 
-
-Template works with both standard or lite plan for Kubernetes.
-Standard plan gives you ability to access your app via DNS name, whereas in the lite plan, the app is available via [nodeport](https://cloud.ibm.com/docs/containers?topic=containers-nodeport#nodeport_planning).
+The template used by this tutorial works with both standard or lite plans for Kubernetes. The standard plan gives you ability to access your app via DNS name, whereas in the lite plan, the app is only available via [nodeport](https://cloud.ibm.com/docs/containers?topic=containers-nodeport#nodeport_planning).
 
 ## Understanding the deployment strategies
+
 Please refer to [Understanding the deployment strategies](https://github.com/open-toolchain/sdk/wiki/Understanding-the-deployment-strategies) to know more about the deployment strategies currently implemented with IBM Cloud.
 
 ## Before you begin
