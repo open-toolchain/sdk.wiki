@@ -271,22 +271,22 @@ This tutorial shows how the blue-green deployment startegy works using the sampl
 
 a. Run the manual trigger from the CD pipeline to deploy the first version of the app.
 
-![CD pipeline manual trigger](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/execute_manual_trigger.png)
+![CD pipeline manual trigger](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/blue-green/execute_manual_trigger.png)
 
 b. Wait till the CD Pipeline run is completed and successful.
 
-![CD pipeline manual run](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/cd_manual_run_successful.png)
+![CD pipeline manual run](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/blue-green/cd_manual_run_successful.png)
 
 c. Once, the CD Pipeline run is successful, the app url can be found under `release` step of CD pipeline
 
-![app url blue-green](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/app_url.png)
+![app url blue-green](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/blue-green/app_url.png)
 
 d. Check the app is runnig.
-![app running blue-green](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/application_running.png)
+![app running blue-green](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/blue-green/application_running.png)
 
 e. Now, update the app code and commit your changes. For sample app, we will update the welcome message displayed on the app. This can be done by navigating to the sample app repo tile on the toolchain page and updating the welcome message in `utils.js`
 
-![updating the app code](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/app_message_update.png)
+![updating the app code](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/blue-green/app_message_update.png)
 
 f. Observe that it will initiate the CI pipeline. Wait till CI pipeline is successfully completed.
 
@@ -294,15 +294,15 @@ g. Once the CI pipeline is completed, run the manual trigger from CD pipeline as
 
 h. Check the app url again to notice the updated app has been deployed.
 
-![updated app deployed blue-green](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/updated_app_running.png)
+![updated app deployed blue-green](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/blue-green/updated_app_running.png)
 
 i. Both the app versions are now running simultaneously. All the network traffic is currently flowing to the updated app. To test the rollback, run the `switch-blue-green` trigger from the CD pipeline and wait for it to get completed and successful.
 
-![run CD switch trigger](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/execute_switch_trigger.png)
+![run CD switch trigger](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/blue-green/execute_switch_trigger.png)
 
 j. Check the same app url again to find that you can see the old version of app again.
 
-![automated rollback blue-green](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/application_running.png)
+![automated rollback blue-green](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/blue-green/application_running.png)
 
 g. You can run the switch trigger multiple times to keep alternative between the old and new versions of the app.
 
