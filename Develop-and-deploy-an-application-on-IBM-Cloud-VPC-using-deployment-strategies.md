@@ -97,6 +97,12 @@ Refer to the details for [IBM Key Protect](https://cloud.ibm.com/docs/devsecops?
 
 ### Configure deployment target
 
+Based on the selection of deployment strategy earlier, this step lets you configure the deployment target for the toolchain. 
+
+1. [Setup deployment target for Rolling](https://github.com/open-toolchain/sdk/wiki/Develop-and-deploy-an-application-on-IBM-Cloud-VPC-using-deployment-strategies#setup-deployment-target-for-rolling)
+1. [Setup deployment target for Blue-Green](https://github.com/open-toolchain/sdk/wiki/Develop-and-deploy-an-application-on-IBM-Cloud-VPC-using-deployment-strategies#setup-deployment-target-for-blue-green)
+1. [Setup deployment target for Canary](https://github.com/open-toolchain/sdk/wiki/Develop-and-deploy-an-application-on-IBM-Cloud-VPC-using-deployment-strategies#setup-deployment-target-for-canary)
+
 ### Configure artifact store
 
 Any change to the source triggers the continuous integration pipeline. When a continuous integration run succeeds, a build or binary artifact is created and saved in transient storage, and then deployed to the target Virtual Server Instances. 
@@ -181,9 +187,21 @@ The PR and CI pipelines discussed earlier are common across all the deployment s
 
 To know more about the CD pipeline run for the deployment strategy,
 
-1. [Explore the Rolling deployment](https://github.com/open-toolchain/sdk/wiki/DDevelop-and-deploy-an-application-on-IBM-Cloud-VPC-using-deployment-strategies#explore-the-rolling-deployment)
-1. [Explore the Blue-Green deployment](https://github.com/open-toolchain/sdk/wiki/DDevelop-and-deploy-an-application-on-IBM-Cloud-VPC-using-deployment-strategies#explore-blue-green-deployment)
-1. [Explore the Canary release](https://github.com/open-toolchain/sdk/wiki/DDevelop-and-deploy-an-application-on-IBM-Cloud-VPC-using-deployment-strategies#explore-canary-release)
+1. [Explore the Rolling deployment](https://github.com/open-toolchain/sdk/wiki/Develop-and-deploy-an-application-on-IBM-Cloud-VPC-using-deployment-strategies#explore-the-rolling-deployment)
+1. [Explore the Blue-Green deployment](https://github.com/open-toolchain/sdk/wiki/Develop-and-deploy-an-application-on-IBM-Cloud-VPC-using-deployment-strategies#explore-blue-green-deployment)
+1. [Explore the Canary release](https://github.com/open-toolchain/sdk/wiki/Develop-and-deploy-an-application-on-IBM-Cloud-VPC-using-deployment-strategies#explore-canary-release)
+
+##### [Setup deployment target for Rolling](https://github.com/open-toolchain/sdk/wiki/Understanding-the-deployment-strategies#rolling-update)
+![Deployment Target Rolling](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/vpc/setup/dep_target_rolling.png)
+![Deployment Target Rolling Explain](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/vpc/setup/dep_target_rolling_explain.png)
+
+##### [Setup deployment target for Blue-Green](https://github.com/open-toolchain/sdk/wiki/Understanding-the-deployment-strategies#blue-green-deployment)
+![Deployment Target Blue-Green](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/vpc/setup/dep_target_bg.png)
+![Deployment Target Blue-Green Explain](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/vpc/setup/dep_target_bg_explain.png)
+
+##### [Setup deployment target for Canary](https://github.com/open-toolchain/sdk/wiki/Understanding-the-deployment-strategies#canary-release)
+![Deployment Target Canary](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/vpc/setup/dep_target_canary.png)
+![Deployment Target Canary Explain](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/vpc/setup/dep_target_canary_explain.png)
 
 ##### [Explore the Rolling deployment](https://github.com/open-toolchain/sdk/wiki/Understanding-the-deployment-strategies#rolling-update)
 
