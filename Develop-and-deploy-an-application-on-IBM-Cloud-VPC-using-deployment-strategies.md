@@ -1,8 +1,8 @@
-# Develop and Deploy the application on IBM Cloud VPC using deployment strategies
+## Overview
 
 Use this tutorial to understand the creation of an open toolchain that uses different deployment strategies like Rolling, Blue-Green, and Canary to develop and deploy a simple Spring Java web app to IBM Cloud VPC. The tutorial takes you through the steps required to create a toolchain with the IBM Cloud Continuous Delivery service. This toolchain implements standard DevOps practices like setting up an application git repo, a PR (Pull Request) pipeline, CI (Continuous Integration) pipeline, and CD (Continuous Delivery) pipeline. In addition, the toolchain also provides shift-left capabilities like code-risk analysis, cis scans, vulnerability scans that are integrated as part of the PR and CI pipelines.
 
-The tutorial also guides you to provision a secure and scalable VPC infrastructure using IBM Cloud Schematics and terraform Infrastructure-As-Code (IAC) template to create VPC Infrastructure required to adopt advanced deployment strategies like Rolling, Blue-Green, and Canary. Once the VPC infrastructure is ready, set up the toolchain to create the CI and CD Pipelines to test build, deploy, and test application code. 
+The tutorial also guides you to provision a secure and scalable VPC infrastructure using IBM Cloud Schematics and terraform Infrastructure-As-Code (IAC) template required to adopt advanced deployment strategies like Rolling, Blue-Green, and Canary.
 
 Once the VPC infrastructure is provisioned and the toolchain is set up the tutorial takes you through steps to change the application code, push the change to the application repository and test the same using PR pipelines. Once tested, how to use the CI pipeline to build the application binary and then use the CD pipeline to deploy the binary to the virtual server instances provisioned for the deployment strategy of your choice.
 
@@ -17,6 +17,13 @@ To set up the prerequisites for your toolchains, follow these steps:
 1. Set up an [IBM Cloud account](https://cloud.ibm.com/registration). **The template requires you to have a Standard plan**. For more information, see [Setting up your IBM Cloud account](https://cloud.ibm.com/docs/account?topic=account-account-getting-started) and [Upgrading your account](https://cloud.ibm.com/docs/account?topic=account-upgrading-account).
 
 1. Provision the IBM Cloud VPC Infrastructure. Depending on the type of deployment strategy you plan to use, use the links to create the IBM Cloud Schematics workspace. The workspace generates and applies the terraform plan to create the VPC, Virtual server instances, and Load Balancer required to run and access the application.
+
+|||
+|-|-|
+|Rolling Strategy|<img usemap="#deploybutton_map" alt= "Auto deployment button"  src="https://github.com/open-toolchain/sdk/blob/master/images/autodeploy_button.svg"><map name="deploybutton_map" alt="This image creates a Schematics action."><area alt="Deploy to IBM Cloud" title="Deploy to IBM Cloud" href="https://cloud.ibm.com/schematics/workspaces/create?repository=https://github.com/Cloud-Schematics/vpc-bastion-rolling-deploy" target="_blank" coords="1,3,139,20" shape="rect"></map>|
+|Blue-Green Strategy|<img usemap="#deploybutton_map" alt= "Auto deployment button"  src="https://github.com/open-toolchain/sdk/blob/master/images/autodeploy_button.svg"><map name="deploybutton_map" alt="This image creates a Schematics action."><area alt="Deploy to IBM Cloud" title="Deploy to IBM Cloud" href="https://cloud.ibm.com/schematics/workspaces/create?repository=https://github.com/Cloud-Schematics/vpc-bastion-bluegreen-deploy" target="_blank" coords="1,3,139,20" shape="rect"></map>|
+|Canary Strategy|<img usemap="#deploybutton_map" alt= "Auto deployment button"  src="https://github.com/open-toolchain/sdk/blob/master/images/autodeploy_button.svg"><map name="deploybutton_map" alt="This image creates a Schematics action."><area alt="Deploy to IBM Cloud" title="Deploy to IBM Cloud" href="https://cloud.ibm.com/schematics/workspaces/create?repository=https://github.com/Cloud-Schematics/vpc-bastion-canary-deploy" target="_blank" coords="1,3,139,20" shape="rect"></map>
+
 
 1. Create an instance of the [Continuous Delivery](https://cloud.ibm.com/docs/ContinuousDelivery?topic=ContinuousDelivery-getting-started) service.
 
