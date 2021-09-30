@@ -1,4 +1,4 @@
-Use this tutorial to understand how to create an open toolchain that supports different deployment strategies, how they are implemented in IBM Cloud Continuous Delivery service, and how to develop and deploy a simple, Kubernetes based web app using them. The toolchain implements standard DevOps practices like code scanning, acceptance tests, git repo, CI and CD capabilities.
+Use this tutorial to understand how to create an open toolchain that supports different deployment strategies, how they are implemented in IBM Cloud Continuous Delivery service, and how to develop and deploy a simple, Kubernetes-based web app using them. The toolchain implements standard DevOps practices like code scanning, acceptance tests, git repo, CI, and CD capabilities.
 After you create the cluster and toolchain, changing your app's code and pushing the change to the Git Repos and Issue Tracking repository (repo), causes the Tekton-based delivery pipeline to automatically build and deploy the code.
 
 
@@ -8,7 +8,7 @@ After you create the cluster and toolchain, changing your app's code and pushing
 
 Read more about the [IBM Cloud Kubernetes Service](https://www.ibm.com/garage/method/practices/run/tool_ibm_container).
 
-The template used by this tutorial works with both standard or lite plans for Kubernetes. The standard plan gives you ability to access your app via DNS name, whereas in the lite plan, the app is only available via [nodeport](https://cloud.ibm.com/docs/containers?topic=containers-nodeport#nodeport_planning).
+The template used by this tutorial works with both standard or lite plans for Kubernetes. The standard plan gives you the ability to access your app via DNS name, whereas in the lite plan, the app is only available via [nodeport](https://cloud.ibm.com/docs/containers?topic=containers-nodeport#nodeport_planning).
 
 ## Understanding the deployment strategies
 
@@ -18,7 +18,7 @@ Please refer to [Understanding the deployment strategies](https://github.com/ope
 
 To set up the prerequisites for your toolchains, follow these steps:
 1. Set up an [IBM Cloud account](https://cloud.ibm.com/registration). Depending on your IBM Cloud account type, access to certain resources might be limited. Depending on your account plan limits, certain capabilities that are required by some of the deployment strategies might not be available. For more information, see [Setting up your IBM Cloud account](https://cloud.ibm.com/docs/account?topic=account-account-getting-started) and [Upgrading your account](https://cloud.ibm.com/docs/account?topic=account-upgrading-account).
-1. You need a [Kubernetes cluster](https://cloud.ibm.com/docs/containers?topic=containers-getting-started#vpc-gen2-gs) and an API key. You can create them by using either the UI or the CLI. The cluster might take some time to provision. As the cluster is created, it progresses through these stages: Deploying, Pending, and Ready. [Learn more](https://cloud.ibm.com/docs/containers?topic=containers-clusters). Rolling and Blue/green deployments can be tried on a lite plan but for Canary, you must create a Kubernetes cluster with standard plan.
+1. You need a [Kubernetes cluster](https://cloud.ibm.com/docs/containers?topic=containers-getting-started#vpc-gen2-gs) and an API key. You can create them by using either the UI or the CLI. The cluster might take some time to provision. As the cluster is created, it progresses through these stages: Deploying, Pending, and Ready. [Learn more](https://cloud.ibm.com/docs/containers?topic=containers-clusters). Rolling and Blue/green deployments can be tried on a lite plan but for Canary, you must create a Kubernetes cluster with a standard plan.
 1. You will need an instance of the [Continuous Delivery](https://cloud.ibm.com/docs/ContinuousDelivery?topic=ContinuousDelivery-getting-started) service.
 1. **Optional**. Store your secrets in a secrets management vault and manage them centrally from a single location. [Managing IBM Cloud secrets](https://cloud.ibm.com/docs/secrets-manager?topic=secrets-manager-manage-secrets-ibm-cloud) can help you to choose from various secrets management and data protection offerings. If you don't already have an instance of the secrets management vault provider of your choice, create one.
 1. **Optional**. Create a namespace by using the container registry command line. In a command-line window, enter the command:
@@ -39,19 +39,19 @@ A progress indicator shows the steps to complete the configuration. You can use 
 
 To advance to the next step, click **Continue**. You can advance to the next step only when the configuration for the current step is complete and valid. You can navigate to the previous step by clicking **Back**.
 
-Some steps include an **Advanced Options** toggle. These steps, by default, present you with the minimum recommended configuration needed. However, advanced users that need finer grained control can click the **Advanced Options** toggle to reveal all options for the underlying integration.
+Some steps include an **Advanced Options** toggle. These steps, by default, present you with the minimum recommended configuration needed. However, advanced users that need finer-grained control can click the **Advanced Options** toggle to reveal all options for the underlying integration.
 
 ![Setup Advanced options toggle](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/setup/advacned_options.png)
 
 After all the steps are successfully completed, you create the toolchain by clicking **Create** on the Summary step.
 
-**TIP**: You can always go back to previous or explore the next steps in the guided installer. The toolchain installer retains all the configuration settings from the successive steps.
+**TIP**: You can always go back to the previous or explore the next steps in the guided installer. The toolchain installer retains all the configuration settings from the successive steps.
 
 ## Start the toolchain setup
 
 You'll create a "Develop a Kubernetes app" toolchain. For this task, you need your API key and Kubernetes cluster name.
 
-Start the toolchain configuration by clicking **Create toolchain** button.
+Start the toolchain configuration by clicking the **Create toolchain** button.
 
 [![Create toolchain](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/setup/create_toolchain_button.png "Create toolchain")](https://cloud.ibm.com/devops/setup/deploy?repository=https://github.ibm.com/open-toolchain/secure-app-toolchain&env_id=ibm:yp:us-south)
 
@@ -81,7 +81,7 @@ The Application step configures the application source code repository, as shown
 
 The region of the repository remains the same as the region of the toolchain.
 
-The toolchain template provides [a sample NodeJS](https://us-south.git.cloud.ibm.com/open-toolchain/hello-compliance-app) app. If you want to link an existing Application Repository for the toolchain, select the `Bring your own app` option, and provide it as input to `Repository URL` field. As noted earlier, the toolchain currently supports linking only to existing GRIT repositories.
+The toolchain template provides [a sample NodeJS](https://us-south.git.cloud.ibm.com/open-toolchain/hello-compliance-app) app. If you want to link an existing Application Repository for the toolchain, select the `Bring your own app` option, and provide it as input to the `Repository URL` field. As noted earlier, the toolchain currently supports linking only to existing GRIT repositories.
 
 By default, the application repository template will be cloned to your Git Repo and Issue Tracking organization. To change the organization, enable **Advanced options**, and edit the **Repository owner** field.
 
@@ -90,7 +90,7 @@ By default, the application repository template will be cloned to your Git Repo 
 ### Inventory
 
 The inventory repository records details of artifacts that are built by the CI pipeline.
-You can choose to either create a new inventory repository, which will be a clone of the [inventory repository template](https://us-south.git.cloud.ibm.com/open-toolchain/compliance-inventory), or use an existing inventory repository that you are sharing between toolchains.
+You can choose to either create a new inventory repository, which will be a clone of the [inventory repository template](https://us-south.git.cloud.ibm.com/open-toolchain/compliance-inventory) or use an existing inventory repository that you are sharing between toolchains.
 
 By default, the inventory repository template will be cloned to your Git Repo and Issue Tracking organization. To change the organization, enable **Advanced options**, and edit the **Repository owner** field.
 
@@ -111,17 +111,17 @@ Use [IBM Secrets Manager](https://cloud.ibm.com/docs/secrets-manager?topic=secre
 
 ![Kubernetes secure app Secretes options](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/setup/secret-manager.png)
 
-Refer the details for [IBM Key Protect](https://cloud.ibm.com/docs/devsecops?topic=devsecops-cd-devsecops-tekton-ci-compliance#cd-devsecops-key-protect-ci) or [HashiCorp](https://cloud.ibm.com/docs/devsecops?topic=devsecops-cd-devsecops-tekton-ci-compliance#cd-devsecops-vault-ci) vault for managing your secrets in case you plan to use either of them instead of Secrets Manager
+Refer to the details for [IBM Key Protect](https://cloud.ibm.com/docs/devsecops?topic=devsecops-cd-devsecops-tekton-ci-compliance#cd-devsecops-key-protect-ci) or [HashiCorp](https://cloud.ibm.com/docs/devsecops?topic=devsecops-cd-devsecops-tekton-ci-compliance#cd-devsecops-vault-ci) vault for managing your secrets in case you plan to use either of them instead of Secrets Manager
 
 ## Deployment Target
 
-Configure the target Kubernetes cluster where the application will be deployed. Once the application passes the build, test and scan phase the pipeline deploys the built application image to target Kubernetes cluster. This deployment is then ready for acceptance test or integration test.
+Configure the target Kubernetes cluster where the application will be deployed. Once the application passes the build, test, and scan phase the pipeline deploys the built application image to target the Kubernetes cluster. This deployment is then ready for acceptance test or integration test.
 
-Using the API key that is either created, retrieved from a vault, or manually entered the following fields load automatically if the API key has sufficient access. If the API key is valid, the Container registry region and namespace Cluster region, name, namespace and Resource group will be automatically populated. You may change any of these fields to match your configuration if needed.
+Using the API key that is either created, retrieved from a vault, or manually entered the following fields load automatically if the API key has sufficient access. If the API key is valid, the Container registry region and namespace Cluster region, name, namespace, and Resource group will be automatically populated. You may change any of these fields to match your configuration if needed.
 
 * **App name:**
   The name of the application.
-  * Default: hello-contianers
+  * Default: hello-containers
 
 * **IBM Cloud API Key:**
   The API key is used to interact with the ibmcloud CLI tool in several tasks.
@@ -133,15 +133,15 @@ Using the API key that is either created, retrieved from a vault, or manually en
 **TIP**: The newly generated API key can be immediately saved to an existing secret vault of your choice.
 
 
-The deployment is carried out as per the deployment strategy you have selected earlier in **Select Deployment Strategy** step of the guided setup.
+The deployment is carried out as per the deployment strategy you have selected earlier in the **Select Deployment Strategy** step of the guided setup.
 The snapshot below shows the details if you would have selected **Rolling** or **Blue-Green**
 
 ![Kubernetes secure app deployment target details for Rolling or Blue-Green](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/setup/dep_target_rolling_bluegreen.png)
 
-In case you chose **Canary** in **Select Deployment Strategy** step of the guided setup, there are additional details needed in the **Deployment Target** step of the guided setup.
+In case you chose **Canary** in the **Select Deployment Strategy** step of the guided setup, there are additional details needed in the **Deployment Target** step of the guided setup.
 
 * **Canary step size:**
-Defines how much amount of traffic needs to be redirected to new release of Canary deployment.
+Defines how much amount of traffic needs to be redirected to a new release of Canary deployment.
 
 
 * **Canary step interval:**
@@ -184,20 +184,20 @@ It contains three pipelines:
 
 * **Pull Request (PR) Pipeline:** This pipeline is triggered when a merge or pull request is created in the Application Source Code Repository. Typically, this request is manually created by the application source code developer to merge changes from their development branch to the master branch or any other branch. The PR Pipeline runs the Unit Test and Static Scans on the Application Source Code.
 * **Continuous Integration (CI) Pipeline:** This pipeline is triggered when a change is merged to the master branch of the Application Source Code repository. The CI Pipeline runs the Unit Test, Code Coverage, Static Scans on the Application Source Code, CIS check, and Bill Of Materials (BOM) check. The CI Pipeline also generates the binary build artifact and uploads them to the IBM Container Registry as configured in the toolchain. And the CI Pipeline generates the metadata of the build artifacts and stores it in the Inventory repository. 
-* **Continuous Deployment (CD) Pipeline:** The CD Pipeline is responsible for deployment of the build artifacts to the deployment environment. The pipeline verifies the successful deployment of the application by running the health check. This pipeline must be manually triggered after successful completion of CI Pipeline. Depending on the deployment strategy selected, more triggers are added to the CD Pipeline.
+* **Continuous Deployment (CD) Pipeline:** The CD Pipeline is responsible for the deployment of the build artifacts to the deployment environment. The pipeline verifies the successful deployment of the application by running the health check. This pipeline must be manually triggered after the successful completion of the CI Pipeline. Depending on the deployment strategy selected, more triggers are added to the CD Pipeline.
 
 
 ### Run the PR and CI Pipeline
 {: #devsecops-ci-toolchain-pr-pipeline-run}
 
 To start the PR pipeline, you should create a merge request in your application repository. To achieve this, do the following:
-1. On the toolchain page, click the application repository tile. By default it gets created with a name compliance-app-<timestamp>
+1. On the toolchain page, click the application repository tile. By default, it gets created with a name compliance-app-<timestamp>
 1. Create a branch from master
-1. Update some code like in app or readme file and Save changes.
+1. Update some code in the sample node app or readme file and Save changes.
 1. Submit merge request.
 1. Back on the toolchain page, click the `pr-pipeline` tile. Observe: the PR pipeline has been initiated.
 
-The corresponding Merge Request in your application repository will be in "Pending" state until all the stages of PR Pipeline finish successfully.
+The corresponding Merge Request in your application repository will be in the "Pending" state until all the stages of the PR Pipeline finish successfully.
 
 After the PR Pipeline run is successful, you can click it to explore numerous steps completed.
 
@@ -206,18 +206,18 @@ After the PR Pipeline run is successful, you can click it to explore numerous st
 1. Navigate back to the merge request.
 1. Merge the request so that your changes are copied to the master branch of your application repository: the CI pipeline is automatically triggered.
 1. On the CI toolchain page, click the `ci-pipeline` tile.
-1. Observe: a pipeline-run is running. Wait for the pipeline-run to complete.
+1. Observe: a pipeline run is running. Wait for the pipeline run to complete.
 
 After the CI Pipeline run is successful, you can click it to explore the completed steps.
 
 ![CI pipeline successful](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/ci_pipeline_success.png)
 
-In the secure app development world, shift left is a practice referred to preventing and finding issues like defects, security vulnerabilities and performing compliance checks early in the software delivery process.
+In the secure app development world, shift left is a practice referred to as preventing and finding issues like defects, security vulnerabilities and performing compliance checks early in the software delivery process.
 
-* Checks that can be run on the code/repository itself and do not need the built image, should be run as early as possible to prevent non-compliant code from being merged to master branch of repository. Evidence is not collected from the PR pipeline, its goal is to shift compliance checks, as far left as possible.
+* Checks that can be run on the code/repository itself and do not need the built image, should be run as early as possible to prevent non-compliant code from being merged to the master branch of the repository. Evidence is not collected from the PR pipeline, its goal is to shift compliance checks, as far left as possible.
 * All checks are done every pipeline run, even if a previous check fails, the pipeline progresses to the next one. To evaluate if you have any failures in your run, you need to check the final step of your pipeline, which has a pipeline evaluator.
 
-Results from of unit tests run, vulnerability scans are published to the DevOps Insights instance inside the toolchain. You can navigate to it by clicking the DevOps Insights toolcard in the toolchain. You can review the collected evidence on the Quality Dashboard page.
+Results from unit tests run, vulnerability scans are published to the DevOps Insights instance inside the toolchain. You can navigate to it by clicking the DevOps Insights tool card in the toolchain. You can review the collected evidence on the Quality Dashboard page.
 
 ![Toolchain CI results](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/ci_test_results_DOI.png)
 
@@ -225,9 +225,9 @@ Results from of unit tests run, vulnerability scans are published to the DevOps 
 
 ### Exploring the CD pipeline
 
-The PR and CI Pipeline are common across all the deployment strategies. The CD Pipeline design and implementation changes based on the deployment strategy selected earlier.
+The PR and CI Pipeline are common across all the deployment strategies. The CD Pipeline design and implementation changes are based on the deployment strategy selected earlier.
 
-Please click on the explore link below for the deployment strategy you have selected in the setup step and would like to know more on how it works:
+Please click on the explore the link below for the deployment strategy you have selected in the setup step and would like to know more on how it works:
 
 1. [Exploring the Rolling deployment](https://github.com/open-toolchain/sdk/wiki/Develop-and-deploy-an-application-on-Kubernetes-using-deployment-strategies#exploring-the-rolling-deployment)
 1. [Exploring the Blue-Green deployment](https://github.com/open-toolchain/sdk/wiki/Develop-and-deploy-an-application-on-Kubernetes-using-deployment-strategies#exploring-blue-green-deployment)
@@ -239,14 +239,14 @@ Please click on the explore link below for the deployment strategy you have sele
 The CD pipeline offers two triggers for the rolling deployment.
 You can start a CD pipeline in either of the following ways:
 * Trigger the CD pipeline manually.
-* Automatically after every `Merge` action in Inventory Repository. After the merge, you must manually trigger the run of CD Pipeline. A GRIT trigger is set up to trigger automatic CD Pipeline, but is disabled by default and can be enabled after the first promotion.
+* Automatically after every `Merge` action in Inventory Repository. After the merge, you must manually trigger the run of CD Pipeline. A GRIT trigger is set up to trigger an automatic CD Pipeline, but is disabled by default and can be enabled after the first promotion.
 
 ![CD Pipeline triggers for rolling deployment](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/cd_pipeline_triggers_rolling.png)
 
-In this strategy, the deployment happens without any downtime by incrementally updating all production instances with new version of the software.
+In this strategy, the deployment happens without any downtime by incrementally updating all production instances with the new version of the software.
 Rollback requires redeploying the previous release, which may not be immediate.
 
-once the CD ppeline run is successful, the app url can be found under `perform deployment` step of the CD pipeline.
+once the CD pipeline run is successful, the app URL can be found under the `perform deployment` step of the CD pipeline.
 
 ![app url rolling](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/app_url_rolling.png)
 
@@ -264,7 +264,7 @@ The CD pipeline offers three triggers for the blue-green deployment.
 
 ![CD Pipeline triggers for rolling deployment](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/blue-green/cd_pipeline_triggers.png)
 
-This tutorial shows how the blue-green deployment startegy works using the sample app.
+This tutorial shows how the blue-green deployment strategy works using the sample app.
 
 a. Run the manual trigger from the CD pipeline to deploy the first version of the app.
 
@@ -274,22 +274,22 @@ b. Wait till the CD Pipeline run is completed and successful.
 
 ![CD pipeline manual run](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/blue-green/cd_manual_run_successful.png)
 
-c. Once, the CD Pipeline run is successful, the app url can be found under `release` step of CD pipeline
+c. Once, the CD Pipeline run is successful, the app URL can be found under the `release` step of the CD pipeline
 
 ![app url blue-green](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/blue-green/app_url.png)
 
 d. Check the app is runnig.
 ![app running blue-green](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/blue-green/application_running.png)
 
-e. Now, update the app code and commit your changes. For sample app, we will update the welcome message displayed on the app. This can be done by navigating to the sample app repo tile on the toolchain page and updating the welcome message in `utils.js`
+e. Now, update the app code and commit your changes. For the sample app, we will update the welcome message displayed on the app. This can be done by navigating to the sample app repo tile on the toolchain page and updating the welcome message in `utils.js`
 
 ![updating the app code](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/blue-green/app_message_update.png)
 
-f. Observe that it will initiate the CI pipeline. Wait till CI pipeline is successfully completed.
+f. Observe that it will initiate the CI pipeline. Wait till the CI pipeline is successfully completed.
 
-g. Once the CI pipeline is completed, run the manual trigger from CD pipeline as explained earlier and wait till the CD Pipeline run is completed and successful.
+g. Once the CI pipeline is completed, run the manual trigger from the CD pipeline as explained earlier and wait till the CD Pipeline run is completed and successful.
 
-h. Check the app url again to notice the updated app has been deployed.
+h. Check the app URL again to notice the updated app has been deployed.
 
 ![updated app deployed blue-green](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/blue-green/updated_app_running.png)
 
@@ -297,11 +297,11 @@ i. Both the app versions are now running simultaneously. All the network traffic
 
 ![run CD switch trigger](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/blue-green/execute_switch_trigger.png)
 
-j. Check the same app url again to find that you can see the old version of app again.
+j. Check the same app URL again to find that you can see the old version of the app again.
 
 ![automated rollback blue-green](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/blue-green/application_running.png)
 
-g. You can run the switch trigger multiple times to keep alternative between the old and new versions of the app.
+g. You can run the switch trigger multiple times to keep alternating between the old and new versions of the app.
 
 
 #### Exploring the Canary release
