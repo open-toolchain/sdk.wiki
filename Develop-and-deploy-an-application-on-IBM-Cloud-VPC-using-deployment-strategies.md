@@ -1,12 +1,12 @@
 ## Overview
 
-Use this tutorial to understand the creation of an open toolchain that uses different deployment strategies like Rolling, Blue-Green, and Canary to develop and deploy a simple Spring Java web app to IBM Cloud VPC. The tutorial takes you through the steps required to create a toolchain with the IBM Cloud Continuous Delivery service. This toolchain implements standard DevOps practices like setting up an application git repo, a PR (Pull Request) pipeline, CI (Continuous Integration) pipeline, and CD (Continuous Delivery) pipeline. In addition, the toolchain also provides shift-left capabilities like code-risk analysis, cis scans, vulnerability scans that are integrated as part of the PR and CI pipelines.
+Use this tutorial to understand how to create an open toolchain that uses different deployment strategies like Rolling, Blue-Green, and Canary to develop and deploy a simple Spring Java web app to IBM Cloud VPC. The tutorial takes you through the steps required to create a toolchain with the IBM Cloud Continuous Delivery service. This toolchain implements standard DevOps practices like setting up an application git repository, a PR (Pull Request) pipeline, CI (Continuous Integration) pipeline, and CD (Continuous Delivery) pipeline. In addition, this toolchain incorporates shift-left capabilities such as code-risk analysis, CIS scans, vulnerability scans that are integrated as part of the PR and CI pipelines.
 
-The tutorial also guides you to provision a secure and scalable VPC infrastructure using IBM Cloud Schematics and terraform Infrastructure-As-Code (IAC) template required to adopt advanced deployment strategies like Rolling, Blue-Green, and Canary.
+The tutorial also guides you to provision a secure and scalable VPC infrastructure using IBM Cloud Schematics and terraform Infrastructure-As-Code (IAC) template **required** to adopt advanced deployment strategies like Rolling, Blue-Green, and Canary.
 
-Once the VPC infrastructure is provisioned and the toolchain is set up the tutorial takes you through steps to change the application code, push the change to the application repository and test the same using PR pipelines. Once tested, how to use the CI pipeline to build the application binary and then use the CD pipeline to deploy the binary to the virtual server instances provisioned for the deployment strategy of your choice.
+Once the VPC infrastructure is provisioned and the toolchain is created this tutorial takes you through the steps to change the application code, push that change to the application repository and test using PR pipelines. Once tested, we guide you through how to use the CI pipeline to build the application binary and use the CD pipeline to deploy the binary to the virtual server instances provisioned for the deployment strategy of your choice.
 
-## Understand the deployment strategies
+## Understanding the deployment strategies
 
 Please refer to [Understanding the deployment strategies](https://github.com/open-toolchain/sdk/wiki/Understanding-the-deployment-strategies) to know more about the deployment strategies currently implemented with IBM Cloud.
 
@@ -37,7 +37,7 @@ A progress indicator shows the steps to complete the configuration. You can use 
 
 To advance to the next step, click **Continue**. You can advance to the next step only when the configuration for the current step is complete and valid. You can navigate to the previous step by clicking **Back**.
 
-Some steps include an **Advanced Options** toggle. These steps by default present you with the minimum recommended configuration needed. However, advanced users that need finer-grained control can click the **Advanced Options** toggle to reveal all options for the underlying integration.
+Some steps include an **Advanced Options** toggle. These steps by default present you with the minimum recommended configuration needed. However, advanced users that require finer-grained control can click the **Advanced Options** toggle to reveal all options for the underlying tool integration.
 
 ![Setup Advanced options toggle](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/setup/advacned_options.png)
 
@@ -88,7 +88,7 @@ The CI (Continuous Integration) pipeline uploads the built artifact (e.g jar) to
 
 Several tools in this toolchain require secrets to access privileged resources. An IBM Cloud API key is an example of such a secret. All secrets should be stored securely in a secrets vault and then referenced as required by the toolchain.
 
-With IBM Cloud, you can choose from various secrets management and data protection offerings that help you to protect your sensitive data and centralize your secret. The Secrets step allows you to specify which secret vault integrations are added to your toolchain. Use the provided toggles to add or remove the vault integrations that you require as explained in [Managing IBM Cloud secrets](https://cloud.ibm.com/docs/secrets-manager?topic=secrets-manager-manage-secrets-ibm-cloud).
+With IBM Cloud, you can choose from various secrets management and data protection offerings that help you to protect your sensitive data and centralize your secret. The secrets step allows you to specify which secret vault integrations are added to your toolchain. Use the provided toggles to add or remove the vault integrations that you require as explained in [Managing IBM Cloud secrets](https://cloud.ibm.com/docs/secrets-manager?topic=secrets-manager-manage-secrets-ibm-cloud).
 
 This tutorial uses IBM Secrets Manager as the vault for secrets.
 
@@ -149,11 +149,11 @@ Once created, the toolchain looks like below
 
 The toolchain contains three pipelines:
 
-* **Pull Request (PR) Pipeline:** This pipeline is triggered when a merge or pull request is created in the Application Source Code Repository. Typically, this request is manually created by the application source code developer to merge changes from their development branch to the master branch or any other branch. The PR Pipeline runs the Unit Test and Static Scans on the Application Source Code.
+* **Pull Request (PR) Pipeline:** This pipeline is triggered when a merge or pull request is created in the Application source code repository. Typically, this request is manually created by the application source code developer to merge changes from their development branch to the master branch or any other branch. The PR Pipeline runs the Unit Tests and Static Scans on the Application source code.
 
-* **Continuous Integration (CI) Pipeline:** This pipeline is triggered when a change is merged to the master branch of the Application Source Code repository. The CI Pipeline runs the Unit Test, Code Coverage, Static Scans on the Application Source Code, CIS check, and Bill Of Materials (BOM) check. The CI Pipeline generates the binary build artifact and uploads them to the Cloud Object Store or Artifactory as configured in the toolchain. The CI Pipeline also generates the metadata of the build artifacts and stores it in the Inventory repository. 
+* **Continuous Integration (CI) Pipeline:** This pipeline is triggered when a change is merged to the master branch of the Application source code repository. The CI Pipeline runs the Unit Tests, Code Coverage, Static Scans, performs CIS checks, and generates a BOM (Bill Of Materials for the Application source code. The CI Pipeline generates the binary build artifact and uploads it to the Cloud Object Storage or Artifactory as configured in the toolchain. The CI Pipeline also generates the metadata of the build artifacts and stores it in the Inventory repository. 
 
-* **Continuous Deployment (CD) Pipeline:** The CD Pipeline is responsible for the deployment of the build artifacts to the deployment environment. The pipeline verifies the successful deployment of the application by running the health check. This pipeline must be manually triggered after the successful completion of the CI Pipeline. Depending on the deployment strategy selected, additional triggers are configured for the CD Pipeline.
+* **Continuous Deployment (CD) Pipeline:** The CD Pipeline is responsible for the deployment of the build artifacts to the deployment environment. The pipeline verifies the successful deployment of the application by running a health check. This pipeline must be manually triggered after the successful completion of the CI Pipeline. Depending on the deployment strategy selected, additional triggers are configured for the CD Pipeline.
 
 ### Run the Pipelines
 
@@ -217,10 +217,11 @@ You can start a CD pipeline in either of the following ways:
 
 ![CD Pipeline triggers for rolling deployment](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/cd_pipeline_triggers_rolling.png)
 
-In this strategy, the deployment happens without any downtime by incrementally updating all production instances with the new version of the software.
+In this strategy, the deployment happens without any downtime by incrementally updating all production instances with the new version of the software. 
+
 Rollback requires redeploying the previous release, which may not be immediate.
 
-once the CD pipeline run is successful, the app URL can be found under the `perform deployment` step of the CD pipeline.
+Once the CD pipeline run is successful, the app URL can be found under the `perform deployment` step of the CD pipeline.
 
 ![app url rolling](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/app_url_rolling.png)
 
