@@ -18,11 +18,9 @@ To set up the prerequisites for your toolchains, follow these steps:
 
 1. Provision the IBM Cloud VPC Infrastructure. Depending on the type of deployment strategy you plan to use, use the links to create the IBM Cloud Schematics workspace. The workspace generates and applies the terraform plan to create the VPC, Virtual server instances, and Load Balancer required to run and access the application.
 
-|||
-|-|-|
-|Rolling Strategy|<img usemap="#deploybutton_map" alt= "Auto deployment button"  src="https://github.com/open-toolchain/sdk/blob/master/images/autodeploy_button.svg"><map name="deploybutton_map" alt="This image creates a Schematics action."><area alt="Deploy to IBM Cloud" title="Deploy to IBM Cloud" href="https://cloud.ibm.com/schematics/workspaces/create?repository=https://github.com/Cloud-Schematics/vpc-bastion-rolling-deploy" target="_blank" coords="1,3,139,20" shape="rect"></map>|
-|Blue-Green Strategy|<img usemap="#deploybutton_map" alt= "Auto deployment button"  src="https://github.com/open-toolchain/sdk/blob/master/images/autodeploy_button.svg"><map name="deploybutton_map" alt="This image creates a Schematics action."><area alt="Deploy to IBM Cloud" title="Deploy to IBM Cloud" href="https://cloud.ibm.com/schematics/workspaces/create?repository=https://github.com/Cloud-Schematics/vpc-bastion-bluegreen-deploy" target="_blank" coords="1,3,139,20" shape="rect"></map>|
-|Canary Strategy|<img usemap="#deploybutton_map" alt= "Auto deployment button"  src="https://github.com/open-toolchain/sdk/blob/master/images/autodeploy_button.svg"><map name="deploybutton_map" alt="This image creates a Schematics action."><area alt="Deploy to IBM Cloud" title="Deploy to IBM Cloud" href="https://cloud.ibm.com/schematics/workspaces/create?repository=https://github.com/Cloud-Schematics/vpc-bastion-canary-deploy" target="_blank" coords="1,3,139,20" shape="rect"></map>
+    [![](https://github.com/open-toolchain/sdk/blob/master/images/deploy_rolling_button.png)](https://cloud.ibm.com/schematics/workspaces/create?repository=https://github.com/Cloud-Schematics/vpc-bastion-rolling-deploy)
+    [![](https://github.com/open-toolchain/sdk/blob/master/images/deploy_bg_button.png)](https://cloud.ibm.com/schematics/workspaces/create?repository=https://github.com/Cloud-Schematics/vpc-bastion-bluegreen-deploy)
+    [![](https://github.com/open-toolchain/sdk/blob/master/images/deploy_canary_button.png)](https://cloud.ibm.com/schematics/workspaces/create?repository=https://github.com/Cloud-Schematics/vpc-bastion-canary-deploy)
 
 
 1. Create an instance of the [Continuous Delivery](https://cloud.ibm.com/docs/ContinuousDelivery?topic=ContinuousDelivery-getting-started) service.
