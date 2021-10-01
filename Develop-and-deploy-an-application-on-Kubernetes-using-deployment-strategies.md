@@ -230,8 +230,8 @@ The PR and CI Pipeline are common across all the deployment strategies. The CD P
 Please click on the explore the link below for the deployment strategy you have selected in the setup step and would like to know more on how it works:
 
 1. [Exploring the Rolling deployment](https://github.com/open-toolchain/sdk/wiki/Develop-and-deploy-an-application-on-Kubernetes-using-deployment-strategies#exploring-the-rolling-deployment)
-1. [Exploring the Blue-Green deployment](https://github.com/open-toolchain/sdk/wiki/Develop-and-deploy-an-application-on-Kubernetes-using-deployment-strategies#exploring-blue-green-deployment)
-1. [Exploring the Canary release](https://github.com/open-toolchain/sdk/wiki/Develop-and-deploy-an-application-on-Kubernetes-using-deployment-strategies#exploring-canary-release)
+1. [Exploring the Blue-Green deployment](https://github.com/open-toolchain/sdk/wiki/Develop-and-deploy-an-application-on-Kubernetes-using-deployment-strategies#exploring-the-blue-green-deployment)
+1. [Exploring the Canary release](https://github.com/open-toolchain/sdk/wiki/Develop-and-deploy-an-application-on-Kubernetes-using-deployment-strategies#exploring-the-canary-release)
 
 
 #### [Exploring the Rolling deployment](https://github.com/open-toolchain/sdk/wiki/Understanding-the-deployment-strategies#rolling-update)
@@ -304,7 +304,7 @@ j. Check the same app URL again to find that you can see the old version of the 
 k. You can run the switch trigger multiple times to keep alternating between the old and new versions of the app.
 
 
-#### Exploring the Canary release
+#### [Exploring the Canary release](https://github.com/open-toolchain/sdk/wiki/Understanding-the-deployment-strategies#canary)
 
 The Canary deployment strategy deploys a new release in parallel with the original production environment (similar to Blue-Green), with no downtime. In this case, the amount of traffic that is sent to both the updated and original instances is managed, so that the new version can be experienced by a controlled subset of the users while deployment is proceeding. Over time, the traffic being sent to the new version is increased until all traffic is being sent there, at which point the old production environment can be stopped. For rapid rollback while deployment is in progress, all traffic can be routed back to the original production environment.
 
