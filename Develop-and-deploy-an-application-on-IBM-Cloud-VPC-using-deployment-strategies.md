@@ -107,6 +107,7 @@ Based on the selection of deployment strategy earlier, this step lets you config
 1. [Setup deployment target for Rolling](https://github.com/open-toolchain/sdk/wiki/Develop-and-deploy-an-application-on-IBM-Cloud-VPC-using-deployment-strategies#setup-deployment-target-for-rolling)
 1. [Setup deployment target for Blue-Green](https://github.com/open-toolchain/sdk/wiki/Develop-and-deploy-an-application-on-IBM-Cloud-VPC-using-deployment-strategies#setup-deployment-target-for-blue-green)
 1. [Setup deployment target for Canary](https://github.com/open-toolchain/sdk/wiki/Develop-and-deploy-an-application-on-IBM-Cloud-VPC-using-deployment-strategies#setup-deployment-target-for-canary)
+1. [Setup deployment target for Basic](https://github.com/open-toolchain/sdk/wiki/Develop-and-deploy-an-application-on-IBM-Cloud-VPC-using-deployment-strategies#setup-deployment-target-for-basic)
 
 ### Configure artifact store
 
@@ -208,6 +209,7 @@ To know more about the CD pipeline run for the deployment strategy,
 ![Deployment Target Canary](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/vpc/setup/dep_target_canary.png)
 ![Deployment Target Canary Explain](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/vpc/setup/dep_target_canary_explain.png)
 
+##### [Setup deployment target for Basic]
 ##### [Explore the Rolling deployment](https://github.com/open-toolchain/sdk/wiki/Understanding-the-deployment-strategies#rolling-update)
 
 The CD pipeline offers two triggers for the rolling deployment.
