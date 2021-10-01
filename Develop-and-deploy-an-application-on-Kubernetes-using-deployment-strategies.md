@@ -188,7 +188,6 @@ It contains three pipelines:
 
 
 ### Run the PR and CI Pipeline
-{: #devsecops-ci-toolchain-pr-pipeline-run}
 
 To start the PR pipeline, you should create a merge request in your application repository. To achieve this, do the following:
 1. On the toolchain page, click the application repository tile. By default, it gets created with a name compliance-app-<timestamp>
@@ -278,7 +277,7 @@ c. Once, the CD Pipeline run is successful, the app URL can be found under the `
 
 ![app url blue-green](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/blue-green/app_url.png)
 
-d. Check the app is runnig.
+d. Check the app is running.
 ![app running blue-green](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/blue-green/application_running.png)
 
 e. Now, update the app code and commit your changes. For the sample app, we will update the welcome message displayed on the app. This can be done by navigating to the sample app repo tile on the toolchain page and updating the welcome message in `utils.js`
@@ -360,8 +359,20 @@ i. After the `abort-deployment` CD pipeline run is complete, the parallely runni
 
 ![new release deployment failed](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/canary/canary_deployment_abort_triggered.png)
 
-j. Please note  the `abort-deployment` trigger works only when the `canary-test` step is running. Once that step is successful, you cna not revert to the original traffic using this trigger. The old app will have to redeployed using the manual trigger as explained earlier.
+j. Please note  the `abort-deployment` trigger works only when the `canary-test` step is running. Once that step is successful, you cannot revert to the original traffic using this trigger. The old app will have to redeployed using the manual trigger as explained earlier.
 
+
+
+## Next steps
+
+In case you want to remove the sample app running you need to clean Kubernetes cluster at following places.
+1. Go to [Kubernetes Cluster](https://cloud.ibm.com/kubernetes/clusters) homepage.
+1. Select the cluster where the sample app is running.
+1. Click on `Kubernetes dashboard`
+![Kub dashboard button](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/misc/Kubernetes_dashboard_button.png)
+1. Choose the `namespace` from the drop-down where the sample app is running
+![Kub namespace](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/misc/namespace.png)
+1. Delete the related deployments, services and ingresses
 
 
 ## Related content
@@ -375,6 +386,3 @@ j. Please note  the `abort-deployment` trigger works only when the `canary-test`
 Get help fast directly from the IBM Cloud Continuous Delivery development teams by joining us on [Slack](https://ic-devops-slack-invite.us-south.devops.cloud.ibm.com/).
 
 For more support options, see [Getting help and support for Continuous Delivery](https://cloud.ibm.com/docs/ContinuousDelivery?topic=ContinuousDelivery-cd_support).
-
-## Next steps
-
