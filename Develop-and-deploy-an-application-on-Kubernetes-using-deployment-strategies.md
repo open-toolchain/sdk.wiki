@@ -250,7 +250,7 @@ once the CD pipeline run is successful, the app URL can be found under the `perf
 
 ![app url rolling](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/app_url_rolling.png)
 
-#### [Exploring the Blue-Green deployment](https://github.com/open-toolchain/sdk/wiki/Understanding-the-deployment-strategies#blue-green-deployment)
+#### [Exploring the Blue-Green deployment](https://github.com/open-toolchain/sdk/wiki/Understanding-the-deployment-strategies#blue-green)
 
 In this deployment strategy, you can leverage two permanent production environments (blue and green) with only one receiving traffic at any time. Deploy the new release to the idle environment, then switch all traffic to it with no downtime.
 For rapid rollback, simply switch all traffic back to the other environment that remained unchanged.
