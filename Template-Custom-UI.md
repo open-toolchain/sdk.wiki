@@ -565,6 +565,8 @@ A notification renders a colourful information box in three possible styles - in
 
 ### accordion
 
+Renders a group of controls that will be initially hidden but can be shown when the user clicks on the parent control.
+
 ```
     {
         "type": "accordion",
@@ -587,8 +589,10 @@ A notification renders a colourful information box in three possible styles - in
     }
 ```
 
+**Child controls hidden:**  
 ![Accordion closed](https://github.com/open-toolchain/sdk/blob/master/images/controls_accordion_closed.png)
 
+**Child controls revealed:**  
 ![Accordion open](https://github.com/open-toolchain/sdk/blob/master/images/controls_accordion_open.png)
 
 
