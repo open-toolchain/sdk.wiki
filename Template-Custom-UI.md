@@ -231,6 +231,7 @@ Each property object contains the following elements:
    * [radiogroup](#radiogroup)
    * [tilegroup](#tilegroup)
    * [notification](#notification)
+   * [info](#info)
    * [validator](#validator)
 
 In addition, an object can contain a special property `enum` to define a set of named constants. The details section for UI elements explains how this property is being rendered on the UI.
@@ -265,7 +266,7 @@ Renders as a checkbox. Uses the *title* attribute for a label. If *description* 
 ```
 
 A `toggle` control can also be used to render a `boolean` type:
-```
+```javascript
     "key-protect": {
       "title": {
         "$ref": "#/messages/wizard.vault.keyProtect.title"
@@ -469,7 +470,7 @@ The `form` defines the `selectfieldset` as per the `type` property. It contains 
 
 A `tilegroup` or `radiogroup` can be used instead of `dropdown` as the base component. To do this you must add a `display.component` property to the definition as follows:
 
-```
+```javascript
      {
         "type": "selectfieldset",
         "key": "type",
@@ -572,7 +573,7 @@ Renders a group of related elements in a form.
 
 A notification renders a colourful information box in three possible styles - info, warning and error. 
 
-```
+```javascript
     {
       "type": "notification",
       "display": {
@@ -596,7 +597,7 @@ A notification renders a colourful information box in three possible styles - in
 
 Renders a group of controls that will be initially hidden but can be shown when the user clicks on the parent control.
 
-```
+```javascript
     {
         "type": "accordion",
         "title": "Application access details",
@@ -628,7 +629,7 @@ _Child controls revealed:_
 
 Renders a set of options as radio buttons allowing the selection of one.
 
-```
+```javascript
     {
         "type": "radiogroup",
         "key": "deploy-option",
@@ -652,7 +653,7 @@ Renders a set of options as radio buttons allowing the selection of one.
 
 Renders a set of options as tile buttons allowing the selection of one.
 
-```
+```javascript
     {
         "type": "tilegroup",
         "key": "deploy-option",
@@ -672,6 +673,14 @@ Renders a set of options as tile buttons allowing the selection of one.
 
 ![Tilegroup](https://github.com/open-toolchain/sdk/blob/master/images/controls_tilegroup.png)
 
+### info
 
-
-
+Used to render static markdown.
+```javascript
+    {
+      "type": "info",
+      "text": {
+        "$ref": "#/messages/wizard.vault.info"
+      }
+    }
+```
