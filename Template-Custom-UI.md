@@ -234,6 +234,10 @@ Each property object contains the following elements:
    * [selectfieldset](#selectfieldset)
    * [table](#table)
    * [icon](#icon)
+   * [accordion] (#accordion)
+   * [radiogroup] (#radiogroup)
+   * [tilegroup] (#tilegroup)
+   * [info] (#info)
    * [validator](#validator)
 
 In addition, an object can contain a special property `enum` to define a set of named constants. The details section for UI elements explains how this property is being rendered on the UI.
@@ -534,3 +538,7 @@ Renders a group of related elements in a form.
    ]
 }
 ```
+
+### info
+
+
