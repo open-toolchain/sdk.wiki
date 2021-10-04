@@ -347,7 +347,7 @@ Renders a group of related elements in a form. The following example shows how t
 ![Rendered Object](https://github.com/open-toolchain/sdk/blob/master/images/render_object.jpg)
 
 ### selectfieldset
-Renders a dropdown menu, by default, with options to select different UI components. UI components are a group of related elements. 
+Renders a dropdown menu by default, with options to select different UI components. UI components are a group of related elements. 
 The following example shows how `selectfieldset` with options `New`, `Fork`, `Existing` and `Clone` is rendered on the UI, along with their respective UI components.
 
 The `form` defines the `selectfieldset` as per the `type` property. It contains four UI components corresponding to the `enum` with four constants (new, fork, clone, and link) of the `type` property. 
