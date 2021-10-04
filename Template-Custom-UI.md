@@ -251,7 +251,7 @@ Here are the details for the UI elements that can be used as types in the form d
 
 **Note**: Some of the elements have additional properties that can be set.
 
-#### boolean
+### boolean
 
 Renders as a checkbox. Uses the *title* attribute for a label. If *description* text is provided, an info help icon will be provided. The form will respect the *default* value if set.
 
