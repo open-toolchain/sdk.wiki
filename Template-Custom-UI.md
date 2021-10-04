@@ -254,7 +254,7 @@ Here are the details for the UI elements that can be used as types in the form d
 
 ### boolean
 
-Renders as a checkbox. Uses the *title* attribute for a label. If *description* text is provided, an info help icon will be provided. The form will respect the *default* value if set.
+Renders as a checkbox by default. Uses the *title* attribute for a label. If *description* text is provided, an info help icon will be provided. The form will respect the *default* value if set.
 
 ```javascript
 "has_issues": {
