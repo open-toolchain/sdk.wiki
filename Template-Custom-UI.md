@@ -597,7 +597,7 @@ _Child controls revealed:_
 
 ### radiogroup
 
-Renders a set of options allowing the selection of one.
+Renders a set of options as radio buttons allowing the selection of one.
 
 ```
     {
@@ -618,6 +618,30 @@ Renders a set of options allowing the selection of one.
 ```
 
 ![Radiogroup](https://github.com/open-toolchain/sdk/blob/master/images/controls_radiogroup.png)
+
+### tilegroup
+
+Renders a set of options as tile buttons allowing the selection of one.
+
+```
+    {
+        "type": "tilegroup",
+        "key": "deploy-option",
+        "title": "Deployment options:",
+        "display": {
+            "orientation": "horizontal"
+        },
+        "enum": [{
+            "name": "Rolling",
+            "value": "rolling"
+        }, {
+            "name": "Blue green",
+            "value": "blue-green"
+        }]
+    }
+```
+
+![Tilegroup](https://github.com/open-toolchain/sdk/blob/master/images/controls_tilegroup.png)
 
 
 
