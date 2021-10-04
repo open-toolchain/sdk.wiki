@@ -333,7 +333,7 @@ Renders a group of related elements in a form. The following example shows how t
 ![Rendered Object](https://github.com/open-toolchain/sdk/blob/master/images/render_object.jpg)
 
 ### selectfieldset
-Renders a dropdown menu with options to select different UI components. UI components are a group of related elements. 
+Renders a dropdown menu, by default, with options to select different UI components. UI components are a group of related elements. 
 The following example shows how `selectfieldset` with options `New`, `Fork`, `Existing` and `Clone` is rendered on the UI, along with their respective UI components.
 
 The `form` defines the `selectfieldset` as per the `type` property. It contains four UI components corresponding to the `enum` with four constants (new, fork, clone, and link) of the `type` property. 
@@ -454,7 +454,23 @@ The `form` defines the `selectfieldset` as per the `type` property. It contains 
 
 ![Selectfieldset with option New](https://github.com/open-toolchain/sdk/blob/master/images/selectfieldset_new.png)
 
+A `tilegroup` or `radiogroup` can be used instead of `dropdown` as the base component. To do this you must add a `display.component` property to the definition as follows:
 
+```
+     {
+        "type": "selectfieldset",
+        "key": "type",
+        "display": {
+           "component": "tilegroup"
+        }
+        "titleMap": {
+           "new": "New",
+           "fork": "Fork",
+           "link": "Existing",
+           "clone": "Clone"
+        }
+        ...
+```
  
 ### table
 Renders a complex table layout. The following example shows a JSON form along with the rendered UI. 
