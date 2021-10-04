@@ -137,78 +137,71 @@ Each element in the form array can either:
 Below is a typical example of a JSON form:
 
 ```javascript
-
-  "form": [
-    {
-      "type": "validator",
-      "url": "/devops/setup/bm-helper/helper.html"
-    },
-    {
-      "type": "text",
-      "readonly": false,
-      "title": {
-        "$ref": "#/messages/deploy.appName"
-      },
-      "key": "prod-app-name"
-    },
-    {
-      "type": "table",
-      "columnCount": 4,
-      "widths": [
-        "15%",
-        "28%",
-        "28%",
-        "28%"
-      ],
-      "items": [
-        {
-          "type": "label",
-          "title": ""
+    "form": [{
+            "type": "validator",
+            "url": "/devops/validator/validator-v1.html"
         },
         {
-          "type": "label",
-          "title": {
-            "$ref": "#/messages/region"
-          }
+            "type": "text",
+            "readonly": false,
+            "title": {
+                "$ref": "#/messages/deploy.appName"
+            },
+            "key": "prod-app-name"
         },
         {
-          "type": "label",
-          "title": {
-            "$ref": "#/messages/organization"
-          }
+            "type": "password",
+            "readonly": false,
+            "title": {
+                "$ref": "#/messages/deploy.apiKeyTitle"
+            },
+            "key": "api-key"
         },
         {
-          "type": "label",
-          "title": {
-            "$ref": "#/messages/space"
-          }
-        },
-        {
-          "type": "label",
-          "title": {
-            "$ref": "#/messages/prodStage"
-          }
-        },
-        {
-          "type": "select",
-          "key": "prod-region"
-        },
-        {
-          "type": "select",
-          "key": "prod-organization"
-        },
-        {
-          "type": "select",
-          "key": "prod-space",
-          "readonly": false
+            "type": "table",
+            "columnCount": 3,
+            "widths": [
+                "33%",
+                "33%",
+                "33%"
+            ],
+            "items": [{
+                    "type": "label",
+                    "title": {
+                        "$ref": "#/messages/region"
+                    }
+                },
+                {
+                    "type": "label",
+                    "title": {
+                        "$ref": "#/messages/organization"
+                    }
+                },
+                {
+                    "type": "label",
+                    "title": {
+                        "$ref": "#/messages/space"
+                    }
+                },
+                {
+                    "type": "select",
+                    "key": "prod-region"
+                },
+                {
+                    "type": "select",
+                    "key": "prod-organization"
+                },
+                {
+                    "type": "select",
+                    "key": "prod-space",
+                    "readonly": false
+                }
+            ]
         }
-      ]
-    }
-  ]
-} 
+    ]
 ```
 
-Here is the screenshot of UI generated using [deploy.json](https://github.com/open-toolchain/simple-toolchain/blob/master/.bluemix/deploy.json):
+Here is the screenshot of UI generated using [deploy.json](https://github.com/open-toolchain/simple-toolchain-hosted/blob/master/.bluemix/deploy.json):
 
 ![Rendered Object](https://github.com/open-toolchain/sdk/blob/master/images/pipeline_custom.png)
 
