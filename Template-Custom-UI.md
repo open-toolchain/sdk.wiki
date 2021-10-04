@@ -589,12 +589,35 @@ Renders a group of controls that will be initially hidden but can be shown when 
     }
 ```
 
-**Child controls hidden:**  
+_Child controls hidden:_  
 ![Accordion closed](https://github.com/open-toolchain/sdk/blob/master/images/controls_accordion_closed.png)
 
-**Child controls revealed:**  
+_Child controls revealed:_  
 ![Accordion open](https://github.com/open-toolchain/sdk/blob/master/images/controls_accordion_open.png)
 
+### radiogroup
+
+Renders a set of options allowing the selection of one.
+
+```
+    {
+        "type": "radiogroup",
+        "key": "deploy-option",
+        "title": "Deployment options:",
+        "display": {
+            "orientation": "horizontal"
+        },
+        "enum": [{
+            "name": "Rolling",
+            "value": "rolling"
+        }, {
+            "name": "Blue green",
+            "value": "blue-green"
+        }]
+    }
+```
+
+![Radiogroup](https://github.com/open-toolchain/sdk/blob/master/images/controls_radiogroup.png)
 
 
 
