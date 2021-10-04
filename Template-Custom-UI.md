@@ -234,10 +234,10 @@ Each property object contains the following elements:
    * [selectfieldset](#selectfieldset)
    * [table](#table)
    * [icon](#icon)
-   * [accordion] (#accordion)
-   * [radiogroup] (#radiogroup)
-   * [tilegroup] (#tilegroup)
-   * [info] (#info)
+   * [accordion](#accordion)
+   * [radiogroup](#radiogroup)
+   * [tilegroup](#tilegroup)
+   * [notification](#notification)
    * [validator](#validator)
 
 In addition, an object can contain a special property `enum` to define a set of named constants. The details section for UI elements explains how this property is being rendered on the UI.
@@ -539,6 +539,29 @@ Renders a group of related elements in a form.
 }
 ```
 
-### info
+### notification
+
+A notification renders a colourful information box in three possible styles - info, warning and error. 
+
+```
+    {
+      "type": "notification",
+      "display": {
+        "style": "warning",
+        "title": {
+          "$ref": "#/messages/wizard.evidence.cos.notification.title"
+        },
+        "subtitle": {
+          "$ref": "#/messages/wizard.evidence.cos.notification.sutitle"
+        },
+        "showInAdvancedMode": true,
+        "advancedModePosition": "bottom",
+        "controlId": "cos-warning"
+      }
+    }
+``` 
+
+![Notification](https://github.com/open-toolchain/sdk/blob/master/images/controls_notification.png)
+
 
 
