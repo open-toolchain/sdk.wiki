@@ -563,5 +563,35 @@ A notification renders a colourful information box in three possible styles - in
 
 ![Notification](https://github.com/open-toolchain/sdk/blob/master/images/controls_notification.png)
 
+### accordion
+
+```
+    {
+        "type": "accordion",
+        "title": "Application access details",
+        "items": [{
+            "type": "text",
+            "readonly": false,
+            "title": {
+                "$ref": "#/messages/deploy.appName"
+            },
+            "key": "app-name"
+        }, {
+            "type": "password",
+            "readonly": false,
+            "title": {
+                "$ref": "#/messages/deploy.apikey"
+            },
+            "key": "api-key"
+        }]
+    }
+```
+
+![Accordion closed](https://github.com/open-toolchain/sdk/blob/master/images/controls_accordion_closed.png)
+
+![Accordion open](https://github.com/open-toolchain/sdk/blob/master/images/controls_accordion_open.png)
+
+
+
 
 
