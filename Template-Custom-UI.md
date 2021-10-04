@@ -264,6 +264,26 @@ Renders as a checkbox. Uses the *title* attribute for a label. If *description* 
 }
 ```
 
+A `toggle` control can also be used to render a `boolean` type:
+```
+    "key-protect": {
+      "title": {
+        "$ref": "#/messages/wizard.vault.keyProtect.title"
+      },
+      "description": {
+        "$ref": "#/messages/wizard.vault.keyProtect.description"
+      },
+      "type": "boolean",
+      "display": {
+        "component": "toggle",
+        "style": "card"
+      }
+    }
+```
+![Toggle](https://github.com/open-toolchain/sdk/blob/master/images/controls_toggle.png)
+
+The `card` style renders a border around the `toggle` whereas `standalone` does not.
+
 ### string
 
 Renders as a textbox, *title* appears as label.
