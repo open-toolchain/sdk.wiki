@@ -103,7 +103,11 @@ Each element in the form array can either:
         ....
         "prod-space": {
            "description": "IBM Cloud space",
-           "type": "string"
+           "type": "string",
+            "validator": {
+                "v-type": "cf-space",
+                "params": ["prod-organization"]
+            }
         }
         ....
      }
