@@ -44,17 +44,36 @@ Specify the properties that you want returned from this UI. The property's name 
 ```javascript
     "type": "object",
     "properties": {
+        "api-key": {
+            "description": "IBM Cloud Api Key"
+            "type": "string",
+            "validator": {
+                "v-type": "api-key"
+            }
+        },
         "prod-region": {
             "description": "IBM Cloud region",
-            "type": "string"
+            "type": "string",
+            "validator": {
+                "v-type": "cf-region",
+                "params": ["api-key"]
+            }
         },
         "prod-organization": {
             "description": "IBM Cloud org",
-            "type": "string"
+            "type": "string",
+            "validator": {
+                "v-type": "cf-org",
+                "params": ["prod-region"]
+            }        
         },
         "prod-space": {
             "description": "IBM Cloud space",
-            "type": "string"
+            "type": "string",
+            "validator": {
+                "v-type": "cf-space",
+                "params": ["prod-organization"]
+            }
         },
         "prod-app-name": {
             "description": "App name description",
