@@ -82,6 +82,7 @@ Specify the properties that you want returned from this UI. The property's name 
         }
     },
 ```
+For an explanation of the `validator` object see [Validator-v1#the-validator-object](Validator-v1#the-validator-object).
 ### Required fields
 Adds an asterisk after all field names (for properties of type `string`):
 
