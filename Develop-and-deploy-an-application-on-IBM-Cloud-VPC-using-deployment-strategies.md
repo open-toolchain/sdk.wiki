@@ -202,7 +202,7 @@ To know more about the CD pipeline run for the deployment strategy,
 ##### [Setup deployment target for Rolling](https://github.com/open-toolchain/sdk/wiki/Understanding-the-deployment-strategies#rolling-update)
 ![Deployment Target Rolling](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/vpc/setup/dep_target_rolling.png)
 
-###### VPC details
+###### Configure VPC details
 
 This sub-step configures the toolchain with information about the Virtual Private Cloud (VPC) and the Virtual Server Instances (VSI) that you have provisioned using IBM Cloud Schematics and Terraform in the **Select the Deployment Strategy** step.    
 
@@ -221,7 +221,7 @@ The toolchain requires login to the VSI's within the VPC to deploy the applicati
 
 The sample application deployed on the VSI's in your VPC exposes a simple web page on port 8080. To make the application available over the internet using a DNS name and also to load balance the traffic between multiple VSI's running the application, the terraform template provisions an Application Load Balancer. All the VSI's running the application form the backend pool of servers for the load balancer.
 
-The toolchain uses the details for the load balancer and backend pool to configure and redirect the live application traffic during the deployment process so that no traffic is routed to the VSI on which deployment is being performed. 
+The toolchain uses the details for the load balancer and backend pool to configure and redirect the live application traffic during the **rolling deployment process** so that no traffic is routed to the VSI on which deployment is being performed. 
 
 1. From the drop-down _Load Balancer name_, select the application load balancer provisioned by the terraform template.
 2. Select the _Backend pool name_, for the load balancer selected in the previous step.
@@ -230,10 +230,77 @@ The toolchain uses the details for the load balancer and backend pool to configu
 
 ##### [Setup deployment target for Blue-Green](https://github.com/open-toolchain/sdk/wiki/Understanding-the-deployment-strategies#blue-green-deployment)
 ![Deployment Target Blue-Green](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/vpc/setup/dep_target_bg.png)
+
+###### Configure VPC details
+
+This sub-step configures the toolchain with information about the Virtual Private Cloud (VPC) and the Virtual Server Instances (VSI) that you have provisioned using IBM Cloud Schematics and Terraform in the **Select the Deployment Strategy** step.    
+
+1. From the drop-down _Virtual Private Cloud Region_, select the region in which you have provisioned the Virtual Private Cloud.
+2. Drop-down _Virtual Private Cloud Name_ will provide you a list of all the VPC's present in the region of your selection. Select the VPC that you provisioned using the terraform template.
+3. All the Virtual Server Instances in your VPC requires a username and ssh key to log in and perform the deployment operation. Provide the _Username for VPC Instances_ that you configured while provisioning.
+4. Provide the _Base64 Encoded SSH Key for VPC Instances_ that you configured while provisioning instances.      
+
+###### Configure Bastion Host details
+
+The Terraform template also creates an additional VSI to be used as a bastion host. Bastion host provides a secure way to connect to the VSI's within your VPC to carry out deployment and maintenance tasks. The bastion host connects to the VSI's over SSH by using the credentials (username and ssh key) that you configure in the sub-step above. 
+
+The toolchain requires login to the VSI's within the VPC to deploy the application binary, start/stop the application, download the third-party dependency to run the application. All these tasks are achieved by using SSH-Tunneling with the bastion host. Please note that the toolchain uses the same credentials to log in to the bastion host as is used by the bastion host to connect to the VSI's. 
+
+###### Configure Load Balancer details
+
+The sample application deployed on the VSI's in your VPC exposes a simple web page on port 8080. To make the application available over the internet using a DNS name and also to load balance the traffic between multiple VSI's running the application, the terraform template provisions an Application Load Balancer. All the VSI's running the application form the backend pool of servers for the load balancer.
+
+The toolchain uses the details for the load balancer and 2 backend pools to configure and redirect the live application traffic during the **blue-green deployment process**. The blue backend pool and green backend pool contain exactly the same number of VSI's. At any given time only one of the pools actively serves the live traffic while the other remains idle running an older version of the application. The load balancer swaps or toggles the backend pool serving live traffic with each deployment. So while the blue backend pool is active currently, the next deployment will deploy the application on VSI's in the green backend pool and make it active while the blue backend pool goes passive.
+
+1. From the drop-down _Load Balancer name_, select the application load balancer provisioned by the terraform template.
+2. Select the _Blue Backend pool name_, for the load balancer selected in the previous step.
+3. Select the _Green Backend pool name_, for the load balancer selected in the previous step.
+
 ![Deployment Target Blue-Green Explain](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/vpc/setup/dep_target_bg_explain.png)
 
 ##### [Setup deployment target for Canary](https://github.com/open-toolchain/sdk/wiki/Understanding-the-deployment-strategies#canary-release)
 ![Deployment Target Canary](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/vpc/setup/dep_target_canary.png)
+
+###### Configure VPC details
+
+This sub-step configures the toolchain with information about the Virtual Private Cloud (VPC) and the Virtual Server Instances (VSI) that you have provisioned using IBM Cloud Schematics and Terraform in the **Select the Deployment Strategy** step.    
+
+1. From the drop-down _Virtual Private Cloud Region_, select the region in which you have provisioned the Virtual Private Cloud.
+2. Drop-down _Virtual Private Cloud Name_ will provide you a list of all the VPC's present in the region of your selection. Select the VPC that you provisioned using the terraform template.
+3. All the Virtual Server Instances in your VPC requires a username and ssh key to log in and perform the deployment operation. Provide the _Username for VPC Instances_ that you configured while provisioning.
+4. Provide the _Base64 Encoded SSH Key for VPC Instances_ that you configured while provisioning instances.      
+
+###### Configure Bastion Host details
+
+The Terraform template also creates an additional VSI to be used as a bastion host. Bastion host provides a secure way to connect to the VSI's within your VPC to carry out deployment and maintenance tasks. The bastion host connects to the VSI's over SSH by using the credentials (username and ssh key) that you configure in the sub-step above. 
+
+The toolchain requires login to the VSI's within the VPC to deploy the application binary, start/stop the application, download the third-party dependency to run the application. All these tasks are achieved by using SSH-Tunneling with the bastion host. Please note that the toolchain uses the same credentials to log in to the bastion host as is used by the bastion host to connect to the VSI's. 
+
+###### Configure Load Balancer details
+
+The sample application deployed on the VSI's in your VPC exposes a simple web page on port 8080. To make the application available over the internet using a DNS name and also to load balance the traffic between multiple VSI's running the application, the terraform template provisions an Application Load Balancer. All the VSI's running the application form the backend pool of servers for the load balancer.
+
+The toolchain uses the details for the load balancer and 1 backend pool to configure and redirect the live application traffic during the **canary deployment process**. The toolchain leverages the **weighted round-robin** strategy to gradually increase the traffic to the instances with the new version of the application deployed while decreasing the traffic to the instances with the older ones.
+
+1. From the drop-down _Load Balancer name_, select the application load balancer provisioned by the terraform template.
+2. Select the _Backend pool name_, for the load balancer selected in the previous step.
+
+###### Configure Instance Groups details
+
+The instance group provides a logical grouping of VSI's running the same version of the application. The terraform template creates two instance groups with exactly the same number and identical configurations for the VSI's. These instance groups are internally identified as **canary** and **prod**. At any given time only VSI's that belong to one of the two instance groups actively serves the live traffic while the other remains idle running an older version of the application. 
+
+During a canary deployment, the toolchain deploys the application to the VSI's of the **canary** instance group while the VSI's in the **prod** keeps serving the live traffic. 
+
+1. From the drop-down _Instance group 1_, select the instance group provisioned by the terraform template.
+2. From the drop-down _Instance group 2_, select the other instance group provisioned by the terraform template.
+
+###### Configure Canary Rollout details
+
+Once deployment succeeds, the toolchain configures the backend pool to gradually increase traffic to the instances in the **canary** instance group while simultaneously decreasing the traffic to instances in the **prod** instance group. 
+
+1. _Canary step size_ defines how much amount of traffic needs to be redirected to a new release of Canary deployment. 
+2. _Canary step interval_ defines interval time between each Canary test to move to the new release of Canary deployment.
+
 ![Deployment Target Canary Explain](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/vpc/setup/dep_target_canary_explain.png)
 
 ##### [Setup deployment target for Basic]
