@@ -202,7 +202,7 @@ To know more about the CD pipeline run for the deployment strategy,
 ##### [Setup deployment target for Rolling](https://github.com/open-toolchain/sdk/wiki/Understanding-the-deployment-strategies#rolling-update)
 ![Deployment Target Rolling](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/vpc/setup/dep_target_rolling.png)
 
-###### Configure Virtual Server Instances details
+###### VPC details
 
 This sub-step configures the toolchain with information about the Virtual Private Cloud (VPC) and the Virtual Server Instances (VSI) that you have provisioned using IBM Cloud Schematics and Terraform in the **Select the Deployment Strategy** step.    
 
@@ -212,6 +212,19 @@ This sub-step configures the toolchain with information about the Virtual Privat
 4. Provide the _Base64 Encoded SSH Key for VPC Instances_ that you configured while provisioning instances.      
 
 ###### Configure Bastion Host details
+
+The Terraform template also creates an additional VSI to be used as a bastion host. Bastion host provides a secure way to connect to the VSI's within your VPC to carry out deployment and maintenance tasks. The bastion host connects to the VSI's over SSH by using the credentials (username and ssh key) that you configure in the sub-step above. 
+
+The toolchain requires login to the VSI's within the VPC to deploy the application binary, start/stop the application, download the third-party dependency to run the application. All these tasks are achieved by using SSH-Tunneling with the bastion host. Please note that the toolchain uses the same credentials to log in to the bastion host as is used by the bastion host to connect to the VSI's. 
+
+###### Configure Load Balancer details
+
+The sample application deployed on the VSI's in your VPC exposes a simple web page on port 8080. To make the application available over the internet using a DNS name and also to load balance the traffic between multiple VSI's running the application, the terraform template provisions an Application Load Balancer. All the VSI's running the application form the backend pool of servers for the load balancer.
+
+The toolchain uses the details for the load balancer and backend pool to configure and redirect the live application traffic during the deployment process so that no traffic is routed to the VSI on which deployment is being performed. 
+
+1. From the drop-down _Load Balancer name_, select the application load balancer provisioned by the terraform template.
+2. Select the _Backend pool name_, for the load balancer selected in the previous step.
 
 ![Deployment Target Rolling Explain](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/vpc/setup/dep_target_rolling_explain.png)
 
