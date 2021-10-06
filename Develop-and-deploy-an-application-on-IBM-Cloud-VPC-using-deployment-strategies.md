@@ -317,15 +317,15 @@ You can start a CD pipeline in either of the following ways:
 * Trigger the CD pipeline manually.
 * Automatically after every `Merge` action in Inventory Repository. After the merge, you must manually trigger the run of CD Pipeline. A GRIT trigger is set up to trigger an automatic CD Pipeline, but is disabled by default and can be enabled after the first promotion.
 
-![CD Pipeline triggers for rolling deployment](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/cd_pipeline_triggers_rolling.png)
+![CD Pipeline triggers for rolling deployment](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/vpc/explore/cd_pipeline_triggers_rolling.png)
 
 In this strategy, the deployment happens without any downtime by incrementally updating all production instances with the new version of the software. 
 
 Rollback requires redeploying the previous release, which may not be immediate.
 
-Once the CD pipeline run is successful, the app URL can be found under the `perform deployment` step of the CD pipeline.
+Once the CD pipeline run is successful, the app URL can be found under the `deploy` step of the CD pipeline.
 
-![app url rolling](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/app_url_rolling.png)
+![app url rolling](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/vpc/explore/app_url_rolling.png)
 
 ##### [Explore the Blue-Green deployment](https://github.com/open-toolchain/sdk/wiki/Understanding-the-deployment-strategies#blue-green-deployment)
 
@@ -339,28 +339,28 @@ The CD pipeline offers three triggers for the blue-green deployment.
   * Automatically after every `Merge` action in Inventory Repository.
 * The third trigger is provided for a switch between blue and green deployment for an automated and faster rollback.
 
-![CD Pipeline triggers for rolling deployment](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/blue-green/cd_pipeline_triggers.png)
+![CD Pipeline triggers for blue-green deployment](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/vpc/explore/blue-green/cd_pipeline_triggers.PNG)
 
 This tutorial shows how the blue-green deployment strategy works using the sample app.
 
 a. Run the manual trigger from the CD pipeline to deploy the first version of the app.
 
-![CD pipeline manual trigger](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/blue-green/execute_manual_trigger.png)
+![CD pipeline manual trigger](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/vpc/explore/blue-green/cd_manual_run_successful.PNG)
 
 b. Wait till the CD Pipeline run is completed and successful.
 
-![CD pipeline manual run](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/blue-green/cd_manual_run_successful.png)
+![CD pipeline manual run](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/vpc/explore/blue-green/cd_manual_run_successful.PNG)
 
 c. Once, the CD Pipeline run is successful, the app URL can be found under the `release` step of the CD pipeline
 
-![app url blue-green](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/blue-green/app_url.png)
+![app url blue-green](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/vpc/explore/blue-green/app_url.png)
 
-d. Check the app is runnig.
-![app running blue-green](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/blue-green/application_running.png)
+d. Check the app is running.
+![app running blue-green](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/vpc/explore/blue-green/application_running.png)
 
 e. Now, update the app code and commit your changes. For the sample app, we will update the welcome message displayed on the app. This can be done by navigating to the sample app repo tile on the toolchain page and updating the welcome message in `utils.js`
 
-![updating the app code](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/blue-green/app_message_update.png)
+![updating the app code](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/vpc/explore/blue-green/app_message_update.png)
 
 f. Observe that it will initiate the CI pipeline. Wait till the CI pipeline is successfully completed.
 
@@ -368,15 +368,15 @@ g. Once the CI pipeline is completed, run the manual trigger from the CD pipelin
 
 h. Check the app URL again to notice the updated app has been deployed.
 
-![updated app deployed blue-green](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/blue-green/updated_app_running.png)
+![updated app deployed blue-green](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/vpc/explore/blue-green/updated_app_running.png)
 
 i. Both the app versions are now running simultaneously. All the network traffic is currently flowing to the updated app. To test the rollback, run the `switch-blue-green` trigger from the CD pipeline and wait for it to get completed and successful.
 
-![run CD switch trigger](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/blue-green/execute_switch_trigger.png)
+![run CD switch trigger](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/vpc/explore/blue-green/execute_switch_trigger.png)
 
 j. Check the same app URL again to find that you can see the old version of the app again.
 
-![automated rollback blue-green](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/explore/blue-green/application_running.png)
+![automated rollback blue-green](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/vpc/explore/blue-green/application_running.png)
 
 g. You can run the switch trigger multiple times to keep alternating between the old and new versions of the app.
 
