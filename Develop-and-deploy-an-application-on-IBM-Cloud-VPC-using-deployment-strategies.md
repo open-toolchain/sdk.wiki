@@ -187,7 +187,7 @@ To start the CI Pipeline, navigate back to the merge request created earlier in 
 
 After the CI Pipeline run is successful, click to explore the steps executed by the pipeline.
 
-![CI pipeline successful](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/vpc/explore/ci_pipeline_success.png)
+![CI pipeline successful](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/vpc/explore/ci_pipeline_success.PNG)
 
 #### Continuous Deployment (CD) pipeline
 
