@@ -5,13 +5,10 @@ Services form the backbone of your template, providing the integrations that you
 
 Here is a current list of the services available to be used in your template.  
 
-* [Alert Notification](#alertnotification)
-* [Availability Monitoring](#apm)
 * [Artifactory](#artifactory)
 * [Other tool](#customtool)
 * [DevOps Insights](#draservicebroker)
 * [Application Security on Cloud](#appscan)
-* [Cloud Event Management](#eventmanagement)
 * [GitHub Enterprise](#github)
 * [GitHub](#githubpublic)
 * [Whitewater GitHub Enterprise](#github_integrated)
@@ -30,51 +27,6 @@ Here is a current list of the services available to be used in your template.
 * [SonarQube](#sonarqube)
 * [Timeline Analytics](#timeline)
 * [UrbanCode Deploy](#urbancodedeploy)
-  
-
-## <a name=alertnotification></a>Alert Notification
-
-Receive notifications about issues during your DevOps process. Spend more time innovating, confident that you're not ignoring critical issues.
-
- If you don't have an IBM&reg; Alert Notification account, [sign up for one](https://console.ng.bluemix.net/catalog/services/ibm-alert-notification/).
-
-### id:  
-
-alertnotification
-
-### properties:
-
-name: api_url  
-
-type: string  
-
-description: Type the URL that is shown on the "Manage API Keys" page of the Alert Notification service; for example: https://ibmnotifybm.mybluemix.net/api/alerts/v1.  
-
-***
-name: api_key_name  
-
-type: string  
-
-description: Type the name of an API key that was created on the "Manage API Keys" page of the Alert Notification service.  
-
-***
-name: api_key_pass  
-
-type: string  
-
-description: Type the password that the Alert Notification service generated for this API key.  
-
-***
-  
-
-## <a name=apm></a>Availability Monitoring
-
-Test, monitor, and improve your application’s health as you build it using IBM&reg; IBM Cloud Availability Monitoring. Isolate problems, identify patterns, and improve performance before users are affected. Test your app from locations around the world, integrate with delivery pipelines, and gain insights on how to continuously optimize your code.
-
-### id:  
-
-apm
-
   
 
 ## <a name=artifactory></a>Artifactory
@@ -281,16 +233,6 @@ type: string
 description: Type the URL of the instance of Application Security on Cloud that you want to open when the card is clicked. 
 
 ***
-  
-
-## <a name=eventmanagement></a>Cloud Event Management
-
-Help your DevOps team achieve reliable operational health, service quality, and continuous improvement goals using the IBM Cloud Event Management for IBM Cloud service. Harness disparate sources of measurement, synchronize your teams, and expedite mean time to repair, all with immediate time to value and low total cost of ownership.
-
-### id:  
-
-eventmanagement
-
   
 
 ## <a name=github></a>GitHub Enterprise
