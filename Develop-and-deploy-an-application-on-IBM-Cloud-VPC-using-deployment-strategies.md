@@ -64,9 +64,11 @@ Review the default information for the toolchain settings. The toolchain's name 
 
 ### Select the Deployment Strategy
 
-The toolchain creates a Continuous Deployment Pipeline to deploy the application (executable java jar) on virtual machine instances within VPC. Select from one of the deployment strategies Rolling, Blue-Green, or Canary. Based on your selection, additional details need to be provided in the Deployment Target step. 
+The toolchain creates a Continuous Deployment Pipeline to deploy the application (executable java jar for the sample) on virtual machine instances within VPC. Select from one of the deployment strategies Rolling, Blue-Green, or Canary. Each deployment strategy requires a different configuration of VPC Infrastructure. Therefore, it's required to first create the appropriate configuration and then return to this step to proceed further with the toolchain setup. 
 
 ![VPC deployment strategies](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/vpc/setup/selection-rolling.png)
+
+Clicking on the link provided in the tile takes you to the IBM Cloud Schematics page. For more help on using IBM Cloud Schematics refer to the [documentation](). 
 
 ### Configure application repository
 
@@ -199,6 +201,18 @@ To know more about the CD pipeline run for the deployment strategy,
 
 ##### [Setup deployment target for Rolling](https://github.com/open-toolchain/sdk/wiki/Understanding-the-deployment-strategies#rolling-update)
 ![Deployment Target Rolling](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/vpc/setup/dep_target_rolling.png)
+
+###### Configure Virtual Server Instances details
+
+This sub-step configures the toolchain with information about the Virtual Private Cloud (VPC) and the Virtual Server Instances (VSI) that you have provisioned using IBM Cloud Schematics and Terraform in the **Select the Deployment Strategy** step.    
+
+1. From the drop-down _Virtual Private Cloud Region_, select the region in which you have provisioned the Virtual Private Cloud.
+2. Drop-down _Virtual Private Cloud Name_ will provide you a list of all the VPC's present in the region of your selection. Select the VPC that you provisioned using the terraform template.
+3. All the Virtual Server Instances in your VPC requires a username and ssh key to log in and perform the deployment operation. Provide the _Username for VPC Instances_ that you configured while provisioning.
+4. Provide the _Base64 Encoded SSH Key for VPC Instances_ that you configured while provisioning instances.      
+
+###### Configure Bastion Host details
+
 ![Deployment Target Rolling Explain](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/vpc/setup/dep_target_rolling_explain.png)
 
 ##### [Setup deployment target for Blue-Green](https://github.com/open-toolchain/sdk/wiki/Understanding-the-deployment-strategies#blue-green-deployment)
