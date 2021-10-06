@@ -383,6 +383,62 @@ g. You can run the switch trigger multiple times to keep alternating between the
 
 ##### Explore the Canary release
 
+The Canary deployment strategy deploys a new release in parallel with the original production environment (similar to Blue-Green), with no downtime. In this case, the amount of traffic that is sent to both the updated and original instances is managed, so that the new version can be experienced by a controlled subset of the users while deployment is proceeding. Over time, the traffic being sent to the new version is increased until all traffic is being sent there, at which point the old production environment can be stopped. For rapid rollback, while deployment is in progress, all traffic can be routed back to the original production environment.
+
+The CD pipeline offers three triggers for the blue-green deployment.
+
+* You can start a CD pipeline in either of the following ways:
+  * Trigger the CD pipeline manually.
+  * Automatically after every Merge action in Inventory Repository.
+* The third trigger, `abort-deployment`, helps abort an ongoing canary deployment and revert all the traffic to the original production environment.
+
+![CD Pipeline triggers for canary deployment](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/vpc/explore/canary/cd_pipeline_triggers.PNG)
+
+This tutorial shows how the blue-green deployment strategy works using the sample app.
+
+a. Run the manual trigger from the CD pipeline to deploy the first version of the app.
+
+![CD pipeline manual trigger](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/vpc/explore/canary/execute_manual_trigger.PNG)
+
+b. Wait till the CD Pipeline run is completed and successful.
+
+![CD pipeline successful](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/vpc/explore/canary/cd_manual_run_successful.PNG)
+
+c. Once, the CD Pipeline run is successful, the app URL can be found under the `prod-deployment` step of the CD pipeline.
+![Find app url](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/vpc/explore/canary/app_url.PNG)
+
+d. Check the app is runnig.
+
+![Canary app running](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/vpc/explore/canary/app_runnig.png)
+
+e. e. Now, update the app code and commit your changes. For the sample app, we will update the welcome message displayed on the app. This can be done by navigating to the sample app repo tile on the toolchain page and updating the welcome message in `utils.js`
+
+![update the app code](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/vpc/explore/canary/app_msg_update.png)
+
+f. Observe that it will initiate the CI pipeline. Wait till the CI pipeline is successfully completed.
+
+g. Once the CI pipeline is completed, run the manual trigger from the CD pipeline as explained earlier. The step `canary deployment` will deploy the new release immediately. Post that the step `canary-test` will run for the time decided by `Canary step size` and `Canary step interval` mentioned in the setup step. In this step, the traffic will be incrementally diverted to the new release.
+
+![Canary test steps](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/vpc/explore/canary/canary_deployment_successul.png)
+
+h. Once the `canary-test` step is complete, the new release will be accessible on the app URL
+
+![New app url](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/vpc/explore/canary/new_app_runnig.PNG)
+
+i. When the `canary-test` step is running, you can abort the process of diverting network traffic to a new release by running the `abort-deployment` trigger and send all the traffic to the original production environment.
+
+![abort deployment traiggerd](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/vpc/explore/canary/execute_abort_deployment_trigger.png)
+
+j. Wait for the abort deployment trigger to complete and check the app URL points back to the original production environment.
+
+![abort deployment successful](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/vpc/explore/canary/abort_deploymet_trigger_successful.png)
+
+i. After the `abort-deployment` CD pipeline run is complete, the parallel running CD pipeline run for the new production environment is aborted and marked as failed.
+
+![new release deployment failed](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/vpc/explore/canary/canary_deployment_abort_triggered.png)
+
+j. Please note the `abort-deployment` trigger works only when the `canary-test` step is running. Once that step is successful, you cannot revert to the original traffic using this trigger. The old app will have to be redeployed using the manual trigger as explained earlier.
+
 ## Related content
 
 * [Getting started with clusters](/docs/containers?topic=containers-getting-started)
