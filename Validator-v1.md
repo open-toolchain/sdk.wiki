@@ -184,6 +184,6 @@ The above configuration yields the following form:
 
 ## Upgrading from older validators
 
-To upgrade your validator to `validator-v1` you must change the `url` of the `form.validator` object to `/devops/validator/validator-v1.html`. Then for each property that requires population/validation support you should add a `validator` object defining it's `v-type` and input `params`. See [adding the validator to your schema](##adding-the-validator-to-your-schema) for more information.
+To upgrade your validator to `validator-v1` you must change the `url` of the `form.validator` object to `/devops/validator/validator-v1.html`. Then for each property that requires population/validation support you should add a `validator` object defining it's `v-type` and input `params`. See [adding the validator to your schema](#adding-the-validator-to-your-schema) for more information.
 
   
