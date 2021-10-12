@@ -182,6 +182,7 @@ You can see from the property objects that `region` and `resource-group` are inp
 The above configuration yields the following form:
 ![](https://github.com/open-toolchain/sdk/blob/master/images/validator-v1-keyprotect.png)
 
+## Upgrading from older validators
 
 
   
