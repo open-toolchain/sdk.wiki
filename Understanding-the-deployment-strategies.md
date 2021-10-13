@@ -1,6 +1,3 @@
-<!-- Please refer to the [deployment strategies](/docs/ContinuousDelivery?topic=ContinuousDelivery-ds_definition) documentation to understand the definitions and more details about them. -->
-<!-- original git url: https://github.ibm.com/cloud-docs/ContinuousDelivery/blob/source/deployment_strategies_definition.md -->
-
 A deployment strategy is a way to change or update an application in a production environment in a controlled manner. This can be important for many reasons, including:
 
 * Avoiding application downtime
