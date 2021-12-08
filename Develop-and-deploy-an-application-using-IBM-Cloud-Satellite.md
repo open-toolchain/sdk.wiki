@@ -12,7 +12,6 @@ This tutorial uses Rolling deployment strategy that has Kubernetes [cluster grou
 **TODO**: 
 1.check all urls working.
 2. Need to get all images.
-3. Remove all tags
 
 You can use a deployment strategy to update an application in a production environment, in a controlled manner. Using a deployment strategy can provide the following benefits:
 
@@ -21,7 +20,7 @@ You can use a deployment strategy to update an application in a production envir
 * Limit the impact of production issues to a subset of users.
 * Enable rapid rollback to the previous version if issues are found.
 
-Many possible deployment strategies are available. In general, they depend on running multiple instances of the application and managing how the various instances are updated. You can pre-configure the following common deployment strategy in Continuous Delviery withIBM Cloud Satellite as the deployment mechanism:
+Many possible deployment strategies are available. In general, they depend on running multiple instances of the application and managing how the various instances are updated. You can pre-configure the following common deployment strategy in Continuous Delivery with IBM Cloud Satellite as the deployment mechanism:
 
 Rolling update
 :   Similar to the Basic strategy, this deployment strategy is simple, fast, and has low runtime resource requirements. However, because each running instance is taken down and updated individually, avoiding downtime, rollback requires you to deploy the previous release again. This time consuming approach might cause issues if the current version of the app in production is broken.
@@ -31,13 +30,13 @@ Rolling update
 
 Before you start this tutorial, make sure that you have the following resources in place:
 
-* An [IBM Cloud account](https://cloud.ibm.com/registration). Depending on your IBM Cloud account type, access to certain resources might be limited. Depending on your account plan limits, certain capabilities that are required by some of the deployment strategies might not be available. For more information about IBM CLoud accounts, see [Setting up your IBM Cloud account](/docs/account?topic=account-account-getting-started) and [Upgrading your account](/docs/account?topic=account-upgrading-account).
+* An [IBM Cloud account](https://cloud.ibm.com/registration). Depending on your IBM Cloud account type, access to certain resources might be limited. Depending on your account plan limits, certain capabilities that are required by some of the deployment strategies might not be available. For more information about IBM Cloud accounts, see [Setting up your IBM Cloud account](/docs/account?topic=account-account-getting-started) and [Upgrading your account](/docs/account?topic=account-upgrading-account).
 
-* A [Kubernetes cluster](/docs/containers?topic=containers-getting-started) and an API key. You can create these resources by using either the UI or the CLI. The cluster might take some time to provision. As the cluster is created, it progresses through the Deploying, Pending, and Ready stages. For more information about Kubernetes clusters, see [Kubernetes clusters](/docs/containers?topic=containers-clusters). Although you can use Rolling and Blue-Green deployments for Lite plans, you must create a Kubernetes cluster for Standard plans.
+* A [Kubernetes cluster](/docs/containers?topic=containers-getting-started) and an API key. You can create these resources by using either the UI or the CLI. The cluster might take some time to provision. As the cluster is created, it progresses through the Deploying, Pending, and Ready stages. For more information about Kubernetes clusters, see [Kubernetes clusters](/docs/containers?topic=containers-clusters).
 
 * The toolchain needs a [Satellite cluster group](https://cloud.ibm.com/docs/satellite?topic=satellite-setup-clusters-satconfig) with required cluster created upfront.
 
-* This toolchain supports a Satellite Cluster Group that contains only one type of cluster(either IBM Kubernetes Cluster or RedHat OpenShift).
+* This toolchain supports a Satellite Cluster Group that contains only one type of cluster (either IBM Kubernetes Cluster or RedHat OpenShift).
 
 * An instance of the [Continuous Delivery](/docs/ContinuousDelivery?topic=ContinuousDelivery-getting-started) service.
 
@@ -54,8 +53,8 @@ Before you start this tutorial, make sure that you have the following resources 
 
 ### Related content
 
-* [Getting started with Continuous Delivery](/docs/ContinuousDelivery?topic=ContinuousDelivery-getting-started)
-* [Getting started with clusters](/docs/containers?topic=containers-getting-started)
+* [Getting started with Continuous Delivery](https://cloud.ibm.com/docs/ContinuousDelivery?topic=ContinuousDelivery-getting-started)
+* [Getting started with clusters](https://cloud.ibm.com/docs/containers?topic=containers-getting-started)
 * [Getting started with toolchains](https://cloud.ibm.com/devops/getting-started)
 
 
@@ -117,9 +116,9 @@ The inventory repo records the details of the artifacts that are built by the co
 
 Several tools within this toolchain require secrets, such as an IBM Cloud API key. You must securely store all secrets in a secrets vault and reference them as required by the toolchain.
 
-Using IBM Cloud, you can choose from various secrets management and data protection offerings that help you to protect your sensitive data and centralize your secret. In the Secrets step, you can specify which secret vault integrations to add or remove from your toolchain. For more information about adding and removing vault integrations, including prerequisites and by using hints, see [Managing IBM Cloud secrets](/docs/secrets-manager?topic=secrets-manager-manage-secrets-ibm-cloud). 
+Using IBM Cloud, you can choose from various secrets management and data protection offerings that help you to protect your sensitive data and centralize your secret. In the Secrets step, you can specify which secret vault integrations to add or remove from your toolchain. For more information about adding and removing vault integrations, including prerequisites and by using hints, see [Managing IBM Cloud secrets](https://cloud.ibm.com/docs/secrets-manager?topic=secrets-manager-manage-secrets-ibm-cloud). 
 
-**Tip**: By using hints within a template, a toolchain is automatically populated with preconfigured secrets; you don't need to manually select secrets from vault integrations that are attached to the toolchain.
+**Tip**: By using hints within a template, a toolchain is automatically populated with pre-configured secrets; you don't need to manually select secrets from vault integrations that are attached to the toolchain.
 
 This tutorial uses the [IBM Secrets Manager](https://cloud.ibm.com/docs/secrets-manager?topic=secrets-manager-getting-started) as the secrets vault.
 
