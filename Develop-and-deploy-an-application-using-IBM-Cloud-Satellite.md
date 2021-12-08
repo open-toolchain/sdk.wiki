@@ -1,7 +1,7 @@
-In this tutorial, you learn how to create an open toolchain by using [IBM Cloud Satellite](https://www.ibm.com/cloud/satellite). You also learn how toolchains are implemented in the IBM Cloud Continuous Delviery service and how to develop and deploy a simple web application (app) by using toolchains.
+In this tutorial, you learn how to create an open toolchain by using [IBM Cloud Satellite](https://www.ibm.com/cloud/satellite). You also learn how toolchains are implemented in the IBM Cloud Continuous Delivery service and how to develop and deploy a simple web application (app) by using toolchains.
 
-IBM Cloud Satellite brings public cloud services to any environemnt.
-Thus, custoemrs with stringent regulatory requirements can harness the flexibility and agility of public cloud services to their secure on-premises data center. This is acheived using [Satellite config](https://cloud.ibm.com/docs/satellite?topic=satellite-cluster-config).
+IBM Cloud Satellite brings public cloud services to any environment.
+Thus, customers with stringent regulatory requirements can harness the flexibility and agility of public cloud services to their secure on-premises data center. This is achieved using [Satellite config](https://cloud.ibm.com/docs/satellite?topic=satellite-cluster-config).
 
 This tutorial uses Rolling deployment strategy that has Kubernetes [cluster group](https://cloud.ibm.com/docs/satellite?topic=satellite-setup-clusters-satconfig#setup-clusters-satconfig-groups) as the deployment target. The toolchain that is used in this tutorial implements standard DevOps practices such as code scanning, acceptance tests, Git repos, and continuous integration and continuous delivery capabilities. After you create a Kubernetes cluster group and a toolchain, you change your app's code and push the change to the Git Repos and Issue Tracking repo. When you push changes to your repo, the Tekton-based delivery pipeline automatically builds and deploys the code.
 
