@@ -1,7 +1,7 @@
 In this tutorial, you learn how to create an open toolchain by using [IBM Cloud Satellite](https://www.ibm.com/cloud/satellite). You also learn how toolchains are implemented in the IBM Cloud Continuous Delivery service and how to develop and deploy a simple web application (app) by using toolchains.
 
 IBM Cloud Satellite brings public cloud services to any environment.
-Thus, customers with stringent regulatory requirements can harness the flexibility and agility of public cloud services to their secure on-premises data center. This is achieved using [Satellite config](https://cloud.ibm.com/docs/satellite?topic=satellite-cluster-config).
+Thus, customers with stringent regulatory requirements can harness the flexibility and agility of public cloud services to their secure on-premises data center. This is achieved using [Satellite config](https://cloud.ibm.com/docs/satellite?topic=satellite-cluster-config) as deployment mechanism.
 
 This tutorial uses Rolling deployment strategy that has Kubernetes [cluster group](https://cloud.ibm.com/docs/satellite?topic=satellite-setup-clusters-satconfig#setup-clusters-satconfig-groups) as the deployment target. The toolchain that is used in this tutorial implements standard DevOps practices such as code scanning, acceptance tests, Git repos, and continuous integration and continuous delivery capabilities. After you create a Kubernetes cluster group and a toolchain, you change your app's code and push the change to the Git Repos and Issue Tracking repo. When you push changes to your repo, the Tekton-based delivery pipeline automatically builds and deploys the code.
 
@@ -66,8 +66,6 @@ To create a **Develop and deploy an application using IBM Cloud Satellite** tool
 
 [![Create toolchain](https://raw.githubusercontent.com/open-toolchain/sdk/master/images/deployment_strategies/kub/setup/create_toolchain_button.png)](https://cloud.ibm.com/devops/setup/deploy?repository=https://github.ibm.com/open-toolchain/secure-app-toolchain&env_id=ibm:yp:us-south)
 
-**TODO**: Update the template url
-
 **Tip**: Alternatively, from the IBM Cloud console, click the menu icon ![hamburger icon](https://github.com/open-toolchain/sdk/blob/master/images/Satellite/icon_hamburger.svg), and select **DevOps**. On the **Toolchains** page, click **Create a Toolchain**. On the **Create a Toolchain** page, click **Develop a Kubernetes app**.
 
 
@@ -77,15 +75,15 @@ Review the default information for the toolchain settings. The toolchain's name 
 
 **Tip**: The toolchain region can differ from the cluster and registry region.
 
-![Kubernetes secure app toolchain name and region](images/ds_kub_setup_name_region.png)
+![Kubernetes secure app toolchain name and region](https://github.com/open-toolchain/sdk/blob/master/images/Satellite/welcome.png)
 
 ### Select the deployment strategy
 
-The toolchain creates a Continuous Deployment Pipeline to deploy the application Docker image on the IBM Cloud Kubernetes Service. Select the deployment strategy that you want to use. Based on which deployment strategy you choose (Rolling, Blue-Green, or Canary), you must provide more details.
+The toolchain creates a Continuous Deployment Pipeline to deploy the application Docker image on the IBM Cloud Kubernetes Service. Select `Multiple clusters via Satellite Config` to deploy your app using Satellite config.
 
 1. Click the deployment strategy that you want to use for your toolchain.
 
-   ![Kubernetes secure app deployment strategies](images/ds_kub_setup_ds-selection_rolling.png)
+   ![Kubernetes secure app deployment strategies](https://github.com/open-toolchain/sdk/blob/master/images/Satellite/select-dep-strategy.png)
 
  
 1. Click **Continue**.
@@ -95,7 +93,7 @@ The toolchain creates a Continuous Deployment Pipeline to deploy the application
 
 In the Application step, that recommended options for the application source code repo are displayed by default. To view all of the available options for the underlying Git integration, click **Advanced Options**. By default, the toolchain uses the default sample that clones the sample app as an IBM-hosted  Git Repos and Issue Tracking repo.
 
-![Kubernetes secure app repository](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/setup/app_repo.png)
+![Kubernetes secure app repository](https://github.com/open-toolchain/sdk/blob/master/images/Satellite/app.png)
 
 You can change the name of the app repo. The region of the repo remains the same as the region of the toolchain.
 
@@ -108,7 +106,7 @@ The toolchain template provides a [sample NodeJS](https://us-south.git.cloud.ibm
 
 The inventory repo records the details of the artifacts that are built by the continuous integration toolchains. You can either create a new inventory repo that is a clone of the [inventory repo template](https://us-south.git.cloud.ibm.com/open-toolchain/compliance-inventory) or use an existing inventory repo that you share between toolchains.
 
-![Kubernetes secure app inventory repo](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/setup/inventory_repo.png)
+![Kubernetes secure app inventory repo](https://github.com/open-toolchain/sdk/blob/master/images/Satellite/inventory.png)
 
 **Tip**: By default, the inventory repo template is cloned to your Git Repos and Issue Tracking org. To change the org, select **Advanced options** and specify the repo owner.
 
@@ -122,11 +120,11 @@ Using IBM Cloud, you can choose from various secrets management and data protect
 
 This tutorial uses the [IBM Secrets Manager](https://cloud.ibm.com/docs/secrets-manager?topic=secrets-manager-getting-started) as the secrets vault.
 
-![Kubernetes secure app secrets options](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/setup/secrets.png)
+![Kubernetes secure app secrets options](https://github.com/open-toolchain/sdk/blob/master/images/Satellite/secrets.png)
 
 IBM Secrets Manager securely stores and applies secrets such as API keys, Image Signature, or HashiCorp credentials that are part of your toolchain.
 
-![Kubernetes secure app secrets options](https://github.com/open-toolchain/sdk/blob/master/images/deployment_strategies/kub/setup/secret-manager.png)
+![Kubernetes secure app secrets manager](https://github.com/open-toolchain/sdk/blob/master/images/Satellite/secrets-manager.png)
 
 For more information about managing your secrets in IBM Key Protect or HashiCorp, see [IBM Key Protect](https://cloud.ibm.com/docs/devsecops?topic=devsecops-cd-devsecops-tekton-ci-compliance#cd-devsecops-key-protect-ci) or [HashiCorp](https://cloud.ibm.com/docs/devsecops?topic=devsecops-cd-devsecops-tekton-ci-compliance#cd-devsecops-vault-ci).
 
@@ -147,7 +145,9 @@ If the API key has the required access, the following fields automatically load 
 
    **Tip**: You can immediately save the generated API key to an existing secrets vault of your choice.
 
-![Kubernetes secure app deployment target details for Rolling](images/ds_kub_setup_dep_target_rolling_bluegreen.png)
+* 
+
+![Kubernetes secure app deployment target details for Rolling](https://github.com/open-toolchain/sdk/blob/master/images/Satellite/deployment-target.png)
 
 ## Add optional tool integrations
 
@@ -161,7 +161,7 @@ The [Eclipse Orion Web IDE](https://cloud.ibm.com/docs/ContinuousDelivery?topic=
 
 [IBM Cloud® DevOps Insights](https://cloud.ibm.com/docs/ContinuousDelivery?topic=ContinuousDelivery-di_working) is included in the created toolchain. You do not need to provide any configuration steps for DevOps Insights. The continuous integration pipeline automatically uses the DevOps Insights instance that is included in the toolchain. DevOps Insights aggregates code, test, build, and deployment data to provide visibility into the velocity and quality of all of your teams and releases.
 
-![Kubernetes secure app Optional tools](images/ds_kub_setup_optional.png)
+![Kubernetes secure app Optional tools](https://github.com/open-toolchain/sdk/blob/master/images/Satellite/optional_tools.png)
 
 ## Complete the toolchain setup
 
@@ -169,7 +169,7 @@ On the Summary page, click **Create**. Several steps run automatically to set up
 
 **Tip**: You can configure the individual toolchain integrations after the pipeline is created.
 
-![Kubernetes secure app toolchain Summary](images/ds_kub_setup_summary.png)
+![Kubernetes secure app toolchain Summary](https://github.com/open-toolchain/sdk/blob/master/images/Satellite/Summary.png)
 
 
 ## Explore your new toolchain
@@ -205,7 +205,7 @@ To start the continuous integration pipeline, merge the continuous integration m
 1. On the continuous integration toolchain page, click the `ci-pipeline` tile to start the continuous integration pipeline.
 1. After the continuous integration pipeline run succeeds, you can click the pipeline run to explore the completed steps.
 
-![Continuous integration pipeline success](images/ds_kub_explore_ci_pipeline_success.png)
+![Continuous integration pipeline success](https://github.com/open-toolchain/sdk/blob/master/images/Satellite/ci_pipeline_success.png)
 
 #### Shift left practice
 
