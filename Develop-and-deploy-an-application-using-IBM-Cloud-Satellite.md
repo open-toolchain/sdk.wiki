@@ -1,26 +1,13 @@
-In this tutorial, you learn how to create an open toolchain by using [IBM Cloud Satellite](https://www.ibm.com/cloud/satellite). You also learn how toolchains are implemented in the IBM Cloud Continuous Delivery service and how to develop and deploy a simple web application (app) by using toolchains.
+In this tutorial, you learn how to create an open toolchain by using IBM Cloud Continuous Delivery and deploy your app on [IBM Cloud Satellite](https://www.ibm.com/cloud/satellite). You also learn how toolchains are implemented in the IBM Cloud Continuous Delivery service and how to develop and deploy a simple web application (app) by using toolchains.
 
 IBM Cloud Satellite brings public cloud services to any environment.
-Thus, customers with stringent regulatory requirements can harness the flexibility and agility of public cloud services to their secure on-premises data center. This is achieved using [Satellite config](https://cloud.ibm.com/docs/satellite?topic=satellite-cluster-config) as deployment mechanism.
+Thus, customers with stringent regulatory requirements can harness the flexibility and agility of public cloud services to their secure on-premises data center. IBM Cloud Continuous Delivery uses [Satellite config](https://cloud.ibm.com/docs/satellite?topic=satellite-cluster-config) as a deployment mechanism to deploy an app across a group of clusters in IBM Cloud Satellite. With Satellite Config, you create a configuration to specify what Kubernetes resources you want to deploy to a [cluster group](https://cloud.ibm.com/docs/satellite?topic=satellite-setup-clusters-satconfig#setup-clusters-satconfig-groups) of IBM Kubernetes or Red Hat OpenShift on IBM Cloud clusters that run in your Satellite location or in IBM Cloud.
 
-This tutorial uses Rolling deployment strategy that has Kubernetes [cluster group](https://cloud.ibm.com/docs/satellite?topic=satellite-setup-clusters-satconfig#setup-clusters-satconfig-groups) as the deployment target. The toolchain that is used in this tutorial implements standard DevOps practices such as code scanning, acceptance tests, Git repos, and continuous integration and continuous delivery capabilities. After you create a Kubernetes cluster group and a toolchain, you change your app's code and push the change to the Git Repos and Issue Tracking repo. When you push changes to your repo, the Tekton-based delivery pipeline automatically builds and deploys the code.
+The toolchain that is used in this tutorial implements standard DevOps practices such as code scanning, acceptance tests, Git repos, and continuous integration and continuous delivery capabilities. After you create the clusters and associate them with a Satellite cluster group, you need to create a toolchain to change your app's code and push the change to the Git Repos and Issue Tracking repo. When you push changes to your repo, the Tekton-based delivery pipeline automatically builds and deploys the code.
 
 [Tekton](https://www.ibm.com/cloud/blog/tekton-a-modern-approach-to-continuous-delivery) is an open source, vendor-neutral, Kubernetes-native framework that you can use to build, test, and deploy apps. Tekton provides a set of shared components for building [continuous integration](https://www.ibm.com/garage/method/practices/code/practice_continuous_integration/) and [continuous delivery](https://www.ibm.com/garage/method/practices/deliver/practice_continuous_delivery/) systems. As an open source project, Tekton is managed by the [Continuous Delivery Foundation](https://cd.foundation/). The goal is to modernize continuous delivery by providing industry specifications for pipelines, workflows, and other building blocks. With Tekton, you can build, test, and deploy across cloud providers or on-premises systems by abstracting the underlying implementation details. Tekton pipelines are built into [Continuous Delivery](https://www.ibm.com/cloud/blog/announcements/build-and-deliver-using-tekton-enabled-pipelines). For more information about the IBM Cloud Kubernetes Service, see [IBM Cloud Kubernetes Service](https://www.ibm.com/garage/method/practices/run/tool_ibm_container)
 
 **Tip**: The template that is used in this tutorial works with  the Standard plan for Kubernetes.
-
-You can use a deployment strategy to update an application in a production environment, in a controlled manner. Using a deployment strategy can provide the following benefits:
-
-* Avoid application downtime.
-* Enable production testing of new functions without impacting customers.
-* Limit the impact of production issues to a subset of users.
-* Enable rapid rollback to the previous version if issues are found.
-
-Many possible deployment strategies are available. In general, they depend on running multiple instances of the application and managing how the various instances are updated. You can pre-configure the following common deployment strategy in Continuous Delivery with IBM Cloud Satellite as the deployment mechanism:
-
-Rolling update
-:   Rolling update deployment strategy is simple, fast, and has low runtime resource requirements. However, because each running instance is taken down and updated individually, avoiding downtime, rollback requires you to deploy the previous release again. This time consuming approach might cause issues if the current version of the app in production is broken.
-
 
 ## Before you begin
 
@@ -28,7 +15,9 @@ Before you start this tutorial, make sure that you have the following resources 
 
 * An [IBM Cloud account](https://cloud.ibm.com/registration). Depending on your IBM Cloud account type, access to certain resources might be limited. Depending on your account plan limits, certain capabilities that are required by some of the deployment strategies might not be available. For more information about IBM Cloud accounts, see [Setting up your IBM Cloud account](https://cloud.ibm.com/docs/account?topic=account-account-getting-started) and [Upgrading your account](https://cloud.ibm.com/docs/account?topic=account-upgrading-account).
 
-* A [Kubernetes cluster](https://cloud.ibm.com/docs/containers?topic=containers-getting-started) and an API key. You can create these resources by using either the UI or the CLI. The cluster might take some time to provision. As the cluster is created, it progresses through the Deploying, Pending, and Ready stages. For more information about Kubernetes clusters, see [Kubernetes clusters](https://cloud.ibm.com/docs/containers?topic=containers-clusters).
+* A [Kubernetes cluster](https://cloud.ibm.com/docs/containers?topic=containers-getting-started) and an API key. This tutorial uses an [IBM Kubernetes Service](https://www.ibm.com/in-en/cloud/kubernetes-service) for demonstrating how you can deploy app using Satellite config. You can create these resources by using either the UI or the CLI. The cluster might take some time to provision. As the cluster is created, it progresses through the Deploying, Pending, and Ready stages. For more information about Kubernetes clusters, see [Kubernetes clusters](https://cloud.ibm.com/docs/containers?topic=containers-clusters).
+
+<!-- TODO: Add a step to register your IKS clusters at https://cloud.ibm.com/satellite/clusters --->
 
 * The toolchain needs a [Satellite cluster group](https://cloud.ibm.com/docs/satellite?topic=satellite-setup-clusters-satconfig) with required cluster created upfront.
 
@@ -56,13 +45,13 @@ Before you start this tutorial, make sure that you have the following resources 
 
 ## Create the toolchain
 
-In this step, you create a **Develop and deploy an application using IBM Cloud Satellite** toolchain. The target Kubernetes cluster is configured during the toolchain setup by using your IBM Cloud API key and your Kubernetes cluster name. You can change these settings later by updating the Delivery Pipeline configuration. Any code that is merged into the target Git repo branch is automatically built, validated, and deployed into the Kubernetes clusters group.
+In this step, you create a **Develop and Deploy application to Kubernetes using deployment strategies** toolchain. The target Kubernetes cluster is configured during the toolchain setup by using your IBM Cloud API key and your Kubernetes cluster name. You can change these settings later by updating the Delivery Pipeline configuration. Any code that is merged into the target Git repo branch is automatically built, validated, and deployed into the Kubernetes clusters group.
 
-To create a **Develop and deploy an application using IBM Cloud Satellite** toolchain, click
+To create a **Develop and Deploy application to Kubernetes using deployment strategies** toolchain, click
 
 [![Create toolchain](https://raw.githubusercontent.com/open-toolchain/sdk/master/images/deployment_strategies/kub/setup/create_toolchain_button.png)](https://cloud.ibm.com/devops/setup/deploy?repository=https://github.ibm.com/open-toolchain/secure-app-toolchain&env_id=ibm:yp:us-south)
 
-**Tip**: Alternatively, from the IBM Cloud console, click the menu icon ![hamburger icon](https://github.com/open-toolchain/sdk/blob/master/images/Satellite/icon_hamburger.svg), and select **DevOps**. On the **Toolchains** page, click **Create a Toolchain**. On the **Create a Toolchain** page, click **Develop a Kubernetes app**.
+**Tip**: Alternatively, from the IBM Cloud console, click the menu icon ![hamburger icon](https://github.com/open-toolchain/sdk/blob/master/images/Satellite/icon_hamburger.svg), and select **DevOps**. On the **Toolchains** page, click **Create a Toolchain**. On the **Create a Toolchain** page, click **Develop and Deploy application to Kubernetes using deployment strategies**.
 
 
 ### Configure the toolchain name and region
@@ -75,9 +64,9 @@ Review the default information for the toolchain settings. The toolchain's name 
 
 ### Select the deployment strategy
 
-The toolchain creates a Continuous Deployment Pipeline to deploy the application Docker image on the IBM Cloud Kubernetes Service. Select `Multiple clusters via Satellite Config` to deploy your app using Satellite config.
+The toolchain creates a Continuous Deployment Pipeline to deploy the application Docker image on the cluster group defined in IBM Cloud Satellite. 
 
-1. Click the deployment strategy that you want to use for your toolchain.
+1. Select `Multiple clusters via Satellite Config` to deploy your app using Satellite config.
 
    ![Kubernetes secure app deployment strategies](https://github.com/open-toolchain/sdk/blob/master/images/Satellite/select-dep-strategy.png)
 
@@ -141,7 +130,7 @@ If the API key has the required access, the following fields automatically load 
 
    **Tip**: You can immediately save the generated API key to an existing secrets vault of your choice.
 
-* **Satellite Cluster group name:** Mention the cluster group name you would have created where you want to deploy the application.
+* **Satellite Cluster group name:** Mention the cluster group name created in IBM Cloud Satellite earlier. You app will be deployed to this cluster group.
 
 * **Satellite cluster group namespace:** : In case the cluster namespace doesn't exist in the clusters within the cluster group, it is created by the toolchain.
 
@@ -220,25 +209,16 @@ Results from unit tests and vulnerability scans are published to the DevOps Insi
 
 The pull request and continuous integration pipelines are common across all of the deployment strategies. The continuous delivery pipeline design and implementation changes are based on the deployment strategy that you previously selected in this tutorial.
 
-This tutorial demonstrates how the rolling deployment strategy works by using the sample app.
-
-#### Explore the Rolling deployment
-
-The rolling deployment strategy that is used in this tutorial demonstrates how you can use a deployment strategy with the Continuous Delivery Service to run your production workload on Kubernetes. The continuous delivery pipeline provides two triggers for the rolling deployment. You can start a continuous delivery pipeline in either of the following ways:
-
 * Trigger the continuous delivery pipeline manually.
 * Automatically trigger the continuous delivery pipeline after each `Merge` action in the Inventory repo. After the merge, you must manually trigger the continuous deliver pipeline run.
 
 **Tip**: A Git repo and issues tracking trigger is set up to trigger an automatic continuous delivery pipeline, but it is disabled by default. You can enable this trigger after the first time that you promote a change.
 
-![Continuous delivery pipeline triggers for rolling deployment](https://github.com/open-toolchain/sdk/blob/master/images/Satellite/cd_pipeline_triggers_rolling.png)
+![Continuous delivery pipeline triggers](https://github.com/open-toolchain/sdk/blob/master/images/Satellite/cd_pipeline_triggers_rolling.png)
 
-**Tip**: Because the rolling deployment strategy incrementally updates all of the production instances with the new software version, it doesn't incur any downtime. However, the rollback deployment strategy requires that you redeploy the previous release, which might take some time to complete.
+<!-- TODO explain the Satellite cluster and app deployment. Explain how to explore the Satellite tab and all options underneath-->
 
-After the continuous delivery pipeline run succeeds, you can locate the app URL within the `perform deployment` step of the continuous delivery pipeline.
-
-![App URL for rolling deployment](images/ds_kub_explore_rolling_app_url.png)
-
+<!-- Explain how to find the app url. Make it generic for IKS  (and ROKS?) -->
 
 ## Next steps
 
