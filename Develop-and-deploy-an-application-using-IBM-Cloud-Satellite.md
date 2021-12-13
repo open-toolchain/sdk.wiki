@@ -145,7 +145,9 @@ If the API key has the required access, the following fields automatically load 
 
    **Tip**: You can immediately save the generated API key to an existing secrets vault of your choice.
 
-* 
+* **Satellite Cluster group name:** Mention the cluster group name you would have created where you want to deploy the application.
+
+* **Satellite cluster group namespace:** : In case the cluster namespace doesn't exist in the clusters within the cluster group, it is created by the toolchain.
 
 ![Kubernetes secure app deployment target details for Rolling](https://github.com/open-toolchain/sdk/blob/master/images/Satellite/deployment-target.png)
 
@@ -216,8 +218,6 @@ In the secure app development world, shift left is a practice that prevents and 
 
 Results from unit tests and vulnerability scans are published to the DevOps Insights instance within the toolchain. To review these results, click the DevOps Insights tile within the toolchain and go to the Quality Dashboard page.
 
-![Toolchain continuous integration results](images/ds_kub_explore_ci_test_results_DOI.png)
-
 **Tip**: To evaluate if you have any failures in your pipeline run, check the final step of your pipeline, which has a pipeline evaluator.
 
 ### Explore the continuous delivery pipeline
@@ -235,7 +235,7 @@ The rolling deployment strategy that is used in this tutorial demonstrates how y
 
 **Tip**: A Git repo and issues tracking trigger is set up to trigger an automatic continuous delivery pipeline, but it is disabled by default. You can enable this trigger after the first time that you promote a change.
 
-![Continuous delivery pipeline triggers for rolling deployment](images/ds_kub_explore_rolling_cd_pipeline_triggers.png)
+![Continuous delivery pipeline triggers for rolling deployment](https://github.com/open-toolchain/sdk/blob/master/images/Satellite/cd_pipeline_triggers_rolling.png)
 
 **Tip**: Because the rolling deployment strategy incrementally updates all of the production instances with the new software version, it doesn't incur any downtime. However, the rollback deployment strategy requires that you redeploy the previous release, which might take some time to complete.
 
@@ -245,7 +245,7 @@ After the continuous delivery pipeline run succeeds, you can locate the app URL 
 
 
 ## Next steps
-**TODO**: check how it works in Satellite
+
 
 If you want to remove the sample app that is running on Kubernetes, you must clean the Kubernetes cluster: 
 
