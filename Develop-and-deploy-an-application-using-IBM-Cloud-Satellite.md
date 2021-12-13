@@ -9,10 +9,6 @@ This tutorial uses Rolling deployment strategy that has Kubernetes [cluster grou
 
 **Tip**: The template that is used in this tutorial works with  the Standard plan for Kubernetes.
 
-**TODO**: 
-1.check all urls working.
-2. Need to get all images.
-
 You can use a deployment strategy to update an application in a production environment, in a controlled manner. Using a deployment strategy can provide the following benefits:
 
 * Avoid application downtime.
