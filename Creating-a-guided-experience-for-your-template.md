@@ -292,6 +292,8 @@ welcome:
           - type: copy-parameters
             source: kp-vault
             target: kp-vault
+            parameters:
+              exclude: [name]
 ```
 To enable this feature a `link_toolchain` object needs to be added to the `welcome` section. This object can contain the following properties:
 | Property | Description |
@@ -299,4 +301,4 @@ To enable this feature a `link_toolchain` object needs to be added to the `welco
 | enabled | Must be set to `true` to enable the feature. |
 | notification | Use this to show a `notification` control above the `toolchain` dropdown. You can customise the control using the `style`, `title` and `subtitle` options. |
 | label | The text to be displayed directly over the `toolchain` dropdown control. |
-| conditions | An array of `condition` objects similar to those used in [steps](#step-conditions), but with a limited evaluation options and actions. |
+| conditions | An array of `condition` objects similar to those used in [steps](#step-conditions), but with limited evaluation options and actions. <br /><br />**condition**<br />The only supported condition is `source_exists`. From the example above, when the user selects a toolchain in the dropdown and the selected toolchain contains a service with the label `issues-repo` then the condition is satisfied and the corresponding actions will be executed.<br /> <br />**actions**<br />The only supported actions are `copy-parameters` and `set-parameters`. <br />For `copy-parameters` the parameters with be copied from the `source` service in the selected toolchain to the `target` service in the toolchain that the user is setting up. You can also specify which parameters to `include` or `exclude` from the copy. In the example above all `kp-vault` parameters are copied with the exception of `name`.<br />For `set-parameters` the specified `parameters` will be set on the `target` service in the toolchain that the user is setting up. |
