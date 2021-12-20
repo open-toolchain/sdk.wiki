@@ -75,7 +75,7 @@ steps:
 | advanced_form | Allows an alternative, more advanced, rendering form for this step. Setting this option allows the user to switch between basic and advanced modes using an `Advanced Options` toggle at the top of the step content.<br /><br />![](https://github.com/open-toolchain/sdk/blob/master/images/guided_advanced.png)  <br /><br /> The intention is that the minimum set of required fields should be presented in basic mode, whereas all options should be presented in advanced mode.
 | indent_level | Indents the step label in the navigator on the left side of the page. This allows grouping of related steps under a common parent. This is an Integer property with 1 being the lowest indent value.
 | visible | A boolean or `condition` to show or hide the step. A `condition` object can be used here to show or hide the step when the parameters in other steps are changed at runtime by user input. The [condition](#conditions) object is described later in this document. |
-| conditions | An array of objects, each containing a `condition` and an array of `actions` which are executed sequentially when the `condition` evaluates to `true`. This allows the step to react to parameter changes by the user at runtime.<br /><br />![](https://github.com/open-toolchain/sdk/blob/master/images/guided_conditions.png)  <br /><br /> [Conditions](#conditions) and [actions](#actions) are described in more detail later in this document. |  
+| conditions | An array of objects, each containing a `condition` and an array of `actions` which are executed sequentially when the `condition` evaluates to `true`. This allows the step to react to parameter changes by the user at runtime.<br /><br />![](https://github.com/open-toolchain/sdk/blob/master/images/guided_conditions.png)  <br /><br /> [Step conditions](#step conditions) and [actions](#step actions) are described in more detail later in this document. |  
 
 **The summary step**  
 It is highly recommended that the final step should be some form of `summary` step indicating to the user that they have successfully completed the configuration process. This step is treated as a special case, it is automatically given a `Create` button and the content is overridden with a warning if there are any configuration errors in the preceding steps.  
@@ -105,7 +105,7 @@ form:
       $ref: wizard_inventory.json
 ```
 
-### Conditions
+### Step Conditions
 
 This is an example of a `condition` object used in the `visible` property of a step.
 
@@ -140,7 +140,7 @@ Here's a more complicated example involving `operator` nesting.
 ```
 In this example `visible` will evaluate to `true` if the `key-protect` parameter from the `wizard_vault` form is equal to the value `true` OR the parameter `kp-mode` from the `feature_flags` form is equal to `enabled` AND the parameter `allow-secrets` from the `feature_flags` form is equal to `enabled`.
 
-### Actions
+### Step Actions
 
 Here's an example of an `actions` array containing a single `action`.
 
