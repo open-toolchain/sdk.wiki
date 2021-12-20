@@ -249,3 +249,54 @@ Take an example where an advanced mode form uses a validator to present a number
           }
 ```
 Above is the basic mode form definition for a dropdown control which mirrors a dropdown in advanced mode. Both the advanced and basic mode controls use the key `repo_url` to reference the underlying service parameter and render the options to the user.
+
+### Linking toolchains
+Using an advanced welcome step configuration it is possible to allow the user to copy integration settings from an existing related toolchain.  This will present the user with a dropdown in the welcome step where an existing toolchain can be selected. When the user selects a toolchain a series of conditions are evaluated and when satisfied their corresponding actions are executed.  
+
+Below is a screenshot of a welcome page with the `link toolchains` option enabled:
+
+![](https://github.com/open-toolchain/sdk/blob/master/images/guided_link_toolchains.png)
+
+Here is an example the configuration needed:
+```
+welcome:
+  description:
+    $ref: "#/messages/wizard.welcome.description"
+  git_accept:
+    label:
+      $ref: "#/messages/wizard.welcome.git.accept.label"
+  link_toolchain:
+    enabled: true
+    notification:
+      style: info
+      subtitle:
+        $ref: "#/messages/wizard.welcome.linktoolchain.warning"
+    label:
+      $ref: "#/messages/wizard.welcome.linktoolchain.label"
+    conditions:
+      - condition:
+          any:
+            - source_exists: issues-repo
+        actions:
+          - type: copy-parameters
+            source: issues-repo
+            target: incident-issues-repo
+      - condition:
+          any:
+            - source_exists: kp-vault
+        actions:
+          - type: set-parameters
+            target: wizard_vault
+            parameters:
+              key-protect: true
+          - type: copy-parameters
+            source: kp-vault
+            target: kp-vault
+```
+To enable this feature a `link_toolchain` object needs to be added to the `welcome` section. This object can contain the following properties:
+| Property | Description |
+| :------- | :---------- |
+| enabled | Must be set to `true` to enable the feature. |
+| notification | Use this to show a `notification` control above the `toolchain` dropdown. You can customise the control using the `style`, `title` and `subtitle` options. |
+| label | The text to be displayed directly over the `toolchain` dropdown control. |
+| conditions | An array of `condition` objects similar to those used in [steps](#step-conditions), but with a limited evaluation options and actions. |
