@@ -462,7 +462,7 @@ curl -v -k -X POST \
 
 
 The output is like so when configuring the ibmcloud tool and running the script, except that some secret values have been manually replaced by REDACTED here:
-#### output for simple-helm-toolchain.sh
+#### output for simple-toolchain-hosted.sh
 ```
 Maires-MacBook-Pro:scripts mkehoe$
 Maires-MacBook-Pro:scripts mkehoe$ ibmcloud login
