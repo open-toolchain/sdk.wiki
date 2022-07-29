@@ -138,11 +138,7 @@ If the API key has the required access, the following fields automatically load 
 
 ## Add optional tool integrations
 
-You can add the Eclipse Orion Web IDE and DevOps Insights tool integrations to your toolchain without any additional configuration. 
-
-### Eclipse Orion Web IDE
-
-The [Eclipse Orion Web IDE](https://cloud.ibm.com/docs/ContinuousDelivery?topic=ContinuousDelivery-web_ide) is a browser-based development environment where you can develop for the web in JavaScript, HTML, and CSS with the help of content assist, code completion, and error checking. No additional configuration is required to use this tool.
+You can add the DevOps Insights tool integration to your toolchain without any additional configuration. 
 
 ### DevOps Insights
 

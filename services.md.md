@@ -17,7 +17,6 @@ Here is a current list of the services available to be used in your template.
 * [JIRA](#jira)
 * [Nexus](#nexus)
 * [Node-RED](#nodered)
-* [Eclipse Orion Web IDE](#orion)
 * [PagerDuty](#pagerduty)
 * [Delivery Pipeline](#pipeline)
 * [Rational Team Concert](#rationalteamconcert)
@@ -647,25 +646,7 @@ type: string
 description: Type the location of the Node-RED server that you want to add to the toolchain.  
 
 ***
-  
 
-## <a name=orion></a>Eclipse Orion Web IDE
-
-Develop for the web and the cloud in this browser-based integrated development environment (IDE).
-
-### id:  
-
-orion
-
-### properties:
-
-name: container_url  
-
-type: string  
-
-description: Type the URL of an Orion node workspace.  
-
-***
   
 ## <a name=pagerduty></a>PagerDuty
 

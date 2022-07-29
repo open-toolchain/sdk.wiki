@@ -696,10 +696,3 @@ parameters:
   username: ""
   key: ""
 ```
-
-### Eclipse Orion Web IDE
-#### toolchain.yml
-```yaml
-webide:
-  service_id: orion
-```
