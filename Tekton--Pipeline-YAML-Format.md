@@ -51,9 +51,6 @@ properties:
 - name: SOME_BOOL_PROP
   value: 123456
   type: SECURE
-- name: webide
-  value: webide
-  type: INTEGRATION
 - name: repo
   value: ${GIT_REPO}
   type: INTEGRATION
