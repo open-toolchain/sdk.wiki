@@ -41,7 +41,7 @@ You can see the `toolchain.yml` file is there as well as some individual files.
 
 It's probably easiest to start off with the [Simple Toolchain Template](https://github.com/open-toolchain/simple-toolchain) and customize it to suit your needs. 
 
-The Boilerplate Template contains  three tools: GitHub, Pipeline and the Web IDE. You can fork the repo into your GitHub account and start making some changes.
+The Boilerplate Template contains two tools: GitHub and a Pipeline. You can fork the repo into your GitHub account and start making some changes.
 
  You can customize it in the following ways:
 

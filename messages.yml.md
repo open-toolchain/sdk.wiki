@@ -22,5 +22,4 @@ headerSVG.repository: "REPOSITORY"
 headerSVG.gitHub2: "GitHub"
 headerSVG.pipeline: "PIPELINE"
 headerSVG.bluemix: "BLUEMIX"
-headerSVG.webIde: "WEB IDE"
 ```
