@@ -27,7 +27,7 @@ The steps explaining how to determine the IAM token are explained [below](#below
 
 The request header `Accept: application/json` is needed to allow any JSON errors to be returned, instead of a generic HTML error page.
 
-The following curl command uses an IAM token to create a toolchain in US South (Dallas) and in the resource group with id "0123456789abcdef0123456789abcdef", and redirects to the created toolchain page (as if the user clicked **Create** on the toolchain creation page). It can also redirect to the URI mentioned in the `&redirect_uri` query parameter. Note, the `Location` response header contains the URL to the toolchain that was created.
+The following curl command uses an IAM token to create a toolchain in US South (Dallas) and in the resource group with id "0123456789abcdef0123456789abcdef", and redirects to the created toolchain page (as if the user clicked **Create** on the toolchain creation page). Note, the `Location` response header contains the URL to the toolchain that was created.
 
 ```
 curl -v -X POST -H "Authorization: Bearer $IAM_TOKEN" \
@@ -115,7 +115,6 @@ A few parameters provide the [Toolchain Template](Toolchain-Templates) that the 
 * `repository_token`: If you are using a private GitHub or GitLab repository to host your template repo you will need to provide a personal access token ([GitHub](https://github.com/settings/tokens)) ([GitLab](https://docs.gitlab.com/ce/user/profile/personal_access_tokens.html)) as the **repository_token** parameter to the URL (For example: https://cloud.ibm.com/devops/setup/deploy/?env_id=ibm:yp:us-south&repository=https://github.mycompany.com/templates/toolchain-repo&repository_token=2DorBITGI-sofofs) 
 * `branch`: The Git branch name that the template will be read from. Optional. If not set, detects the repository's default branch using REST APIs; often branch `main` or `master`.
 * `zip_url`: URL of a compressed file containing the template. The `zip_url` parameter is mutually exclusive with the `repository` parameter.
-* `redirect_uri`: URL where the page should be redirected upon successful creation of a toolchain. A `toolchain_url` query parameter will be added to the `redirect_uri` parameter to allow further introspection of the toolchain.
 
 ### Setting the CF application information
 
@@ -141,7 +140,6 @@ The request must be a `POST`, and the parameter `autocreate` must be `true` for 
 * `resourceGroupId`: The GUID of the resource group where the toolchain will be created.
 * `autocreate`: `true`. If this param is not provided, then the request to update or create a toolchain will be ignored, and a HTML page will be returned.
 * `toolchainId`: The GUID of an existing toolchain to update / add services to, based upon the template. If omitted, a new toolchain will be created.
-* `redirect_uri`: The URL where the page should be redirected upon successful creation of a toolchain. A `toolchain_url` query parameter will be added to the `redirect_uri` parameter to allow further introspection of the toolchain. If not provided, it will redirect to the toolchain page.
 
 ### Page display options
 
