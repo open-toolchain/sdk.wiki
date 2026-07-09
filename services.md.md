@@ -5,23 +5,33 @@ Services form the backbone of your template, providing the integrations that you
 
 Here is a current list of the services available to be used in your template.  
 
+* [App Configuration](#appconfig)
 * [Artifactory](#artifactory)
+* [Bitbucket](#bitbucketgit)
 * [Other tool](#customtool)
 * [DevOps Insights](#draservicebroker)
 * [Application Security on Cloud](#appscan)
+* [Cloud Object Storage](#cloudobjectstorage)
+* [Delivery Pipeline](#pipeline)
+* [Delivery Pipeline Private Worker](#private_worker)
+* [Event Notifications](#eventnotifications)
 * [GitHub Enterprise](#github)
-* [GitHub](#githubpublic)
+* [GitHub](#githubconsolidated)
 * [Whitewater GitHub Enterprise](#github_integrated)
+* [GitLab](#gitlab)
 * [Git Repos and Issue Tracking](#hostedgit)
+* [HashiCorp Vault](#hashicorpvault)
 * [Jenkins](#jenkins)
 * [JIRA](#jira)
+* [Key Protect](#keyprotect)
 * [Nexus](#nexus)
 * [Node-RED](#nodered)
 * [PagerDuty](#pagerduty)
-* [Delivery Pipeline](#pipeline)
 * [Rational Team Concert](#rationalteamconcert)
 * [IBM Runbook Automation](#runbookautomation)
 * [Sauce Labs](#saucelabs)
+* [Secrets Manager](#secretsmanager)
+* [Security and Compliance Center](#security_compliance)
 * [Slack](#slack)
 * [SonarQube](#sonarqube)
 * [Timeline Analytics](#timeline)
@@ -911,3 +921,505 @@ View deployment trends across applications, teams, and environments. Find bottle
 
 urbancodedeploy
 
+
+## <a name=appconfig></a>App Configuration
+
+With the App Configuration tool integration, you can manage feature flags and properties for your application across environments and geographies. App Configuration allows you to gradually roll out new features and control access to them without redeploying code.
+
+### id:  
+
+appconfig
+
+### properties:
+
+name: name  
+
+type: string  
+
+description: Type a name for this specific tool integration; for example: `my-app-config`.  
+
+***
+name: dashboard_url  
+
+type: string  
+
+description: Type the URL of the App Configuration instance that you want to open when you click the card.  
+
+***
+name: instance_id  
+
+type: string  
+
+description: Type the GUID of the App Configuration service instance.  
+
+***
+name: environment_id  
+
+type: string  
+
+description: Type the ID of the App Configuration environment.  
+
+***
+name: environment_name  
+
+type: string  
+
+description: Type the name of the App Configuration environment.  
+
+***
+  
+
+## <a name=bitbucketgit></a>Bitbucket
+
+Store your source code in a new or existing Bitbucket repository and engage in social coding through wikis, issue tracking, and pull requests.
+
+### id:  
+
+bitbucketgit
+
+### properties:
+
+name: repo_name  
+
+type: string  
+
+description: Type the name of your Bitbucket repository.  
+
+***
+name: repo_url  
+
+type: string  
+
+description: Type the URL of the Bitbucket repository that you are forking, cloning, or linking to.  
+
+***
+name: type  
+
+type: string  
+
+description: The repository operation type: new, fork, clone, or link.  
+
+***
+name: has_issues  
+
+type: Boolean  
+
+description: Select this check box to enable Bitbucket Issues for lightweight issue tracking.  
+
+***
+name: enable_traceability  
+
+type: Boolean  
+
+description: Select this check box to track the deployment of code changes by creating tags, labels and comments on commits, pull requests, and referenced issues.  
+
+***
+  
+
+## <a name=cloudobjectstorage></a>Cloud Object Storage
+
+Store unstructured data with IBM Cloud Object Storage. Files (or objects) are uploaded to a bucket and the data can be retrieved or retrieved later.
+
+### id:  
+
+cloudobjectstorage
+
+### properties:
+
+name: name  
+
+type: string  
+
+description: Type a name for this specific tool integration; for example: `my-cos`.  
+
+***
+name: dashboard_url  
+
+type: string  
+
+description: Type the URL of the Cloud Object Storage instance that you want to open when you click the card.  
+
+***
+name: instance_id  
+
+type: string  
+
+description: Type the GUID of the Cloud Object Storage service instance.  
+
+***
+name: bucket_name  
+
+type: string  
+
+description: Type the name of the Cloud Object Storage bucket.  
+
+***
+  
+
+## <a name=private_worker></a>Delivery Pipeline Private Worker
+
+Run Delivery Pipeline workloads in isolation using a private worker agent deployed in your own Kubernetes cluster.
+
+### id:  
+
+private_worker
+
+### properties:
+
+name: name  
+
+type: string  
+
+description: Type a name for this private worker tool integration; for example: `my-private-worker`.  
+
+***
+name: workerQueueCredentials  
+
+type: password  
+
+description: Type the service ID API key used to register the private worker with the pipeline.  
+
+***
+  
+
+## <a name=eventnotifications></a>Event Notifications
+
+With the Event Notifications tool integration, you can receive notifications about toolchain events and route them to the appropriate event destinations such as email, SMS, push notifications, webhooks, and more.
+
+### id:  
+
+eventnotifications
+
+### properties:
+
+name: name  
+
+type: string  
+
+description: Type a name for this specific tool integration; for example: `my-event-notifications`.  
+
+***
+name: dashboard_url  
+
+type: string  
+
+description: Type the URL of the Event Notifications instance that you want to open when you click the card.  
+
+***
+name: instance_id  
+
+type: string  
+
+description: Type the GUID of the Event Notifications service instance.  
+
+***
+  
+
+## <a name=githubconsolidated></a>GitHub
+
+Store your source code in a new or existing repository on GitHub.com or your GitHub Enterprise instance, and engage in social coding through wikis, issue tracking, and pull requests.
+
+### id:  
+
+githubconsolidated
+
+### properties:
+
+name: repo_name  
+
+type: string  
+
+description: Type the name of your GitHub repository.  
+
+***
+name: repo_url  
+
+type: string  
+
+description: Type the URL of the repository that you are forking, cloning, or linking to.  
+
+***
+name: type  
+
+type: string  
+
+description: The repository operation type: new, fork, clone, or link.  
+
+***
+name: private_repo  
+
+type: Boolean  
+
+description: Select this check box to make this repository private.  
+
+***
+name: has_issues  
+
+type: Boolean  
+
+description: Select this check box to enable GitHub Issues for lightweight issue tracking.  
+
+***
+name: enable_traceability  
+
+type: Boolean  
+
+description: Select this check box to track the deployment of code changes by creating tags, labels and comments on commits, pull requests, and referenced issues.  
+
+***
+  
+
+## <a name=gitlab></a>GitLab
+
+Store your source code in a new or existing GitLab repository and manage your work with GitLab's built-in issue tracking, merge requests, and CI/CD features.
+
+### id:  
+
+gitlab
+
+### properties:
+
+name: repo_name  
+
+type: string  
+
+description: Type the name of your GitLab repository.  
+
+***
+name: repo_url  
+
+type: string  
+
+description: Type the URL of the GitLab repository that you are forking, cloning, or linking to.  
+
+***
+name: type  
+
+type: string  
+
+description: The repository operation type: new, fork, clone, or link.  
+
+***
+name: private_repo  
+
+type: Boolean  
+
+description: Select this check box to make this repository private.  
+
+***
+name: has_issues  
+
+type: Boolean  
+
+description: Select this check box to enable GitLab Issues for lightweight issue tracking.  
+
+***
+name: enable_traceability  
+
+type: Boolean  
+
+description: Select this check box to track the deployment of code changes by creating tags, labels and comments on commits, pull requests, and referenced issues.  
+
+***
+  
+
+## <a name=hashicorpvault></a>HashiCorp Vault
+
+Manage secrets and protect sensitive data using HashiCorp Vault. Retrieve secrets stored in a HashiCorp Vault instance to use in your toolchain pipeline.
+
+### id:  
+
+hashicorpvault
+
+### properties:
+
+name: name  
+
+type: string  
+
+description: Type a name for this specific tool integration; for example: `my-hashicorp-vault`.  
+
+***
+name: dashboard_url  
+
+type: string  
+
+description: Type the URL of the HashiCorp Vault server.  
+
+***
+name: server_url  
+
+type: string  
+
+description: Type the URL of the HashiCorp Vault server to use for this integration.  
+
+***
+name: authentication_method  
+
+type: string  
+
+description: Type the authentication method to use to access the HashiCorp Vault server (for example, Token or GitHub).  
+
+***
+name: token  
+
+type: password  
+
+description: Type the token to use for authentication with the HashiCorp Vault server.  
+
+***
+name: secret_filter  
+
+type: string  
+
+description: Type a regex filter to limit the secrets that are shown from the HashiCorp Vault server.  
+
+***
+name: default_secret  
+
+type: string  
+
+description: Type the default secret to use for the HashiCorp Vault integration.  
+
+***
+  
+
+## <a name=keyprotect></a>Key Protect
+
+Manage encryption keys and secrets using IBM Key Protect. Retrieve secrets stored in a Key Protect instance to use in your toolchain pipeline.
+
+### id:  
+
+keyprotect
+
+### properties:
+
+name: name  
+
+type: string  
+
+description: Type a name for this specific tool integration; for example: `my-key-protect`.  
+
+***
+name: dashboard_url  
+
+type: string  
+
+description: Type the URL of the Key Protect instance that you want to open when you click the card.  
+
+***
+name: instance_id  
+
+type: string  
+
+description: Type the GUID of the Key Protect service instance.  
+
+***
+name: region  
+
+type: string  
+
+description: Type the IBM Cloud region where the Key Protect service instance is located.  
+
+***
+name: resource_group  
+
+type: string  
+
+description: Type the resource group where the Key Protect service instance is located.  
+
+***
+  
+
+## <a name=secretsmanager></a>Secrets Manager
+
+Manage the lifecycle of secrets that are used in your toolchain by using IBM Secrets Manager. Store secrets such as API keys, certificates, and credentials in a dedicated Secrets Manager instance.
+
+### id:  
+
+secretsmanager
+
+### properties:
+
+name: name  
+
+type: string  
+
+description: Type a name for this specific tool integration; for example: `my-secrets-manager`.  
+
+***
+name: dashboard_url  
+
+type: string  
+
+description: Type the URL of the Secrets Manager instance that you want to open when you click the card.  
+
+***
+name: instance_id  
+
+type: string  
+
+description: Type the GUID of the Secrets Manager service instance.  
+
+***
+name: region  
+
+type: string  
+
+description: Type the IBM Cloud region where the Secrets Manager service instance is located.  
+
+***
+name: resource_group  
+
+type: string  
+
+description: Type the resource group where the Secrets Manager service instance is located.  
+
+***
+  
+
+## <a name=security_compliance></a>Security and Compliance Center
+
+Integrate with IBM Cloud Security and Compliance Center to monitor your toolchain and pipeline resources for security and compliance posture.
+
+### id:  
+
+security_compliance
+
+### properties:
+
+name: name  
+
+type: string  
+
+description: Type a name for this specific tool integration; for example: `my-scc`.  
+
+***
+name: dashboard_url  
+
+type: string  
+
+description: Type the URL of the Security and Compliance Center instance that you want to open when you click the card.  
+
+***
+name: instance_id  
+
+type: string  
+
+description: Type the GUID of the Security and Compliance Center instance.  
+
+***
+name: profile_name  
+
+type: string  
+
+description: Type the name of the Security and Compliance Center profile to use for evaluation.  
+
+***
+name: profile_version  
+
+type: string  
+
+description: Type the version of the Security and Compliance Center profile to use for evaluation.  
+
+***
