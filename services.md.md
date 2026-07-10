@@ -911,16 +911,6 @@ Get a timeline view of DevOps lifecycle events.
 
 timeline
 
-  
-
-## <a name=urbancodedeploy></a>UrbanCode Deploy
-
-View deployment trends across applications, teams, and environments. Find bottlenecks in the delivery pipeline and which areas are more efficient. IBM UrbanCode Deploys  is configured on the **Settings** tab in DevOps Insights. For more information, see [Showing data from IBM UrbanCode Deploy servers](https://console.bluemix.net/docs/services/DevOpsInsights/uc_insights_connect_ucd.html#connect_ucd) in the IBM Cloud Docs.
-
-### id:  
-
-urbancodedeploy
-
 
 ## <a name=appconfig></a>App Configuration
 
