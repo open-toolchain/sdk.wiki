@@ -323,6 +323,49 @@ If provided, overrides the schema specified by the broker's catalog entry. Note 
 
 ---
 
+### File Resolution Directives
+
+The template engine supports three special directives for pulling external content into a template property. All three can be used anywhere a property value is expected.
+
+| Directive | Value type | Description |
+|---|---|---|
+| `$i18n` | filename (*string*) | Imports a locales file and replaces `$i18n` with the message strings for the client's preferred locale. Used exclusively in the `messages` section. |
+| `$ref` | filename or JSON pointer (*string*) | Parses the referenced file (JSON or YAML) and inlines the resulting **object** as the property value. Also used with `#/…` pointers for local in-document references. |
+| `$text` | filename (*string*) | Reads the referenced file and inlines its **raw text content** as the property value. Typically used in `configuration.content` to load a pipeline definition file. |
+
+#### `$text` — inline file content
+
+`$text` is the raw-text counterpart of `$ref`. Where `$ref` parses and inlines a structured object, `$text` inlines the unparsed string content of the target file. It is most commonly used to load a pipeline YAML file into the `configuration.content` property of a pipeline service:
+
+```yml
+services:
+  build:
+    service_id: pipeline
+    parameters:
+      configuration:
+        content:
+          $text: pipeline.yml
+```
+
+The filename passed to `$text` can itself be a dynamic expression (when `ENABLE_EXTENSIONS: true` is set in `$configuration`), allowing different files to be selected at runtime:
+
+```yml
+configuration:
+  content:
+    $text: >
+      if ( $env.pipeline_type === 'tekton' ) {
+        "pipeline_tekton.yml"
+      } else {
+        "pipeline.yml"
+      }
+```
+
+In this pattern the expression is evaluated first to produce a filename string, and then the content of that file is loaded as the value of `content`.
+
+See [Creating Custom Toolchain Templates](Creating-Custom-Toolchain-Templates) for additional examples.
+
+---
+
 ### Form section
 
 All services that require parameters will have a default UI provided by the setup page. Services can also specify a custom UI by providing a forms element in their declaration. 
