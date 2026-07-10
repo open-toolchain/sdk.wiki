@@ -91,7 +91,7 @@ Before creating the pipeline, the env. variables are resolved and substituted va
 
 In the above snippet, the "REPO" environment variable references the repository service, which defines where we want to host the repos either Github or GRIT. The pipeline service definition also contains the other parameters required to add pipeline to the toolchain.
 
-For more information: https://console.bluemix.net/docs/services/ContinuousDelivery/pipeline_deploy_var.html#deliverypipeline_environment
+For more information: https://cloud.ibm.com/docs/ContinuousDelivery?topic=ContinuousDelivery-deliverypipeline_environment
 
 ## Syntax
 
@@ -100,28 +100,28 @@ For more information: https://console.bluemix.net/docs/services/ContinuousDelive
 ```
 ---
 defaultBaseImageVersion: '1.0' | '2.0' | 'latest' ; define pipeline base image version
-properties:  <sequence of pipeline config properties>
+properties: <sequence of pipeline config properties>
 private_worker: <private worker service name>
 stages:
- <sequence of stages>
+<sequence of stages>
 ```
 
 ### Stage
 ```
-name: <name> 
+name: <name>
 [worker: <private_worker name>]
-[inputs:   <sequence of inputs>] 
-[triggers:   <sequence of triggers>]
- [properties:   <sequence of properties>]
-[jobs:   <sequence of jobs>]
+[inputs:  <sequence of inputs>]
+[triggers:  <sequence of triggers>]
+[properties:  <sequence of properties>]
+[jobs:  <sequence of jobs>]
 ```
 
 ### Input
 ```
-type: 'git' | 'job' 
-[branch: <branch name>]   ; only for git inputs 
+type: 'git' | 'job'
+[branch: <branch name>]   ; only for git inputs
 [service: <repo>] ; GIT/GRIT repo service. referenced through environment variable
-stage: <stage name>   ; only for job inputs 
+stage: <stage name>   ; only for job inputs
 job: <job name>       ; only for job inputs
 ```
 
@@ -130,45 +130,45 @@ job: <job name>       ; only for job inputs
 ```
 type: 'commit' | 'git' | 'stage'  ; 'commit' will trigger when a git push event occurs, 'stage' will trigger when the preceding stage completes,  'git' triggers when a matching 'event' occurs
 [events: 'push' | 'pull_request' | 'pull_request_closed']  ; for the 'git' type, the event further determines whether to trigger on a commit push, a pull request change, or a pull request closed. They can be combined as a space separated list. For example 'push pull_request' will trigger for either a 'push' or 'pull_request'.
- [enabled: 'true' | 'false']  ; true is assumed if not specified, false will set stage run manually
+[enabled: 'true' | 'false']  ; true is assumed if not specified, false will set stage run manually
 
 ```
 
 ### Property
 ```
-name: <property name> 
+name: <property name>
 value: <property value>
- [type: 'text' | 'secure' | 'text_area' | 'file']  ; text is assumed if not specified
+[type: 'text' | 'secure' | 'text_area' | 'file']  ; text is assumed if not specified
 ```
 
 ### Job
 ```
-[name: <job name>] 
+[name: <job name>]
 type: 'builder' | 'deployer' | 'tester'
- fail_stage: 'true' | 'false' 
+fail_stage: 'true' | 'false'
 [curatedDockerImage: <job image version>]
-[extension_id: <extension id>]          ; extension jobs only 
-[working_dir: <working dir path>]       ; builder and tester only 
-[artifact_dir: <artifact path>]         ; builder only 
-[build_type: <build type>]              ; builder only 
-[script: <script>]                      ; not for extension jobs 
-[enable_tests: 'true' | 'false']        ; builder and tester only, some extensions may have support [test_file_pattern: <pattern>]          ; builder and tester only, some extensions may have support
-[coverage_type: 'cobertura' | 'jacoco' | 'istanbul']   ; builder and tester only, some extensions may have support 
-[coverage_directory: <path to directory>]   ; builder and tester only, some extensions may have support [coverage_file_pattern: <pattern>]         ; builder and tester only, some extensions may have support
+[extension_id: <extension id>]          ; extension jobs only
+[working_dir: <working dir path>]       ; builder and tester only
+[artifact_dir: <artifact path>]         ; builder only
+[build_type: <build type>]              ; builder only
+[script: <script>]                      ; not for extension jobs
+[enable_tests: 'true' | 'false']        ; builder and tester only, some extensions may have support[test_file_pattern: <pattern>]          ; builder and tester only, some extensions may have support
+[coverage_type: 'cobertura' | 'jacoco' | 'istanbul']   ; builder and tester only, some extensions may have support
+[coverage_directory: <path to directory>]   ; builder and tester only, some extensions may have support[coverage_file_pattern: <pattern>]         ; builder and tester only, some extensions may have support
 [target: <target>]                  ; deployer and extension jobs only
- *[<extension property name> : <value>]    ; extension jobs only
+*[<extension property name> : <value>]    ; extension jobs only
 * [docker_image]                          ; build_type is customimage only, will define the name of the custom docker image
 ```
 
 ### Target
 ```
 region_id: <region id>
- organization: <organization name> 
-space: <space name> 
+organization: <organization name>
+space: <space name>
 [application: <application name>]
-[api_key: <api key>]  ; deployer only, requires kubernetes_cluster or kubernetes_cluster_id 
+[api_key: <api key>]  ; deployer only, requires kubernetes_cluster or kubernetes_cluster_id
 [api_key_id: <api key UUID>]            ; deployer only, requires kubernetes_cluster or kubernetes_cluster_id
-[kubernetes_cluster: <cluster name>]    ; deployer only, requires api_key or api_key_id of an api key for the account this cluster is in 
+[kubernetes_cluster: <cluster name>]    ; deployer only, requires api_key or api_key_id of an api key for the account this cluster is in
 [kubernetes_cluster_id: <cluster id>]   ; deployer only, requires api_key or api_key_id of an api key for the account this cluster is in
 ```
 

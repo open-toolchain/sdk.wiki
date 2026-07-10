@@ -95,7 +95,7 @@ To auto execute a manual trigger after pipeline initialization, provide a manual
 Here is an example template:
 https://github.com/open-toolchain/simple-tekton-toolchain
 
-For more information: https://console.bluemix.net/docs/services/ContinuousDelivery/pipeline_deploy_var.html#deliverypipeline_environment
+For more information: https://cloud.ibm.com/docs/ContinuousDelivery?topic=ContinuousDelivery-deliverypipeline_environment
 
 ## Syntax
 
@@ -108,14 +108,14 @@ private_worker: <private worker service name> ; define the private worker for th
 
 ### Pipeline
 ```
-[inputs:   <sequence of inputs>] 
-[triggers:   <sequence of triggers>]
- [properties:   <sequence of properties>]
+[inputs:  <sequence of inputs>]
+[triggers:  <sequence of triggers>]
+[properties:  <sequence of properties>]
 ```
 ### Input
 ```
 type: 'git' 
-[branch: <branch name> | tag: <tag id>]   ; only for git inputs 
+[branch: <branch name> | tag: <tag id>]   ; only for git inputs
 [service: <repo>] ; GIT/GRIT repo service. referenced through environment variable.It also can be a url link
 ```
 ### Trigger
@@ -127,26 +127,26 @@ type: 'git' | 'manual' | 'timer' | 'generic' ;
 [name: <trigger name>] ; define the name of the trigger
 [eventListener: <event listener>];
 [properties: <property>]; same format as below 
-**only for 'git' type** 
-[branch: <branch name> | tag: <tag id>]   ; **only for 'git' type** 
-[service: <repo>] ; **only for 'git' type** , GIT/GRIT repo service. referenced through environment variable. It also can be a url link
+**only for 'git' type**
+[branch: <branch name> | tag: <tag id>]   ; **only for 'git' type**
+[service: <repo>] ; **only for 'git' type**, GIT/GRIT repo service. referenced through environment variable. It also can be a url link
 [events: 'push' | 'pull_request' | 'pull_request_closed']  ; **only for the 'git' type**, the event further determines whether to trigger on a commit push, a pull request change, or a pull request closed. They can be combined as a space separated list. For example 'push pull_request' will trigger for either a 'push' or 'pull_request'.
 
-**only for 'generic' type** 
+**only for 'generic' type**
 [secret] ; defines value, type, source, algorithm, keyName
 
 ```
 
 ### Property
 ```
-name: <property name> 
+name: <property name>
 value: <property value>
- [type: 'text'/'TEXT' | 'secure'/'SECURE' | 'textarea'/'TEXTAREA']  ; text is assumed if not specified
+[type: 'text'/'TEXT' | 'secure'/'SECURE' | 'textarea'/'TEXTAREA']  ; text is assumed if not specified
 ```
 
 ### Settings
 ```
- [localRunEnabled: true/false ] ; false by default if not provided
+[localRunEnabled: true/false ] ; false by default if not provided
 [slackEnabled: true/false ] ; false by default if not provided
 [partialCloneEnabled: true/false ] ; false by default if not provided
 ```
