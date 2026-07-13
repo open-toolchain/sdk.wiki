@@ -33,17 +33,18 @@ Within the repo, all files must go under a top-level folder called `.bluemix`.
 
 ### Example
 
-Here is the Open Toolchain Template directory structure for a [Simple Toolchain](https://github.com/open-toolchain/simple-toolchain). Note that the files are all under the `.bluemix` folder.
+Here is the Open Toolchain Template directory structure for a [Develop a Kubernetes app](https://github.com/open-toolchain/secure-kube-toolchain) toolchain. Note that the files are all under the `.bluemix` folder.
 
 You can see the `toolchain.yml` file is there as well as some individual files.
 
 ## How do I create an Open Toolchain Template?
 
-It's probably easiest to start off with the [Simple Toolchain Template](https://github.com/open-toolchain/simple-toolchain) and customize it to suit your needs. 
+It's probably easiest to start off with the [Develop a Kubernetes app](https://github.com/open-toolchain/secure-kube-toolchain) toolchain and customize it to suit your needs. 
+
 
 The Boilerplate Template contains two tools: GitHub and a Pipeline. You can fork the repo into your GitHub account and start making some changes.
 
- You can customize it in the following ways:
+You can customize it in the following ways:
 
 #### Provide New Template Metadata
 
@@ -57,10 +58,10 @@ You can add or remove which tools will appear on the page. Consult the [services
 
 To see the new template in action you can paste the URL for your template repo into the following format, replacing "YOUR_GIT_REPO_URL", and then add the resulting URL to your browser.
 
-[https://console.ng.bluemix.net/devops/setup/deploy?repository=YOUR_GIT_REPO_URL]
+[https://cloud.ibm.com/devops/setup/deploy?repository=YOUR_GIT_REPO_URL]
 
 ## Where do I go from here?
 
-Once you've gotten your started and have successfully customized the [Simple Toolchain](https://github.com/open-toolchain/simple-toolchain), you can consult the [Template File Format](Template-File-Format) guide for a comprehensive example of what else you can do.
+Once you've gotten your started and have successfully customized the [Develop a Kubernetes app](https://github.com/open-toolchain/secure-kube-toolchain), you can consult the [Template File Format](Template-File-Format) guide for a comprehensive example of what else you can do.
 
 You should also browse the [Open Toolchain](https://github.com/open-toolchain) org repos and take a look at some of the other sample templates to see some more complex examples of templates. You can clone any of them, and customize them further.
