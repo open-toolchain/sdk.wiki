@@ -12,7 +12,6 @@ Here is a current list of the services available to be used in your template.
 * [Cloud Object Storage](#cloudobjectstorage)
 * [Delivery Pipeline](#pipeline)
 * [Delivery Pipeline Private Worker](#private_worker)
-* [DevOps Insights](#draservicebroker)
 * [Event Notifications](#eventnotifications)
 * [Git Repos and Issue Tracking](#hostedgit)
 * [GitHub](#githubconsolidated)
@@ -182,34 +181,7 @@ type: string
 
 description: (Advanced) Type any information that is needed to integrate with other tools in your toolchain.  
 
-***
-  
-
-## <a name=draservicebroker></a>DevOps Insights
-
-IBM Cloud DevOps Insights aggregates data from multiple tools and provides insights to improve the agility, reliability, and security of your applications and your DevOps process. Use its built-in dashboards and data reporting services to learn where you most need to improve your developer productivity, code quality, and delivery cycle times.
-
-### id:  
-
-draservicebroker
-
-### properties:
-
-name: is_developer_insights_enabled  
-
-type: boolean  
-
-description: Developer Insights provides insights about your code, issues, and developers.  
-
-***
-name: type  
-
-type: string  
-
-description: This default option provides deployment insights. For deployment, developer, and team insights, select Advanced.  
-
-***
-  
+***  
 
 ## <a name=appscan></a>Application Security on Cloud
 
@@ -455,7 +427,7 @@ description: Select this check box to track the deployment of code changes by cr
 
 ## <a name=jenkins></a>Jenkins
 
-With the Jenkins tool integration, you can send your Jenkins job notifications to other tools in your toolchain, such as Slack and PagerDuty. To trace code in deployments, you can add deployment messages to your Git commits and your related Git or JIRA issues. You can also view your deployments on the Toolchain Connections page. You can feed test results to DevOps Insights, add automated quality gates, and track your deployment risk.
+With the Jenkins tool integration, you can send your Jenkins job notifications to other tools in your toolchain, such as Slack and PagerDuty. To trace code in deployments, you can add deployment messages to your Git commits and your related Git or JIRA issues. You can also view your deployments on the Toolchain Connections page.
 
 Before you create an integration with Jenkins, you must have a Jenkins server.
 
@@ -493,7 +465,7 @@ description: Paste this webhook into the **URL** field of the Notification Plugi
 
 ## <a name=jira></a>JIRA
 
-The JIRA tool integration updates your project's issues whenever Jenkins or Delivery Pipeline runs a deployment. When this tool integration is part of a toolchain that contains DevOps Insights, DevOps Insights can mine JIRA issues to provide perspectives on your project's quality. In order for the JIRA tool integration to track your issues, you must use [JIRA Smart Commits](https://confluence.atlassian.com/fisheye/using-smart-commits-298976812.html) in your commit messages.
+The JIRA tool integration updates your project's issues whenever Jenkins or Delivery Pipeline runs a deployment.
 
 For detailed instructions, see [Configuring JIRA](https://console.ng.bluemix.net/docs/services/ContinuousDelivery/toolchains_integrations.html#jira) in the IBM Cloud Docs.
 
